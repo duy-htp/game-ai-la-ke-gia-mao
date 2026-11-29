@@ -110,5 +110,16 @@ chờ cấu hình ngoài repository và kiểm thử thiết bị M12.
 M12 đã có Google Auth Android E2E, AdMob SSV local, UMP consent gating và
 RevenueCat non-consumable webhook/purchase reconciliation. Provider console,
 signing và physical-device E2E vẫn là điều kiện phát hành chưa hoàn tất.
-Xem [checkpoint và bàn giao](docs/m12-m13-handoff.md); chưa triển khai tính năng
-M13 khi chưa có đặc tả được chốt.
+Xem [checkpoint và bàn giao](docs/m12-m13-handoff.md). Phạm vi M13 đã được
+phê duyệt và triển khai theo chiến lược Feature Completion First bên dưới.
+
+
+## Feature Completion First — M13
+
+M12: **FEATURE COMPLETE — INTEGRATION AND ACCEPTANCE DEFERRED**; không phải
+release-ready. M13 bổ sung word-content settings, recent-word avoidance,
+reserved private final-guess choices và mở rộng thư viện VI/EN. Implementation
+và tests đã viết; validation/migration/deployment chưa thực hiện trong M13.
+Xem [product roadmap](docs/product-completion-roadmap.md),
+[deferred validation](docs/deferred-validation.md) và
+[content maintenance](docs/word-content.md). M14–M19 vẫn cần phê duyệt scope.

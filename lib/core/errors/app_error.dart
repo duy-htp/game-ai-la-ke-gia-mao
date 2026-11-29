@@ -172,3 +172,7 @@ final class FinalGuessSubmittedAppError extends AppError {
 final class FinalGuessExpiredAppError extends AppError {
   const FinalGuessExpiredAppError() : super('final_guess_expired');
 }
+
+final class WordContentUnavailableAppError extends AppError {
+  const WordContentUnavailableAppError() : super('word_content_unavailable');
+}

@@ -92,10 +92,11 @@ class SupabaseRoomRepository implements RoomRepository {
     try {
       return _parseSnapshot(
         await _client.rpc<Object?>(
-          'update_room_settings',
+          'update_room_content_settings',
           params: {
             'p_impostor_count': settings.impostorCount,
             'p_category_key': settings.categoryKey ?? 'random',
+            'p_word_difficulty': settings.wordDifficulty,
             'p_clue_seconds': settings.clueSeconds,
             'p_discussion_seconds': settings.discussionSeconds,
           },

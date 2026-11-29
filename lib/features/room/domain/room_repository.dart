@@ -29,3 +29,10 @@ abstract interface class RoomRepository {
 }
 
 final roomRepositoryProvider = Provider<RoomRepository?>((ref) => null);
+
+// Category metadata is public to signed-in players; word rows are never fetched.
+final roomCategoriesProvider = FutureProvider<List<GameCategory>>((ref) async {
+  final repository = ref.watch(roomRepositoryProvider);
+  if (repository == null) return const [];
+  return repository.loadCategories();
+});

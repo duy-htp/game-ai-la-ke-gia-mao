@@ -77,6 +77,7 @@ class RoomSnapshot {
           final Map settings => LobbySettings(
             impostorCount: settings['impostor_count']! as int,
             categoryKey: settings['category_key'] as String?,
+            wordDifficulty: settings['word_difficulty'] as int?,
             clueSeconds: settings['clue_seconds']! as int,
             discussionSeconds: settings['discussion_seconds']! as int,
           ),

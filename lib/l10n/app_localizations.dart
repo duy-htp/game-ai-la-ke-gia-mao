@@ -98,12 +98,6 @@ abstract class AppLocalizations {
     Locale('vi'),
   ];
 
-  /// No description provided for @continueAsGuest.
-  ///
-  /// In vi, this message translates to:
-  /// **'TIẾP TỤC VỚI TƯ CÁCH KHÁCH'**
-  String get continueAsGuest;
-
   /// No description provided for @gameTitle.
   ///
   /// In vi, this message translates to:
@@ -265,72 +259,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không thể tạo phiên khách. Vui lòng thử lại.'**
   String get errorAnonymousSignIn;
-
-  /// No description provided for @googleAccount.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản Google'**
-  String get googleAccount;
-
-  /// No description provided for @guestAccount.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản khách — kết nối Google để bảo vệ tiến trình.'**
-  String get guestAccount;
-
-  /// No description provided for @googleConnected.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã kết nối Google'**
-  String get googleConnected;
-
-  /// No description provided for @connectGoogle.
-  ///
-  /// In vi, this message translates to:
-  /// **'KẾT NỐI TÀI KHOẢN GOOGLE'**
-  String get connectGoogle;
-
-  /// No description provided for @signInExistingGoogle.
-  ///
-  /// In vi, this message translates to:
-  /// **'ĐĂNG NHẬP TÀI KHOẢN GOOGLE ĐÃ CÓ'**
-  String get signInExistingGoogle;
-
-  /// No description provided for @returningGoogleWarning.
-  ///
-  /// In vi, this message translates to:
-  /// **'Thao tác này sẽ chuyển sang tài khoản Google đã chọn. Dữ liệu khách hiện tại vẫn thuộc tài khoản khách và sẽ không được gộp hay chuyển giao.'**
-  String get returningGoogleWarning;
-
-  /// No description provided for @continueAction.
-  ///
-  /// In vi, this message translates to:
-  /// **'TIẾP TỤC'**
-  String get continueAction;
-
-  /// No description provided for @googleAuthCancelled.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn đã hủy đăng nhập Google. Tài khoản hiện tại không thay đổi.'**
-  String get googleAuthCancelled;
-
-  /// No description provided for @googleAuthFailed.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không thể hoàn tất xác thực Google. Tài khoản hiện tại không thay đổi.'**
-  String get googleAuthFailed;
-
-  /// No description provided for @googleAccountConflict.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản Google này đã thuộc về người chơi khác. Không tài khoản hay tiến trình nào bị thay đổi.'**
-  String get googleAccountConflict;
-
-  /// No description provided for @googleIdentityChanged.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã dừng liên kết vì danh tính người chơi thay đổi ngoài dự kiến.'**
-  String get googleIdentityChanged;
 
   /// No description provided for @errorProfileLoad.
   ///
@@ -1298,11 +1226,131 @@ abstract class AppLocalizations {
   /// **'Không thể khôi phục giao dịch.'**
   String get restoreFailed;
 
+  /// No description provided for @continueAsGuest.
+  ///
+  /// In vi, this message translates to:
+  /// **'TIẾP TỤC VỚI TƯ CÁCH KHÁCH'**
+  String get continueAsGuest;
+
+  /// No description provided for @googleAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản Google'**
+  String get googleAccount;
+
+  /// No description provided for @guestAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản khách — kết nối Google để bảo vệ tiến trình.'**
+  String get guestAccount;
+
+  /// No description provided for @googleConnected.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã kết nối Google'**
+  String get googleConnected;
+
+  /// No description provided for @connectGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'KẾT NỐI TÀI KHOẢN GOOGLE'**
+  String get connectGoogle;
+
+  /// No description provided for @signInExistingGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'ĐĂNG NHẬP TÀI KHOẢN GOOGLE ĐÃ CÓ'**
+  String get signInExistingGoogle;
+
+  /// No description provided for @returningGoogleWarning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thao tác này sẽ chuyển sang tài khoản Google đã chọn. Dữ liệu khách hiện tại vẫn thuộc tài khoản khách và sẽ không được gộp hay chuyển giao.'**
+  String get returningGoogleWarning;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'TIẾP TỤC'**
+  String get continueAction;
+
+  /// No description provided for @googleAuthCancelled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã hủy đăng nhập Google. Tài khoản hiện tại không thay đổi.'**
+  String get googleAuthCancelled;
+
+  /// No description provided for @googleAuthFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể hoàn tất xác thực Google. Tài khoản hiện tại không thay đổi.'**
+  String get googleAuthFailed;
+
+  /// No description provided for @googleAccountConflict.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản Google này đã thuộc về người chơi khác. Không tài khoản hay tiến trình nào bị thay đổi.'**
+  String get googleAccountConflict;
+
+  /// No description provided for @googleIdentityChanged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã dừng liên kết vì danh tính người chơi thay đổi ngoài dự kiến.'**
+  String get googleIdentityChanged;
+
   /// No description provided for @adsPrivacyOptions.
   ///
   /// In vi, this message translates to:
   /// **'Lựa chọn quyền riêng tư quảng cáo'**
   String get adsPrivacyOptions;
+
+  /// No description provided for @wordDifficulty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Độ khó của từ'**
+  String get wordDifficulty;
+
+  /// No description provided for @randomDifficulty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngẫu nhiên'**
+  String get randomDifficulty;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dễ'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vừa'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khó'**
+  String get difficultyHard;
+
+  /// No description provided for @contentLoadFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được chủ đề. Vui lòng thử lại.'**
+  String get contentLoadFailed;
+
+  /// No description provided for @retryContent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải lại chủ đề'**
+  String get retryContent;
+
+  /// No description provided for @errorWordContentUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đủ từ cho lựa chọn này. Chủ phòng hãy đổi chủ đề hoặc độ khó.'**
+  String get errorWordContentUnavailable;
 }
 
 class _AppLocalizationsDelegate

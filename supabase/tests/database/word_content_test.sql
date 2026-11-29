@@ -1,0 +1,56 @@
+begin;
+select plan(24);
+insert into auth.users(id,email) values
+ ('88000000-0000-4000-8000-000000000001','m13-host@test'),
+ ('88000000-0000-4000-8000-000000000002','m13-member@test'),
+ ('88000000-0000-4000-8000-000000000003','m13-third@test');
+insert into profiles(id,username,avatar_id) select id,'Content '||right(id::text,1),'avatar_01' from auth.users where email like 'm13-%@test';
+select set_config('request.jwt.claim.sub','88000000-0000-4000-8000-000000000001',true);
+set local role authenticated;
+do $$begin perform create_room('impostor',6,'88000000-0000-4000-8000-000000000010');end;$$;
+select is((get_current_room()->'settings'->>'word_difficulty'),null::text,'Legacy rooms default random difficulty');
+select throws_ok($$select * from words$$,'42501',null,'Word pool inaccessible');
+select throws_ok($$select private.pick_room_word(null)$$,'42501',null,'No client picker access');
+select throws_ok($$select * from final_guess_options$$,'42501',null,'Reserved answers inaccessible');
+select throws_ok($$select update_room_content_settings(1,'random',30,90,4)$$,'P0001','invalid_word_difficulty','Difficulty validated on server');
+select is((update_room_content_settings(1,'food',30,90,2)->'settings'->>'word_difficulty')::int,2,'Host selects difficulty');
+select is(update_room_settings(1,'food',30,90)->'settings'->>'word_difficulty','2','Legacy settings endpoint preserves difficulty');
+reset role;
+create temporary table m13_room as select id,code from rooms where host_id=auth.uid();
+grant select on m13_room to authenticated;
+select ok((select w.difficulty=2 and c.key='food' from words w join categories c on c.id=w.category_id where w.id=private.pick_room_word((select id from m13_room))),'Picker respects filters');
+set local role authenticated;
+select set_config('request.jwt.claim.sub','88000000-0000-4000-8000-000000000002',true);
+do $$begin perform join_room((select code from m13_room));perform set_ready(true);end;$$;
+select throws_ok($$select update_room_content_settings(1,'animals',30,90,1)$$,'P0001','host_required','Member cannot change content');
+select set_config('request.jwt.claim.sub','88000000-0000-4000-8000-000000000003',true);
+do $$begin perform join_room((select code from m13_room));perform set_ready(true);end;$$;
+select set_config('request.jwt.claim.sub','88000000-0000-4000-8000-000000000001',true);
+do $$begin perform update_room_content_settings(1,'food',30,90,1);end;$$;
+reset role;
+select ok(not exists(select 1 from room_players where room_id=(select id from m13_room) and player_id<>auth.uid() and is_ready),'Difficulty change clears readiness');
+update room_players set is_ready=true where room_id=(select id from m13_room) and player_id<>auth.uid();
+set local role authenticated;
+select lives_ok($$select start_game('88000000-0000-4000-8000-000000000011')$$,'Start reserves safe choices');
+select ok(not (get_current_game() ? 'keyword_id'),'Public snapshot hides keyword');
+select is(get_current_game()->'final_guess','null'::jsonb,'Reserved choices hidden before final phase');
+reset role;
+create temporary table m13_game as select id,keyword_id from games where room_id=(select id from m13_room);
+select is((select count(*)::int from final_guess_options where game_id=(select id from m13_game)),4,'Four choices reserved');
+select is((select count(distinct lower(btrim(w.word_vi)))::int from words w join final_guess_options o on o.word_id=w.id where o.game_id=(select id from m13_game)),4,'Choices have distinct Vietnamese labels');
+select throws_ok($$update words set word_vi='Edited' where id=(select keyword_id from m13_game)$$,'P0001','word_in_active_game','Active keyword cannot be edited');
+select lives_ok($$update words set is_active=false where id=(select keyword_id from m13_game)$$,'Content can retire without breaking game');
+select lives_ok($$select private.create_final_guess((select id from m13_game),clock_timestamp())$$,'Reserved choices survive retirement');
+-- Re-enable keyword: a recent word loses to another eligible candidate.
+update words set is_active=true where id=(select keyword_id from m13_game);
+select isnt(private.pick_room_word((select id from m13_room)),(select keyword_id from m13_game),'Recent keyword avoided when alternatives exist');
+update words set is_active=false where id<>(select keyword_id from m13_game);
+select is(private.pick_room_word((select id from m13_room)),(select keyword_id from m13_game),'Fallback reuses recent word without changing filters');
+update words set is_active=false;
+select throws_ok($$select private.pick_room_word((select id from m13_room))$$,'P0001','no_eligible_words','Empty content fails safely');
+select is((select count(distinct lower(btrim(w.word_en)))::int from words w join final_guess_options o on o.word_id=w.id where o.game_id=(select id from m13_game)),4,'Choices have distinct English labels');
+delete from final_guess_options where game_id=(select id from m13_game);
+select throws_ok($$select private.reserve_guess_options((select id from m13_game))$$,'P0001','insufficient_guess_options','Missing distractors fail safely');
+select is((select count(*)::int from final_guess_options where game_id=(select id from m13_game)),0,'Failed reservation leaves no partial choices');
+select * from finish();
+rollback;

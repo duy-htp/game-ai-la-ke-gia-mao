@@ -231,5 +231,13 @@
   "googleAuthFailed": "Không thể hoàn tất xác thực Google. Tài khoản hiện tại không thay đổi.",
   "googleAccountConflict": "Tài khoản Google này đã thuộc về người chơi khác. Không tài khoản hay tiến trình nào bị thay đổi.",
   "googleIdentityChanged": "Đã dừng liên kết vì danh tính người chơi thay đổi ngoài dự kiến.",
-  "adsPrivacyOptions": "Lựa chọn quyền riêng tư quảng cáo"
+  "adsPrivacyOptions": "Lựa chọn quyền riêng tư quảng cáo",
+  "wordDifficulty": "Độ khó của từ",
+  "randomDifficulty": "Ngẫu nhiên",
+  "difficultyEasy": "Dễ",
+  "difficultyMedium": "Vừa",
+  "difficultyHard": "Khó",
+  "contentLoadFailed": "Chưa tải được chủ đề. Vui lòng thử lại.",
+  "retryContent": "Tải lại chủ đề",
+  "errorWordContentUnavailable": "Chưa đủ từ cho lựa chọn này. Chủ phòng hãy đổi chủ đề hoặc độ khó."
 }

@@ -10,18 +10,8 @@ class SupabaseGameRepository implements GameRepository {
   SupabaseGameRepository(this._client);
   final SupabaseClient _client;
   @override
-  Future<GameSnapshot> startGame(String requestId) async {
-    try {
-      return _game(
-        await _client.rpc<Object?>(
-          'start_game',
-          params: {'p_request_id': requestId},
-        ),
-      );
-    } catch (_) {
-      throw const GameOperationAppError();
-    }
-  }
+  Future<GameSnapshot> startGame(String requestId) =>
+      _gameRpc('start_game', params: {'p_request_id': requestId});
 
   @override
   Future<GameSnapshot?> loadCurrentGame() async {
@@ -105,6 +95,8 @@ class SupabaseGameRepository implements GameRepository {
         'invalid_guess_choice' => const InvalidGuessChoiceAppError(),
         'final_guess_already_submitted' => const FinalGuessSubmittedAppError(),
         'final_guess_expired' => const FinalGuessExpiredAppError(),
+        'no_eligible_words' ||
+        'insufficient_guess_options' => const WordContentUnavailableAppError(),
         _ => const GameOperationAppError(),
       };
     } catch (_) {

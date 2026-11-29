@@ -1,5 +1,9 @@
 # M12 checkpoint và chuẩn bị M13
 
+> Cập nhật chiến lược: M12 **FEATURE COMPLETE — INTEGRATION AND ACCEPTANCE DEFERRED**.
+> Phần chuẩn bị M13 bên dưới là lịch sử; scope mới đã được duyệt tại
+> `product-completion-roadmap.md`. Validation tiếp theo theo `deferred-validation.md`.
+
 ## Phạm vi hiện tại
 
 - Google Auth Android manual E2E được người dùng xác nhận PASS; không lặp linking.

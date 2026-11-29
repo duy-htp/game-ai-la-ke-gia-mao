@@ -37,6 +37,8 @@ abstract final class ErrorMessageMapper {
       NotRoomMemberAppError() => localizations.errorNotRoomMember,
       RoomOperationAppError() => localizations.errorRoomOperation,
       RoomInGameAppError() => localizations.errorRoomInGame,
+      WordContentUnavailableAppError() =>
+        localizations.errorWordContentUnavailable,
       GameOperationAppError() => localizations.errorGameOperation,
       SecretUnavailableAppError() => localizations.errorSecretUnavailable,
       InvalidClueAppError() => localizations.errorInvalidClue,

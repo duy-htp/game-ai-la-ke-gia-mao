@@ -185,3 +185,12 @@ RevenueCat handler tests and Flutter consent/purchase reconciliation tests.
 Run Edge suites for both `supabase/functions/admob-ssv/` and
 `supabase/functions/revenuecat-webhook/`. Provider console and physical-device
 acceptance remain separate; see `docs/m12-m13-handoff.md`.
+
+## M13 — validation intentionally deferred
+
+Tests written: word_content pgTAP (24 assertions), difficulty defaults/equality,
+new/legacy snapshot parsing, category loading/retry and host content-setting UI.
+Existing category/word seed assertions updated to M13's expanded target; security
+assertions retained. No full analyze/test, DB/concurrency/Deno or device suites
+executed during M13. Source generation/formatting is not test evidence.
+Central register: `docs/deferred-validation.md`.

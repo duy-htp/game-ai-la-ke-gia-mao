@@ -29,7 +29,7 @@ select is((select is_ready from public.room_players where player_id = '20000000-
 select is((select impostor_count from public.rooms where id = (select id from lobby_values)), 1, 'Default impostor count is one');
 select is((select clue_seconds from public.rooms where id = (select id from lobby_values)), 30, 'Default clue timer is 30');
 select is((select discussion_seconds from public.rooms where id = (select id from lobby_values)), 90, 'Default discussion timer is 90');
-select is((select count(*)::integer from public.categories), 10, 'Ten initial categories are seeded');
+select is((select count(*)::integer from public.categories), 13, 'Original ten and three M13 categories are seeded');
 
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '20000000-0000-4000-8000-00000000000b', true);

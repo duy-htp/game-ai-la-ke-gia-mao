@@ -217,3 +217,15 @@ Overload M11 nhận player ID trực tiếp đã được loại bỏ.
 chỉ áp dụng event không cũ hơn state hiện tại. Cả ba bảng FORCE RLS và không cấp
 quyền trực tiếp cho mobile roles. `get_my_monetization_state()` là projection
 caller-only duy nhất cho Remove Ads và rewarded quota.
+
+## M13 word content (implementation; migration/validation deferred)
+
+Migration `20261130010000_word_content_management.sql` adds nullable room
+word_difficulty and content timestamps/indexes. New host-only
+`update_room_content_settings` preserves the legacy settings RPC and atomically
+updates difficulty/readiness. Private word picker and option reservation extend
+start_game without changing role/public-secret boundaries. Four bilingual-distinct
+choices are reserved before start commits; no client word pool access is added.
+`20261130020000_vietnamese_word_library.sql` appends 248 editorial VI/EN entries
+without overwriting existing data. Maintenance and fallback semantics:
+`docs/word-content.md`. Neither M13 migration has been executed in this milestone.

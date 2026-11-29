@@ -55,6 +55,53 @@ Future<ProviderContainer> _pump(
 }
 
 void main() {
+  testWidgets('host saves server category and difficulty together', (
+    tester,
+  ) async {
+    final rooms = FakeRoomRepository(currentRoom: sampleRoom);
+    await _pump(tester, rooms);
+    await tester.ensureVisible(find.byKey(const Key('category-selector')));
+    await tester.tap(find.byKey(const Key('category-selector')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Công nghệ').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('difficulty-selector')));
+    await tester.tap(find.byKey(const Key('difficulty-selector')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Khó').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('save-settings-button')));
+    await tester.tap(find.byKey(const Key('save-settings-button')));
+    await tester.pumpAndSettle();
+    expect(rooms.submittedSettings?.categoryKey, 'technology');
+    expect(rooms.submittedSettings?.wordDifficulty, 3);
+    expect(
+      rooms.submittedSettings?.clueSeconds,
+      sampleRoom.settings.clueSeconds,
+    );
+  });
+
+  testWidgets(
+    'category loading failure offers retry without showing word pool',
+    (tester) async {
+      final rooms = FakeRoomRepository(currentRoom: sampleRoom)
+        ..categoryError = const NetworkAppError();
+      await _pump(tester, rooms);
+      await tester.ensureVisible(find.text('Tải lại chủ đề'));
+      expect(
+        find.text('Chưa tải được chủ đề. Vui lòng thử lại.'),
+        findsOneWidget,
+      );
+      rooms.categoryError = null;
+      await tester.tap(find.text('Tải lại chủ đề'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Chưa tải được chủ đề. Vui lòng thử lại.'),
+        findsNothing,
+      );
+    },
+  );
+
   testWidgets('CreateRoomScreen creates room with default capacity', (
     tester,
   ) async {

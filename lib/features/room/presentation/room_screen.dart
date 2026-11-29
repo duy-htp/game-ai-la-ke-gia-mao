@@ -11,6 +11,7 @@ import '../application/room_action_state.dart';
 import '../application/room_controller.dart';
 import '../application/room_realtime_controller.dart';
 import '../domain/lobby_settings.dart';
+import '../domain/room_repository.dart';
 import '../domain/room_realtime.dart';
 import '../domain/room_snapshot.dart';
 import '../../game/application/game_controller.dart';
@@ -250,7 +251,7 @@ class _MemberCard extends StatelessWidget {
   );
 }
 
-class _SettingsCard extends StatelessWidget {
+class _SettingsCard extends ConsumerWidget {
   const _SettingsCard({
     required this.room,
     required this.draft,
@@ -271,134 +272,177 @@ class _SettingsCard extends StatelessWidget {
     bool categorySet = false,
     int? clue,
     int? discussion,
+    int? difficulty,
+    bool difficultySet = false,
   }) => LobbySettings(
     impostorCount: impostors ?? draft.impostorCount,
     categoryKey: categorySet ? category : draft.categoryKey,
+    wordDifficulty: difficultySet ? difficulty : draft.wordDifficulty,
     clueSeconds: clue ?? draft.clueSeconds,
     discussionSeconds: discussion ?? draft.discussionSeconds,
   );
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            context.l10n.lobbySettings,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: 10),
-          Text(context.l10n.impostorCount),
-          Wrap(
-            spacing: 8,
-            children: [1, if (room.maxPlayers >= 7) 2]
-                .map(
-                  (v) => ChoiceChip(
-                    label: Text('$v'),
-                    selected: draft.impostorCount == v,
-                    onSelected: isHost
-                        ? (_) => onChanged(_copy(impostors: v))
-                        : null,
-                  ),
-                )
-                .toList(),
-          ),
-          const SizedBox(height: 8),
-          Text(context.l10n.category),
-          DropdownButtonFormField<String>(
-            key: const Key('category-selector'),
-            initialValue: draft.categoryKey ?? 'random',
-            items: _categories
-                .map(
-                  (key) => DropdownMenuItem(
-                    value: key ?? 'random',
-                    child: Text(_categoryName(context, key)),
-                  ),
-                )
-                .toList(),
-            onChanged: isHost
-                ? (value) => onChanged(
-                    _copy(
-                      category: value == 'random' ? null : value,
-                      categorySet: true,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final categories = ref.watch(roomCategoriesProvider);
+    final values = categories.asData?.value ?? const <GameCategory>[];
+    final byKey = {for (final category in values) category.key: category};
+    final keys = <String>{
+      'random',
+      ...byKey.keys,
+      if (draft.categoryKey != null) draft.categoryKey!,
+    };
+    String categoryLabel(String key) {
+      if (key == 'random') return context.l10n.randomCategory;
+      final category = byKey[key];
+      if (category == null) return key;
+      return Localizations.localeOf(context).languageCode == 'vi'
+          ? category.nameVi
+          : category.nameEn;
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              context.l10n.lobbySettings,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 10),
+            Text(context.l10n.impostorCount),
+            Wrap(
+              spacing: 8,
+              children: [1, if (room.maxPlayers >= 7) 2]
+                  .map(
+                    (v) => ChoiceChip(
+                      label: Text('$v'),
+                      selected: draft.impostorCount == v,
+                      onSelected: isHost
+                          ? (_) => onChanged(_copy(impostors: v))
+                          : null,
                     ),
                   )
-                : null,
-          ),
-          const SizedBox(height: 8),
-          Text(context.l10n.clueTime),
-          Wrap(
-            spacing: 6,
-            children: [15, 30, 45, 60]
-                .map(
-                  (v) => ChoiceChip(
-                    label: Text('${v}s'),
-                    selected: draft.clueSeconds == v,
-                    onSelected: isHost
-                        ? (_) => onChanged(_copy(clue: v))
-                        : null,
-                  ),
-                )
-                .toList(),
-          ),
-          const SizedBox(height: 8),
-          Text(context.l10n.discussionTime),
-          Wrap(
-            spacing: 6,
-            children: [60, 90, 120]
-                .map(
-                  (v) => ChoiceChip(
-                    label: Text('${v}s'),
-                    selected: draft.discussionSeconds == v,
-                    onSelected: isHost
-                        ? (_) => onChanged(_copy(discussion: v))
-                        : null,
-                  ),
-                )
-                .toList(),
-          ),
-          if (isHost) ...[
-            const SizedBox(height: 12),
-            FilledButton(
-              key: const Key('save-settings-button'),
-              onPressed: !busy && draft != room.settings ? onSave : null,
-              child: Text(context.l10n.saveSettings),
+                  .toList(),
             ),
+            const SizedBox(height: 8),
+            Text(context.l10n.category),
+            if (categories.isLoading) const LinearProgressIndicator(),
+            if (categories.hasError) ...[
+              Text(context.l10n.contentLoadFailed),
+              TextButton(
+                onPressed: () => ref.invalidate(roomCategoriesProvider),
+                child: Text(context.l10n.retryContent),
+              ),
+            ],
+            SizedBox(
+              key: const Key('category-selector'),
+              child: DropdownButtonFormField<String>(
+                key: ValueKey('category-${draft.categoryKey}'),
+                initialValue: draft.categoryKey ?? 'random',
+                isExpanded: true,
+                items: keys
+                    .map(
+                      (key) => DropdownMenuItem(
+                        value: key,
+                        child: Text(categoryLabel(key)),
+                      ),
+                    )
+                    .toList(),
+                onChanged:
+                    isHost &&
+                        !busy &&
+                        !categories.isLoading &&
+                        !categories.hasError
+                    ? (value) => onChanged(
+                        _copy(
+                          category: value == 'random' ? null : value,
+                          categorySet: true,
+                        ),
+                      )
+                    : null,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(context.l10n.wordDifficulty),
+            SizedBox(
+              key: const Key('difficulty-selector'),
+              child: DropdownButtonFormField<int>(
+                key: ValueKey('difficulty-${draft.wordDifficulty}'),
+                initialValue: draft.wordDifficulty ?? 0,
+                items: [
+                  DropdownMenuItem(
+                    value: 0,
+                    child: Text(context.l10n.randomDifficulty),
+                  ),
+                  DropdownMenuItem(
+                    value: 1,
+                    child: Text(context.l10n.difficultyEasy),
+                  ),
+                  DropdownMenuItem(
+                    value: 2,
+                    child: Text(context.l10n.difficultyMedium),
+                  ),
+                  DropdownMenuItem(
+                    value: 3,
+                    child: Text(context.l10n.difficultyHard),
+                  ),
+                ],
+                onChanged: isHost && !busy
+                    ? (value) => onChanged(
+                        _copy(
+                          difficulty: value == 0 ? null : value,
+                          difficultySet: true,
+                        ),
+                      )
+                    : null,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(context.l10n.clueTime),
+            Wrap(
+              spacing: 6,
+              children: [15, 30, 45, 60]
+                  .map(
+                    (v) => ChoiceChip(
+                      label: Text('${v}s'),
+                      selected: draft.clueSeconds == v,
+                      onSelected: isHost
+                          ? (_) => onChanged(_copy(clue: v))
+                          : null,
+                    ),
+                  )
+                  .toList(),
+            ),
+            const SizedBox(height: 8),
+            Text(context.l10n.discussionTime),
+            Wrap(
+              spacing: 6,
+              children: [60, 90, 120]
+                  .map(
+                    (v) => ChoiceChip(
+                      label: Text('${v}s'),
+                      selected: draft.discussionSeconds == v,
+                      onSelected: isHost
+                          ? (_) => onChanged(_copy(discussion: v))
+                          : null,
+                    ),
+                  )
+                  .toList(),
+            ),
+            if (isHost) ...[
+              const SizedBox(height: 12),
+              FilledButton(
+                key: const Key('save-settings-button'),
+                onPressed: !busy && draft != room.settings ? onSave : null,
+                child: Text(context.l10n.saveSettings),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
-    ),
-  );
-
-  static const _categories = <String?>[
-    null,
-    'food',
-    'animals',
-    'places',
-    'objects',
-    'jobs',
-    'sports',
-    'entertainment',
-    'vietnam',
-    'friends',
-    'relationships',
-  ];
-  String _categoryName(BuildContext context, String? key) {
-    if (key == null) return context.l10n.randomCategory;
-    return switch (key) {
-      'food' => context.l10n.categoryFood,
-      'animals' => context.l10n.categoryAnimals,
-      'places' => context.l10n.categoryPlaces,
-      'objects' => context.l10n.categoryObjects,
-      'jobs' => context.l10n.categoryJobs,
-      'sports' => context.l10n.categorySports,
-      'entertainment' => context.l10n.categoryEntertainment,
-      'vietnam' => context.l10n.categoryVietnam,
-      'friends' => context.l10n.categoryFriends,
-      'relationships' => context.l10n.categoryRelationships,
-      _ => key,
-    };
+    );
   }
 }

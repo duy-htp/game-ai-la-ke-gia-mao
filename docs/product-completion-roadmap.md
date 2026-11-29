@@ -1,0 +1,73 @@
+# Product completion roadmap
+
+## Chiến lược được phê duyệt
+
+Feature Completion First. Hoàn thiện implementation trước, tích hợp và acceptance
+ở M20. Viết test cùng tính năng nhưng hoãn chạy full Flutter analyze/test, DB,
+concurrency, Deno, emulator/device/E2E; không deploy hoặc cấu hình provider.
+M12: **FEATURE COMPLETE — INTEGRATION AND ACCEPTANCE DEFERRED**.
+Đây không phải production-ready hoặc release-ready.
+
+## Đối chiếu M1–M12
+
+| Mốc | Implementation hiện có | Phần cần giữ lại/tái sử dụng |
+|---|---|---|
+| M1–M3 | Flutter nền tảng, localization, guest/profile và private room | Router, repositories, typed errors, RLS |
+| M4 | Realtime lobby, host/settings/readiness | Category metadata, room revision, reset ready |
+| M5 | Server start, random roles, secret/public snapshots, bilingual words | Không đưa chọn từ/role về client |
+| M6–M8 | Clue/discussion/voting/final guess/result/rewards/play again | Four opaque choices; ledger authoritative |
+| M9 | Resume/reconnect/refetch, generation/revision recovery | Không viết lại recovery |
+| M10 | Profile, stats, private paginated history | Không sao chép progression/history |
+| M11 | Monetization authority/adapter foundation | Deployed migration bất biến |
+| M12 | Google/Guest Auth, SSV +50/10/500, UMP, RevenueCat, signing guards | Feature complete; integration/acceptance hoãn |
+
+## M13 — Game Content & Word Management (được phê duyệt)
+
+Đã triển khai source, chưa thực thi validation/migration:
+- Tái sử dụng categories/words với VI/EN, difficulty 1–3, active flag, created_at;
+  thêm updated_at, selection indexes và room difficulty nullable (random).
+- Danh sách category từ server; host chọn category/difficulty, random mặc định;
+  member read-only, thay đổi setting reset ready. Timer/impostor defaults giữ nguyên.
+- Chọn từ active trong category active, filter strict. Ưu tiên chưa xuất hiện trong
+  10 ván gần nhất của cùng room. Nếu toàn bộ pool đã dùng, cho lặp trong đúng filter;
+  không tự chuyển category/difficulty. Không có từ thì trả lỗi thân thiện.
+- Reserve bốn lựa chọn Final Guess lúc start; ưu tiên cùng category/difficulty,
+  fallback sang active pool khác để đủ distractors. Label VI và EN phải khác nhau.
+  Không đủ bốn thì transaction start rollback. Giữ opaque choice ID và phase gating.
+- Chặn sửa nội dung word đang dùng trong ván; có thể deactivate, vẫn giữ choices
+  đã reserve. Nội dung không bị expose qua authenticated SELECT/RPC.
+- Thêm 248 mục VI/EN, giữ 100 mục trước: mục tiêu thư viện 348 mục trên baseline
+  chưa tùy biến. Migration skip trùng VI/EN, không overwrite nội dung hiện có.
+- Metadata category được phép đọc; không có player-facing content admin API.
+
+Acceptance khi mở validation: filter/random đúng, readiness/revision đúng,
+recent avoidance/fallback đúng, active/dedup đúng, four choices hợp lệ, secret
+không lộ trước phase, host/member permissions, UI VI/EN/loading/retry, >=300 từ.
+
+DB: `20261130010000_word_content_management.sql` và
+`20261130020000_vietnamese_word_library.sql`. Phụ thuộc schema M4–M8;
+triển khai sau các migration M12 theo lịch sử, Flutter mới cần RPC mới.
+
+Quyết định nhỏ có thể đảo ngược: cửa sổ 10 ván, random difficulty=null, phân loại
+editorial 1/2/3, fallback chỉ nới recent exclusion. Không đổi XP/coins/timer/roles.
+VI/EN tiếp tục là hai cột hiện có: không thêm language picker hoặc locale mới.
+
+## M14–M20 — đề xuất, chưa tự phê duyệt implementation
+
+| Mốc | Scope đề xuất / phần đã có | Phần thiếu cần chốt | Phụ thuộc / DB dự kiến | Acceptance đề xuất |
+|---|---|---|---|---|
+| M14 Room & Gameplay Completion | Có create/join/leave/host/ready/timers/play-again | UX chia sẻ mã/mời phòng; room lifecycle và host/member edge cases; không viết lại engine | M13; migration chỉ nếu lifecycle cần đổi | Settings bảo toàn qua replay, game loop/recovery hoàn chỉnh, không lộ secrets |
+| M15 Progression & Economy | Có XP/level/coins/stats/reward ledger | Chốt nội dung sử dụng coins, progression dài hạn | M14; schema shop/inventory chỉ sau duyệt | Server-authoritative, không tạo tiền/duplicate reward |
+| M16 Social & Player Engagement | Có profile/history, chưa có social graph | Bạn bè/invite/engagement cần privacy và moderation rules | M14/M15; bảng quan hệ sau duyệt | Quyền dữ liệu và chặn spam rõ ràng |
+| M17 Administration & Live Operations | Content hiện quản trị bằng SQL đặc quyền | Workflow biên tập, audit, phân quyền, moderation | M13/M16; audit/admin roles sau duyệt | Ordinary player không có admin quyền |
+| M18 UI/UX & Product Polish | Có VI/EN, theme, loading/errors | Accessibility, onboarding/help, trải nghiệm nhất quán | M14–M17; thường không schema | Layout nhỏ, localization, trạng thái lỗi đầy đủ |
+| M19 Release Foundation | Có config/signing guards và runbooks | Chốt privacy/legal, store metadata, observability, packaging | M12/M18; chưa dự kiến migration | Release artifact/config có kiểm soát, chưa deploy |
+| M20 Full Integration, Acceptance & Release | Kế hoạch validation tập trung | Chạy lại toàn bộ tests và provider/device E2E, rehearsal rồi release được duyệt | Tất cả mốc trước | Chỉ đánh dấu PASS theo bằng chứng thực chạy |
+
+Cần chủ sản phẩm duyệt: scope cụ thể M14–M19; luật host kick/rejoin/room expiry,
+progression và tiêu coins, social/privacy, admin quyền, locale mới/category premium.
+Không triển khai Apple/Facebook hay thay đổi monetization theo roadmap đề xuất.
+
+Khuyến nghị M14: hoàn thiện room/game loop dựa trên cơ chế hiện có, ưu tiên
+chia sẻ mã phòng, UX trạng thái thành viên/host và replay/settings; ghi riêng
+mọi quyết định thay đổi luật trước khi triển khai. Chưa bắt đầu M14.

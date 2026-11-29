@@ -231,5 +231,13 @@
   "googleAuthFailed": "Google authentication could not be completed. Your current account is unchanged.",
   "googleAccountConflict": "This Google account already belongs to another player. No accounts or progress were changed.",
   "googleIdentityChanged": "Account linking was stopped because the player identity changed unexpectedly.",
-  "adsPrivacyOptions": "Ad privacy choices"
+  "adsPrivacyOptions": "Ad privacy choices",
+  "wordDifficulty": "Word difficulty",
+  "randomDifficulty": "Random",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "contentLoadFailed": "Could not load categories. Please retry.",
+  "retryContent": "Reload categories",
+  "errorWordContentUnavailable": "Not enough words for these settings. Ask the host to change category or difficulty."
 }

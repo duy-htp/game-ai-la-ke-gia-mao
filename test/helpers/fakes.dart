@@ -372,7 +372,26 @@ class FakeRoomRepository implements RoomRepository {
   }
 
   @override
-  Future<List<GameCategory>> loadCategories() async => const [];
+  Future<List<GameCategory>> loadCategories() async {
+    if (categoryError case final error?) throw error;
+    return categories;
+  }
+
+  Object? categoryError;
+  List<GameCategory> categories = const [
+    GameCategory(
+      key: 'food',
+      nameVi: 'Đồ ăn',
+      nameEn: 'Food',
+      isPremium: false,
+    ),
+    GameCategory(
+      key: 'technology',
+      nameVi: 'Công nghệ',
+      nameEn: 'Technology',
+      isPremium: false,
+    ),
+  ];
 
   @override
   Future<RoomRealtimeSession> connectRealtime(String roomId) async => (

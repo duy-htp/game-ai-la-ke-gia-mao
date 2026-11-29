@@ -23,7 +23,7 @@ do $$ begin perform public.create_room('impostor',6,'93000000-0000-4000-8000-000
 set local role postgres;
 create temporary table game_values as select id room_id,code from public.rooms where created_by='30000000-0000-4000-8000-00000000000a';
 grant select on game_values to authenticated;
-select is((select count(*)::integer from public.words),100,'Seeds 100 development words');
+select ok((select count(distinct lower(btrim(word_vi))) from public.words)>=300,'M13 library contains at least 300 distinct Vietnamese words');
 select is((select min(n)::integer from (select count(*) n from public.words group by category_id) x),10,'Every category has at least ten words');
 
 set local role authenticated;
