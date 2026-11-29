@@ -32,6 +32,27 @@ final class AnonymousSignInAppError extends AppError {
   const AnonymousSignInAppError() : super('anonymous_sign_in_failed');
 }
 
+final class GoogleAuthCancelledAppError extends AppError {
+  const GoogleAuthCancelledAppError() : super('google_auth_cancelled');
+}
+
+final class GoogleAuthAppError extends AppError {
+  const GoogleAuthAppError() : super('google_auth_failed');
+}
+
+final class GoogleAccountConflictAppError extends AppError {
+  const GoogleAccountConflictAppError() : super('google_account_conflict');
+}
+
+final class GoogleAuthConfigurationAppError extends AppError {
+  const GoogleAuthConfigurationAppError()
+    : super('google_auth_configuration_invalid');
+}
+
+final class AuthIdentityChangedAppError extends AppError {
+  const AuthIdentityChangedAppError() : super('auth_identity_changed');
+}
+
 final class ProfileLoadAppError extends AppError {
   const ProfileLoadAppError() : super('profile_load_failed');
 }

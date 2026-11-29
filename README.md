@@ -99,6 +99,16 @@ Ads và purchase nằm sau adapter nên provider lỗi không chặn game. Inter
 chỉ được xét sau Result, bỏ qua ván đầu và mặc định hiện mỗi ván thứ ba; Remove
 Ads authoritative sẽ chặn interstitial nhưng không chặn rewarded ad tự nguyện.
 Rewarded completion chỉ là tín hiệu UX: provider verification phía server mới có
-thể ghi ledger và cộng đúng 50 xu, tối đa ba lần theo ngày UTC. Xem checklist
+thể ghi ledger và cộng đúng 50 xu. M12 nâng giới hạn lên 10 lần/ngày UTC xử lý
+(500 xu) bằng migration mới; UI lấy hạn mức từ backend. Xem checklist
 [monetization setup](docs/monetization-setup.md); live AdMob/store/RevenueCat vẫn
 chờ cấu hình ngoài repository và kiểm thử thiết bị M12.
+
+
+## M12 và chuẩn bị M13
+
+M12 đã có Google Auth Android E2E, AdMob SSV local, UMP consent gating và
+RevenueCat non-consumable webhook/purchase reconciliation. Provider console,
+signing và physical-device E2E vẫn là điều kiện phát hành chưa hoàn tất.
+Xem [checkpoint và bàn giao](docs/m12-m13-handoff.md); chưa triển khai tính năng
+M13 khi chưa có đặc tả được chốt.

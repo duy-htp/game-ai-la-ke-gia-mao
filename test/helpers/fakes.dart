@@ -167,16 +167,68 @@ class FakeGameRepository implements GameRepository {
 }
 
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({this.error});
+  FakeAuthRepository({this.error, this.identity, this.hasSession = true});
+
+  bool hasSession;
+  int guestCalls = 0;
+
+  @override
+  Future<AuthIdentity?> restoreIdentity() async {
+    if (!hasSession) return null;
+    return ensureAuthenticated();
+  }
+
+  @override
+  Future<AuthIdentity> startGuestSession() async {
+    guestCalls++;
+    hasSession = true;
+    return ensureAuthenticated();
+  }
 
   final Object? error;
+  AuthIdentity? identity;
   int calls = 0;
+  int connectCalls = 0;
+  int refreshCalls = 0;
+
+  @override
+  Future<AuthIdentity> refreshIdentity() async {
+    refreshCalls++;
+    return ensureAuthenticated();
+  }
+
+  int googleSignInCalls = 0;
 
   @override
   Future<AuthIdentity> ensureAuthenticated() async {
     calls += 1;
     if (error case final error?) throw error;
-    return const AuthIdentity(id: '00000000-0000-4000-8000-000000000001');
+    return identity ??
+        const AuthIdentity(id: '00000000-0000-4000-8000-000000000001');
+  }
+
+  @override
+  Future<AuthIdentity> connectGoogle() async {
+    connectCalls++;
+    if (error case final error?) throw error;
+    return identity ??
+        const AuthIdentity(
+          id: 'guest',
+          isAnonymous: false,
+          googleConnected: true,
+        );
+  }
+
+  @override
+  Future<AuthIdentity> signInWithGoogle() async {
+    googleSignInCalls++;
+    if (error case final error?) throw error;
+    return identity ??
+        const AuthIdentity(
+          id: 'google',
+          isAnonymous: false,
+          googleConnected: true,
+        );
   }
 }
 

@@ -55,7 +55,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           RoutePaths.profile => null,
           _ => RoutePaths.home,
         },
-        AppSessionNeedsProfile() =>
+        AppSessionUnauthenticated() || AppSessionNeedsProfile() =>
           state.matchedLocation == RoutePaths.onboarding
               ? null
               : RoutePaths.onboarding,

@@ -11,6 +11,11 @@ abstract final class ErrorMessageMapper {
       InvalidConfigurationAppError() => localizations.errorConfiguration,
       AuthInitializationAppError() => localizations.errorAuthInitialization,
       AnonymousSignInAppError() => localizations.errorAnonymousSignIn,
+      GoogleAuthCancelledAppError() => localizations.googleAuthCancelled,
+      GoogleAuthAppError() => localizations.googleAuthFailed,
+      GoogleAccountConflictAppError() => localizations.googleAccountConflict,
+      GoogleAuthConfigurationAppError() => localizations.errorConfiguration,
+      AuthIdentityChangedAppError() => localizations.googleIdentityChanged,
       ProfileLoadAppError() => localizations.errorProfileLoad,
       InvalidUsernameAppError(reason: final reason) => switch (reason) {
         UsernameErrorReason.blank => localizations.errorUsernameBlank,

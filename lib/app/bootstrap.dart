@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -15,6 +16,11 @@ import '../features/game/data/supabase_game_repository.dart';
 import '../features/game/domain/game_repository.dart';
 import '../features/monetization/data/supabase_monetization_repository.dart';
 import '../features/monetization/domain/monetization_repository.dart';
+import '../features/monetization/domain/ads_service.dart';
+import '../features/monetization/domain/purchase_service.dart';
+import '../features/monetization/data/google_mobile_ads_service.dart';
+import '../features/monetization/data/revenuecat_purchase_service.dart';
+import '../features/monetization/data/monetization_native_config.dart';
 import 'app.dart';
 
 Future<void> bootstrap() async {
@@ -26,6 +32,8 @@ Future<void> bootstrap() async {
   RoomRepository? roomRepository;
   GameRepository? gameRepository;
   MonetizationRepository? monetizationRepository;
+  AdsService? adsService;
+  PurchaseService? purchaseService;
 
   try {
     final supabaseConfig = config.requireSupabaseConfiguration();
@@ -36,11 +44,32 @@ Future<void> bootstrap() async {
     final client = Supabase.instance.client;
     authRepository = SupabaseAuthRepository(
       SupabaseAuthRemoteDataSource(client),
+      config.hasGoogleAuthConfiguration
+          ? NativeGoogleIdentityProvider(
+              config.googleWebClientId,
+              config.googleIosClientId,
+            )
+          : null,
     );
     profileRepository = SupabaseProfileRepository(client);
     roomRepository = SupabaseRoomRepository(client);
     gameRepository = SupabaseGameRepository(client);
     monetizationRepository = SupabaseMonetizationRepository(client);
+    if (!kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.android ||
+            defaultTargetPlatform == TargetPlatform.iOS)) {
+      try {
+        final nativeMonetization = MonetizationNativeConfig.forCurrentPlatform(
+          config,
+        );
+        adsService = GoogleMobileAdsService(nativeMonetization);
+      } catch (_) {
+        logger.error('Native Ads configuration is unavailable');
+      }
+      purchaseService = RevenueCatPurchaseService(
+        config.revenueCatPublicSdkKey,
+      );
+    }
     logger.info('Application services initialized');
   } on AppError catch (error) {
     logger.error(
@@ -68,6 +97,10 @@ Future<void> bootstrap() async {
           monetizationRepositoryProvider.overrideWithValue(
             monetizationRepository,
           ),
+        if (adsService != null)
+          adsServiceProvider.overrideWithValue(adsService),
+        if (purchaseService != null)
+          purchaseServiceProvider.overrideWithValue(purchaseService),
       ],
       child: const App(),
     ),

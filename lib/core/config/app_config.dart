@@ -15,6 +15,8 @@ class AppConfig {
     this.admobAndroidRewardedId = '',
     this.admobIosRewardedId = '',
     this.revenueCatPublicSdkKey = '',
+    this.googleWebClientId = '',
+    this.googleIosClientId = '',
   });
 
   factory AppConfig.fromEnvironment({
@@ -47,6 +49,8 @@ class AppConfig {
       revenueCatPublicSdkKey: const String.fromEnvironment(
         'REVENUECAT_PUBLIC_SDK_KEY',
       ),
+      googleWebClientId: const String.fromEnvironment('GOOGLE_WEB_CLIENT_ID'),
+      googleIosClientId: const String.fromEnvironment('GOOGLE_IOS_CLIENT_ID'),
     );
   }
 
@@ -60,6 +64,12 @@ class AppConfig {
   final String admobAndroidRewardedId;
   final String admobIosRewardedId;
   final String revenueCatPublicSdkKey;
+  final String googleWebClientId;
+  final String googleIosClientId;
+
+  bool get hasGoogleAuthConfiguration =>
+      googleWebClientId.trim().isNotEmpty &&
+      googleIosClientId.trim().isNotEmpty;
 
   bool get isProduction => environment == AppEnvironment.production;
 

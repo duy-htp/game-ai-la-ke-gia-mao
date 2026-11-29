@@ -163,7 +163,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('THẮNG'), findsOneWidget);
       expect(find.textContaining('+180 XP'), findsOneWidget);
-      await tester.ensureVisible(find.byKey(const Key('edit-profile')));
+      await tester.drag(find.byType(ListView).last, const Offset(0, 700));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('edit-profile')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('edit-username')), findsOneWidget);

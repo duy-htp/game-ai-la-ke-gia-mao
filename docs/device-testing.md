@@ -36,6 +36,37 @@ ghi thiết bị, OS, build SHA và bằng chứng không chứa secret.
 | Android/Samsung | Offline entitlement | Last-confirmed true tiếp tục chặn ads | Not run |
 | Android/Samsung | Purchase cancellation | Không entitlement, game tiếp tục | Not run |
 
+M12 verification on 2026-09-28 used Pixel 8 Android 16/API 36 ARM64 and iPhone
+18 Pro/iOS 27 simulators. Android fresh launch and background/resume passed with
+local Supabase. The official Google rewarded test ad loaded and displayed;
+local completion did not change the authoritative 0-coin balance. This is only
+a partial rewarded result because production SSV was not configured. iOS fresh
+launch passed from a clean temporary checkout. Purchase, restore, reinstall,
+interstitial cadence, live SSV and physical-device rows above remain `Not run`;
+the table is intentionally not promoted to PASS from simulator evidence alone.
+
+Release configuration is fail-closed before provider testing: Android requires
+the native Gradle AdMob App ID, iOS Release/archive requires a production-shaped
+Xcode AdMob App ID, and Dart independently requires both current-platform ad-unit
+IDs. RevenueCat absence affects only purchase/restore availability.
+
+Google authentication manual E2E steps and configuration boundaries are in
+`docs/google-auth-setup.md`. Do not mark native Google authentication complete
+from build success alone; guest UID preservation, returning login, conflict,
+restart and recovery require the configured OAuth Test User on device.
+
 Supabase SDK được phép persist refresh/session token trong secure platform
 storage. Ứng dụng không persist keyword, role, vote target, Final Guess answer,
 service-role key hoặc database credential.
+
+
+## M12 rewarded SSV device acceptance (not yet run live)
+
+Current limit: +50 per verified reward, maximum 10 grants / UTC processing day,
+maximum 500 rewarded coins/day. Verify 9 grants shows 1/10 remaining and 450
+rewarded coins; tenth reaches 500 and 0/10; eleventh/duplicates add nothing.
+Use the app's server-issued opaque challenge, never a raw UID or reusable token.
+Check delayed SSV while foreground/background, offline/online and app restart:
+client callback alone must not alter coins. After bounded polling ends, refresh
+Profile/reopen it to obtain eventual server state. No live SSV PASS is implied
+by local crypto/DB tests. Follow `docs/admob-ssv.md` for console/deployment gates.

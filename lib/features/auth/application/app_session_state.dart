@@ -12,6 +12,10 @@ final class AppSessionInitializing extends AppSessionState {
   const AppSessionInitializing();
 }
 
+final class AppSessionUnauthenticated extends AppSessionState {
+  const AppSessionUnauthenticated();
+}
+
 final class AppSessionNeedsProfile extends AppSessionState {
   const AppSessionNeedsProfile({
     required this.identity,

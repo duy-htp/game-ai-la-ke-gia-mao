@@ -5,6 +5,7 @@ import '../../../core/localization/localization_extension.dart';
 import '../../../core/errors/error_message_mapper.dart';
 import '../../auth/application/app_session_controller.dart';
 import '../../auth/application/app_session_state.dart';
+import '../../auth/application/google_auth_controller.dart';
 import '../../monetization/application/monetization_controller.dart';
 import '../../monetization/domain/ads_service.dart';
 import '../../monetization/domain/purchase_service.dart';
@@ -25,8 +26,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   void initState() {
     super.initState();
     Future.microtask(() async {
+      await ref.read(monetizationControllerProvider.notifier).refresh();
       await ref.read(profileControllerProvider.notifier).refresh();
       await ref.read(gameHistoryControllerProvider.notifier).refresh();
+      await ref.read(googleAuthControllerProvider.notifier).refreshIdentity();
     });
   }
 
@@ -37,11 +40,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final history = ref.watch(gameHistoryControllerProvider);
     final action = ref.watch(profileControllerProvider);
     final monetization = ref.watch(monetizationControllerProvider);
+    final googleAuth = ref.watch(googleAuthControllerProvider);
     return Scaffold(
       key: ProfileScreen.screenKey,
       appBar: AppBar(title: Text(context.l10n.profileTitle)),
       body: RefreshIndicator(
         onRefresh: () async {
+          await ref.read(monetizationControllerProvider.notifier).refresh();
+          await ref
+              .read(googleAuthControllerProvider.notifier)
+              .refreshIdentity();
           await ref.read(profileControllerProvider.notifier).refresh();
           await ref.read(gameHistoryControllerProvider.notifier).refresh();
         },
@@ -80,6 +88,18 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
+            if (ref.watch(adsPrivacyRequiredProvider).asData?.value == true)
+              TextButton(
+                key: const Key('ads-privacy-options'),
+                onPressed: () async {
+                  final ads = ref.read(adsServiceProvider);
+                  if (ads is AdsPrivacyControls) {
+                    await (ads as AdsPrivacyControls).showPrivacyOptions();
+                    if (mounted) ref.invalidate(adsPrivacyRequiredProvider);
+                  }
+                },
+                child: Text(context.l10n.adsPrivacyOptions),
+              ),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(14),
@@ -97,7 +117,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     Text(
                       context.l10n.rewardedRemaining(
                         monetization.authoritative?.rewardedRemainingToday ?? 0,
-                        3,
+                        monetization.authoritative?.rewardedDailyMaximum ?? 0,
                       ),
                     ),
                     const Divider(),
@@ -232,6 +252,87 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     ? null
                     : ref.read(gameHistoryControllerProvider.notifier).loadMore,
                 child: Text(context.l10n.loadMore),
+              ),
+            const SizedBox(height: 16),
+            _googleAuthCard(context, googleAuth),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmReturningGoogle(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.signInExistingGoogle),
+        content: Text(context.l10n.returningGoogleWarning),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(context.l10n.continueAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      await ref
+          .read(googleAuthControllerProvider.notifier)
+          .signInToExistingAccount();
+    }
+  }
+
+  Widget _googleAuthCard(BuildContext context, GoogleAuthState googleAuth) {
+    final connected = googleAuth.identity?.googleConnected == true;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          children: [
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.account_circle_outlined),
+              title: Text(context.l10n.googleAccount),
+              subtitle: Text(
+                connected
+                    ? context.l10n.googleConnected
+                    : context.l10n.guestAccount,
+              ),
+            ),
+            if (!connected)
+              FilledButton.icon(
+                key: const Key('connect-google-account'),
+                onPressed: googleAuth.loading
+                    ? null
+                    : () => ref
+                          .read(googleAuthControllerProvider.notifier)
+                          .connectCurrentGuest(),
+                icon: googleAuth.loading
+                    ? const SizedBox.square(
+                        dimension: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.link),
+                label: Text(context.l10n.connectGoogle),
+              ),
+            if (!connected)
+              TextButton(
+                key: const Key('sign-in-existing-google'),
+                onPressed: googleAuth.loading
+                    ? null
+                    : () => _confirmReturningGoogle(context),
+                child: Text(context.l10n.signInExistingGoogle),
+              ),
+            if (googleAuth.error case final error?)
+              Text(
+                ErrorMessageMapper.localize(error, context.l10n),
+                key: const Key('google-auth-error'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
           ],
         ),

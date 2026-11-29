@@ -143,11 +143,11 @@ Complete-game soak còn kiểm tra mỗi vòng rằng profile totals tăng đún
 history mới nhất khớp game/result. Chạy cùng lệnh Milestone 9; toàn bộ database
 suite chạy bằng `npx --yes supabase@latest test db`.
 
-## Milestone 11
+## Milestone 11 / M12 rewarded SSV
 
 `monetization_test.sql` kiểm tra grants/RLS, +50 cố định, duplicate, daily limit,
 ledger/profile consistency, entitlement idempotency và out-of-order revoke.
-Race harness thực sự chạy hai verified reward event khi quota đã dùng 2/3 và hai
+Race harness thực sự chạy hai verified reward event khi quota đã dùng 9/10 và hai
 purchase event đồng thời:
 
 ```sh
@@ -158,3 +158,30 @@ Flutter dùng fake adapters, không gọi live ads/store. Controller tests kiể
 first-game/frequency, Remove Ads suppression, rewarded vẫn optional, duplicate
 callback guard, purchase/restore refresh. Provider sandbox/production matrix ở
 `docs/monetization-setup.md`.
+
+
+M12 bổ sung `admob_ssv_test.sql`: 9/10/11 grants tương ứng 450/500/500 coin,
+challenge expiry/binding, rollback, retry qua ngày UTC và denied client writes.
+Race harness kiểm tra suất thứ 10, retry và hai callback cùng transaction.
+Deno crypto/handler/RPC tests chạy offline, không gọi Google hoặc production:
+
+```sh
+npx --yes deno test --allow-env supabase/functions/admob-ssv/
+npx --yes deno check supabase/functions/admob-ssv/index.ts
+npx --yes supabase migration up --local
+npx --yes supabase test db
+bash supabase/tests/concurrency/monetization_races.sh
+flutter analyze
+flutter test
+git diff --check
+```
+
+Không dùng `db reset` cho checkpoint M12 đang có dữ liệu local. Các bài pgTAP
+rollback fixtures; race harness chỉ dọn user/test events ngẫu nhiên do nó tạo.
+
+M12 follow-up adds `entitlement_sources_test.sql` (multi-purchase refunds,
+reversal, timestamp ordering, conflicting retries and service-role boundary),
+RevenueCat handler tests and Flutter consent/purchase reconciliation tests.
+Run Edge suites for both `supabase/functions/admob-ssv/` and
+`supabase/functions/revenuecat-webhook/`. Provider console and physical-device
+acceptance remain separate; see `docs/m12-m13-handoff.md`.

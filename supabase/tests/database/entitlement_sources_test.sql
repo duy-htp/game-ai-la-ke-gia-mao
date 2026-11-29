@@ -1,0 +1,27 @@
+begin;
+select plan(13);
+insert into auth.users(id,email) values('87000000-0000-4000-8000-000000000001','entitlement-local@test');
+insert into profiles(id,username,avatar_id) values('87000000-0000-4000-8000-000000000001','Entitlement local','avatar_01');
+select set_config('request.jwt.claim.role','service_role',true);
+create function pg_temp.ent(e text,t text,a boolean,ts text) returns jsonb language sql as $$
+select process_verified_entitlement_event('87000000-0000-4000-8000-000000000001','revenuecat',e,t,a,ts::timestamptz); $$;
+select is((pg_temp.ent('event-001','purchase-a',true,'2026-01-01')->>'active')::boolean,true,'Purchase grants');
+select is((pg_temp.ent('event-002','purchase-b',true,'2026-01-02')->>'active')::boolean,true,'Second source grants');
+select is((pg_temp.ent('event-003','purchase-a',false,'2026-01-03')->>'active')::boolean,true,'Refund one preserves another');
+select is((pg_temp.ent('event-004','purchase-b',false,'2026-01-04')->>'active')::boolean,false,'Refund all removes entitlement');
+select is((pg_temp.ent('event-005','purchase-b',true,'2026-01-02')->>'active')::boolean,false,'Stale grant cannot undo refund');
+select is((pg_temp.ent('event-006','purchase-b',true,'2026-01-04')->>'active')::boolean,false,'Equal timestamp refund wins');
+select is((pg_temp.ent('event-007','purchase-b',true,'2026-01-05')->>'active')::boolean,true,'Later reversal restores');
+select is((pg_temp.ent('event-007','purchase-b',true,'2026-01-05')->>'duplicate')::boolean,true,'Identical retry idempotent');
+select throws_ok($$select pg_temp.ent('event-007','purchase-b',false,'2026-01-05')$$,'P0001','entitlement_event_conflict','Different duplicate rejected');
+insert into auth.users(id,email) values('87000000-0000-4000-8000-000000000002','entitlement-other@test');
+insert into profiles(id,username,avatar_id) values('87000000-0000-4000-8000-000000000002','Entitlement other','avatar_01');
+select throws_ok($$select process_verified_entitlement_event('87000000-0000-4000-8000-000000000002','revenuecat','event-other','purchase-b',true,'2026-01-06')$$,'P0001','purchase_owner_conflict','Transaction cannot move to another UID');
+set local role authenticated;
+select throws_ok($$select * from entitlement_sources$$,'42501',null,'Client cannot read sources');
+select throws_ok($$select process_verified_entitlement_event('87000000-0000-4000-8000-000000000002','revenuecat','event-other','purchase-b',true,'2026-01-06')$$,'42501',null,'Client cannot grant entitlement');
+reset role;
+select set_config('request.jwt.claim.role','',true);
+select throws_ok($$select pg_temp.ent('event-008','purchase-b',true,'2026-01-06')$$,'P0001','verification_required','Missing role fails closed');
+select * from finish();
+rollback;

@@ -206,7 +206,11 @@ profiles, game rewards hay stats.
 `ad_rewards` persist verified provider event, đúng 50 coins và trạng thái
 granted/daily-limit; unique `(provider,provider_event_id)` cho idempotency. RPC
 service-only khóa profile row, đếm granted trong ngày UTC rồi insert ledger và
-tăng coins trong cùng transaction. Tối đa ba grants/ngày/account.
+tăng coins trong cùng transaction. M12 nâng hạn mức thành 10 grants/ngày UTC xử lý/account (500 coin), bằng migration mới.
+RPC state trả `rewarded_daily_maximum`; client không tự quyết định quota.
+`ad_reward_challenges` lưu hash token một lần, owner từ `auth.uid()`, hạn 60 phút.
+RPC cấp thưởng chỉ dành cho service-role, consume challenge cùng transaction với ledger/profile.
+Overload M11 nhận player ID trực tiếp đã được loại bỏ.
 
 `monetization_events` là webhook event ledger. `player_entitlements` có một row
 `remove_ads` mỗi player, source transaction unique và provider timestamp. Upsert

@@ -218,5 +218,18 @@
   "purchaseFailed": "Giao dịch không thành công.",
   "restoreVerificationPending": "Đang xác minh giao dịch đã khôi phục.",
   "nothingToRestore": "Không tìm thấy giao dịch để khôi phục.",
-  "restoreFailed": "Không thể khôi phục giao dịch."
+  "restoreFailed": "Không thể khôi phục giao dịch.",
+  "continueAsGuest": "TIẾP TỤC VỚI TƯ CÁCH KHÁCH",
+  "googleAccount": "Tài khoản Google",
+  "guestAccount": "Tài khoản khách — kết nối Google để bảo vệ tiến trình.",
+  "googleConnected": "Đã kết nối Google",
+  "connectGoogle": "KẾT NỐI TÀI KHOẢN GOOGLE",
+  "signInExistingGoogle": "ĐĂNG NHẬP TÀI KHOẢN GOOGLE ĐÃ CÓ",
+  "returningGoogleWarning": "Thao tác này sẽ chuyển sang tài khoản Google đã chọn. Dữ liệu khách hiện tại vẫn thuộc tài khoản khách và sẽ không được gộp hay chuyển giao.",
+  "continueAction": "TIẾP TỤC",
+  "googleAuthCancelled": "Bạn đã hủy đăng nhập Google. Tài khoản hiện tại không thay đổi.",
+  "googleAuthFailed": "Không thể hoàn tất xác thực Google. Tài khoản hiện tại không thay đổi.",
+  "googleAccountConflict": "Tài khoản Google này đã thuộc về người chơi khác. Không tài khoản hay tiến trình nào bị thay đổi.",
+  "googleIdentityChanged": "Đã dừng liên kết vì danh tính người chơi thay đổi ngoài dự kiến.",
+  "adsPrivacyOptions": "Lựa chọn quyền riêng tư quảng cáo"
 }

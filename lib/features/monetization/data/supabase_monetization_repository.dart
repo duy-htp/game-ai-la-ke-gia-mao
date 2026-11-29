@@ -10,6 +10,21 @@ class SupabaseMonetizationRepository implements MonetizationRepository {
   final SupabaseClient _client;
 
   @override
+  Future<String> createRewardChallenge() async {
+    if (_client.auth.currentUser == null) throw const SessionExpiredAppError();
+    try {
+      final result = await _client.rpc('create_ad_reward_challenge');
+      final token = result['challenge'] as String;
+      if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(token)) {
+        throw const UnexpectedAppError();
+      }
+      return token;
+    } catch (_) {
+      throw const UnexpectedAppError();
+    }
+  }
+
+  @override
   Future<MonetizationState> fetchMyState() async {
     if (_client.auth.currentUser == null) throw const SessionExpiredAppError();
     try {

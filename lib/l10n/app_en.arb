@@ -218,5 +218,18 @@
   "purchaseFailed": "Purchase failed.",
   "restoreVerificationPending": "Restored purchases are being verified.",
   "nothingToRestore": "No purchases were found to restore.",
-  "restoreFailed": "Purchases could not be restored."
+  "restoreFailed": "Purchases could not be restored.",
+  "continueAsGuest": "CONTINUE AS GUEST",
+  "googleAccount": "Google account",
+  "guestAccount": "Guest account — connect Google to protect your progress.",
+  "googleConnected": "Google connected",
+  "connectGoogle": "CONNECT GOOGLE ACCOUNT",
+  "signInExistingGoogle": "SIGN IN TO AN EXISTING GOOGLE ACCOUNT",
+  "returningGoogleWarning": "This switches to the selected existing Google account. Your current guest data will remain with the guest account and will not be merged or transferred.",
+  "continueAction": "CONTINUE",
+  "googleAuthCancelled": "Google sign-in was cancelled. Your current account is unchanged.",
+  "googleAuthFailed": "Google authentication could not be completed. Your current account is unchanged.",
+  "googleAccountConflict": "This Google account already belongs to another player. No accounts or progress were changed.",
+  "googleIdentityChanged": "Account linking was stopped because the player identity changed unexpectedly.",
+  "adsPrivacyOptions": "Ad privacy choices"
 }

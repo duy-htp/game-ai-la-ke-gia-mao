@@ -49,7 +49,11 @@ class AppSessionController extends Notifier<AppSessionState> {
     }
 
     try {
-      final identity = await authRepository.ensureAuthenticated();
+      final identity = await authRepository.restoreIdentity();
+      if (identity == null) {
+        state = const AppSessionUnauthenticated();
+        return;
+      }
       final profile = await profileRepository.fetchOwnProfile();
       if (profile == null) {
         state = AppSessionNeedsProfile(identity: identity);

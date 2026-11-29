@@ -10,6 +10,9 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
+  String get continueAsGuest => 'TIẾP TỤC VỚI TƯ CÁCH KHÁCH';
+
+  @override
   String get gameTitle => 'AI LÀ KẺ GIẢ MẠO?';
 
   @override
@@ -99,6 +102,45 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get errorAnonymousSignIn =>
       'Không thể tạo phiên khách. Vui lòng thử lại.';
+
+  @override
+  String get googleAccount => 'Tài khoản Google';
+
+  @override
+  String get guestAccount =>
+      'Tài khoản khách — kết nối Google để bảo vệ tiến trình.';
+
+  @override
+  String get googleConnected => 'Đã kết nối Google';
+
+  @override
+  String get connectGoogle => 'KẾT NỐI TÀI KHOẢN GOOGLE';
+
+  @override
+  String get signInExistingGoogle => 'ĐĂNG NHẬP TÀI KHOẢN GOOGLE ĐÃ CÓ';
+
+  @override
+  String get returningGoogleWarning =>
+      'Thao tác này sẽ chuyển sang tài khoản Google đã chọn. Dữ liệu khách hiện tại vẫn thuộc tài khoản khách và sẽ không được gộp hay chuyển giao.';
+
+  @override
+  String get continueAction => 'TIẾP TỤC';
+
+  @override
+  String get googleAuthCancelled =>
+      'Bạn đã hủy đăng nhập Google. Tài khoản hiện tại không thay đổi.';
+
+  @override
+  String get googleAuthFailed =>
+      'Không thể hoàn tất xác thực Google. Tài khoản hiện tại không thay đổi.';
+
+  @override
+  String get googleAccountConflict =>
+      'Tài khoản Google này đã thuộc về người chơi khác. Không tài khoản hay tiến trình nào bị thay đổi.';
+
+  @override
+  String get googleIdentityChanged =>
+      'Đã dừng liên kết vì danh tính người chơi thay đổi ngoài dự kiến.';
 
   @override
   String get errorProfileLoad => 'Không thể tải hồ sơ. Vui lòng thử lại.';
@@ -625,4 +667,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get restoreFailed => 'Không thể khôi phục giao dịch.';
+
+  @override
+  String get adsPrivacyOptions => 'Lựa chọn quyền riêng tư quảng cáo';
 }

@@ -1,1 +1,3 @@
 #include "Generated.xcconfig"
+#include? "OAuth.local.xcconfig"
+ADMOB_APP_ID=$(ADMOB_IOS_APP_ID)

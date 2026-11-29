@@ -31,6 +31,7 @@ migrate_working_dir/
 
 # Local compile-time configuration. Commit only sanitized examples.
 /config/*.json
+ios/Flutter/OAuth.local.xcconfig
 !/config/*.example.json
 .pub-cache/
 .pub/

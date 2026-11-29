@@ -10,6 +10,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get continueAsGuest => 'CONTINUE AS GUEST';
+
+  @override
   String get gameTitle => 'WHO IS THE IMPOSTOR?';
 
   @override
@@ -98,6 +101,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorAnonymousSignIn =>
       'A guest session could not be created. Please retry.';
+
+  @override
+  String get googleAccount => 'Google account';
+
+  @override
+  String get guestAccount =>
+      'Guest account — connect Google to protect your progress.';
+
+  @override
+  String get googleConnected => 'Google connected';
+
+  @override
+  String get connectGoogle => 'CONNECT GOOGLE ACCOUNT';
+
+  @override
+  String get signInExistingGoogle => 'SIGN IN TO AN EXISTING GOOGLE ACCOUNT';
+
+  @override
+  String get returningGoogleWarning =>
+      'This switches to the selected existing Google account. Your current guest data will remain with the guest account and will not be merged or transferred.';
+
+  @override
+  String get continueAction => 'CONTINUE';
+
+  @override
+  String get googleAuthCancelled =>
+      'Google sign-in was cancelled. Your current account is unchanged.';
+
+  @override
+  String get googleAuthFailed =>
+      'Google authentication could not be completed. Your current account is unchanged.';
+
+  @override
+  String get googleAccountConflict =>
+      'This Google account already belongs to another player. No accounts or progress were changed.';
+
+  @override
+  String get googleIdentityChanged =>
+      'Account linking was stopped because the player identity changed unexpectedly.';
 
   @override
   String get errorProfileLoad =>
@@ -630,4 +672,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreFailed => 'Purchases could not be restored.';
+
+  @override
+  String get adsPrivacyOptions => 'Ad privacy choices';
 }
