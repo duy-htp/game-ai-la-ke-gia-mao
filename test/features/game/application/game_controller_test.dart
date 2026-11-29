@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:ai_la_ke_gia_mao/features/game/domain/game_snapshot.dart';
 import 'package:ai_la_ke_gia_mao/core/config/app_config.dart';
 import 'package:ai_la_ke_gia_mao/core/config/app_environment.dart';
 import 'package:ai_la_ke_gia_mao/core/errors/app_error.dart';
@@ -33,7 +36,67 @@ ProviderContainer makeContainer(FakeGameRepository games) => ProviderContainer(
     gameRepositoryProvider.overrideWithValue(games),
   ],
 );
+
+class _DelayedGame extends FakeGameRepository {
+  Completer<GameSnapshot?> pending = Completer<GameSnapshot?>();
+  @override
+  Future<GameSnapshot?> loadCurrentGame() => pending.future;
+}
+
+class _DelayedStart extends FakeGameRepository {
+  final pending = Completer<GameSnapshot>();
+  @override
+  Future<GameSnapshot> startGame(String requestId) {
+    startCalls++;
+    return pending.future;
+  }
+}
+
 void main() {
+  test(
+    'duplicate starts are suppressed and late start cannot restore a left room',
+    () async {
+      final games = _DelayedStart();
+      final container = makeContainer(games);
+      addTearDown(container.dispose);
+      await container.read(appSessionControllerProvider.notifier).initialize();
+      final controller = container.read(gameControllerProvider.notifier);
+      final pending = controller.startGame();
+      await controller.startGame();
+      expect(games.startCalls, 1);
+      container.read(appSessionControllerProvider.notifier).clearRoom();
+      games.pending.complete(sampleGame);
+      await pending;
+      expect(
+        (container.read(appSessionControllerProvider) as AppSessionReady).game,
+        isNull,
+      );
+    },
+  );
+
+  test('old game refresh cannot cross replay boundary', () async {
+    final games = _DelayedGame();
+    final container = makeContainer(games);
+    addTearDown(container.dispose);
+    final session = container.read(appSessionControllerProvider.notifier);
+    // Initialization also loads the current game; provide its response first.
+    games.pending.complete(sampleGame);
+    await session.initialize();
+    // Delay the next read until after the replay boundary.
+    final delayed = Completer<GameSnapshot?>();
+    games.pending = delayed;
+    final refreshing = container
+        .read(gamePhaseControllerProvider.notifier)
+        .refresh();
+    session.applyRecovered(room: sampleRoom, game: null);
+    delayed.complete(sampleGame);
+    await refreshing;
+    expect(
+      (container.read(appSessionControllerProvider) as AppSessionReady).game,
+      isNull,
+    );
+  });
+
   test('start success stores authoritative public game', () async {
     final games = FakeGameRepository();
     final container = makeContainer(games);
@@ -47,10 +110,11 @@ void main() {
     );
   });
   test('start failure exposes safe typed state', () async {
-    final games = FakeGameRepository(error: const GameOperationAppError());
+    final games = FakeGameRepository();
     final container = makeContainer(games);
     addTearDown(container.dispose);
     await container.read(appSessionControllerProvider.notifier).initialize();
+    games.error = const GameOperationAppError();
     await container.read(gameControllerProvider.notifier).startGame();
     expect(container.read(gameControllerProvider), isA<GameActionError>());
   });
@@ -70,10 +134,11 @@ void main() {
   test(
     'clue submission trims input and generic failure remains typed',
     () async {
-      final games = FakeGameRepository(error: const InvalidClueAppError());
+      final games = FakeGameRepository();
       final container = makeContainer(games);
       addTearDown(container.dispose);
       await container.read(appSessionControllerProvider.notifier).initialize();
+      games.error = const InvalidClueAppError();
       await container
           .read(gamePhaseControllerProvider.notifier)
           .submitClue('  test  ');

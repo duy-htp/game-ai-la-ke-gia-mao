@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/errors/error_message_mapper.dart';
+import '../../room/application/room_action_state.dart';
+import '../../room/presentation/leave_room_confirmation.dart';
 import '../../../core/localization/localization_extension.dart';
 import '../../auth/application/app_session_controller.dart';
 import '../../auth/application/app_session_state.dart';
@@ -23,7 +26,17 @@ class GameResultScreen extends ConsumerWidget {
     final host = session.room?.hostId == session.profile.id;
     final oldLevel =
         ((result.reward.newXp - result.reward.xpGained) ~/ 500) + 1;
-    final busy = ref.watch(gamePhaseControllerProvider) is GamePhaseSubmitting;
+    final phaseAction = ref.watch(gamePhaseControllerProvider);
+    final roomAction = ref.watch(roomControllerProvider);
+    final busy =
+        phaseAction is GamePhaseSubmitting ||
+        roomAction is RoomActionSubmitting;
+    final ownRole = game.participants
+        .where((p) => p.playerId == session.profile.id)
+        .firstOrNull
+        ?.role;
+    final won =
+        (ownRole == 'impostor') == (result.winnerTeam == WinnerTeam.impostor);
     return Scaffold(
       key: screenKey,
       appBar: AppBar(title: Text(context.l10n.gameResultTitle)),
@@ -37,7 +50,13 @@ class GameResultScreen extends ConsumerWidget {
                 : context.l10n.impostorTeamWins,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
+          if (ownRole != null)
+            Text(won ? context.l10n.playerWon : context.l10n.playerLost),
           Text(context.l10n.resultKeyword(keyword)),
+          if (phaseAction is GamePhaseFailure)
+            Text(ErrorMessageMapper.localize(phaseAction.error, context.l10n)),
+          if (roomAction is RoomActionError)
+            Text(ErrorMessageMapper.localize(roomAction.error, context.l10n)),
           Text(switch (result.reason) {
             GameResultReason.normalEliminated =>
               context.l10n.resultReasonNormalEliminated,
@@ -53,12 +72,26 @@ class GameResultScreen extends ConsumerWidget {
               title: Text(p.username),
               subtitle: Text(
                 p.role == 'impostor'
-                    ? context.l10n.youAreImpostor
-                    : context.l10n.youAreNormal,
+                    ? context.l10n.resultImpostorRole
+                    : context.l10n.resultNormalRole,
               ),
-              trailing: p.playerId == result.eliminatedPlayerId
-                  ? const Icon(Icons.close)
-                  : null,
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (game.voting != null)
+                    Text(
+                      context.l10n.resultVoteCount(
+                        game.voting!.results
+                                .where((v) => v.playerId == p.playerId)
+                                .firstOrNull
+                                ?.voteCount ??
+                            0,
+                      ),
+                    ),
+                  if (p.playerId == result.eliminatedPlayerId)
+                    const Icon(Icons.close),
+                ],
+              ),
             ),
           Card(
             child: Padding(
@@ -97,8 +130,20 @@ class GameResultScreen extends ConsumerWidget {
           else
             Text(context.l10n.waitingForHost),
           OutlinedButton(
-            onPressed: () =>
-                ref.read(roomControllerProvider.notifier).leaveRoom(),
+            key: const Key('leave-result-room'),
+            onPressed: busy
+                ? null
+                : () async {
+                    if (await confirmLeaveRoom(context) && context.mounted) {
+                      final current = ref.read(appSessionControllerProvider);
+                      if (current is AppSessionReady &&
+                          current.game?.gameId == game.gameId) {
+                        await ref
+                            .read(roomControllerProvider.notifier)
+                            .leaveRoom();
+                      }
+                    }
+                  },
             child: Text(context.l10n.leaveRoom),
           ),
         ],
@@ -118,7 +163,8 @@ class _ResultAdGateState extends ConsumerState<_ResultAdGate> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(monetizationControllerProvider.notifier).onResultVisible();
+      if (mounted)
+        ref.read(monetizationControllerProvider.notifier).onResultVisible();
     });
   }
 

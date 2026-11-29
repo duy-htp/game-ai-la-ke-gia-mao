@@ -21,7 +21,11 @@ abstract interface class RoomRepository {
 
   Future<RoomSnapshot> setReady(bool isReady);
 
-  Future<RoomSnapshot> updateSettings(LobbySettings settings);
+  Future<RoomSnapshot> updateSettings(
+    LobbySettings settings, {
+    int? expectedRevision,
+    String? expectedRoomId,
+  });
 
   Future<List<GameCategory>> loadCategories();
 

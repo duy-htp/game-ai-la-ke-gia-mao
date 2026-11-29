@@ -14,6 +14,7 @@ import 'app_session_state.dart';
 
 class AppSessionController extends Notifier<AppSessionState> {
   Future<void>? _pendingInitialization;
+  int contextGeneration = 0;
 
   @override
   AppSessionState build() => const AppSessionInitializing();
@@ -25,6 +26,7 @@ class AppSessionController extends Notifier<AppSessionState> {
   }
 
   Future<void> _initialize() async {
+    contextGeneration++;
     state = const AppSessionInitializing();
     final config = ref.read(appConfigProvider);
     try {
@@ -108,14 +110,20 @@ class AppSessionController extends Notifier<AppSessionState> {
               existing.revision > room.revision) {
         return;
       }
-      state = AppSessionReady(current.profile, room: room, game: current.game);
+      if (current.room?.roomId != room.roomId) contextGeneration++;
+      state = AppSessionReady(
+        current.profile,
+        room: room,
+        game: current.room?.roomId == room.roomId ? current.game : null,
+      );
     }
   }
 
   void setProfile(PlayerProfile profile) {
     final current = state;
     if (current is AppSessionReady) {
-      if (current.profile == profile) return;
+      if (current.profile.id != profile.id || current.profile == profile)
+        return;
       state = AppSessionReady(profile, room: current.room, game: current.game);
     }
   }
@@ -123,6 +131,7 @@ class AppSessionController extends Notifier<AppSessionState> {
   void clearRoom() {
     final current = state;
     if (current is AppSessionReady) {
+      contextGeneration++;
       state = AppSessionReady(current.profile);
     }
   }
@@ -137,6 +146,7 @@ class AppSessionController extends Notifier<AppSessionState> {
           existing.revision > game.revision) {
         return;
       }
+      if (existing?.gameId != game?.gameId) contextGeneration++;
       state = AppSessionReady(current.profile, room: current.room, game: game);
     }
   }
@@ -161,6 +171,9 @@ class AppSessionController extends Notifier<AppSessionState> {
         game.revision < existingGame.revision) {
       return;
     }
+    if (existingRoom?.roomId != room?.roomId ||
+        existingGame?.gameId != game?.gameId)
+      contextGeneration++;
     state = AppSessionReady(current.profile, room: room, game: game);
   }
 }

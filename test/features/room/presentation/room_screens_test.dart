@@ -1,3 +1,6 @@
+import 'package:ai_la_ke_gia_mao/features/auth/application/app_session_controller.dart';
+import 'package:ai_la_ke_gia_mao/features/room/domain/room_snapshot.dart';
+import 'package:ai_la_ke_gia_mao/features/room/domain/lobby_settings.dart';
 import 'package:ai_la_ke_gia_mao/app/app.dart';
 import 'package:ai_la_ke_gia_mao/core/config/app_config.dart';
 import 'package:ai_la_ke_gia_mao/core/config/app_environment.dart';
@@ -55,6 +58,64 @@ Future<ProviderContainer> _pump(
 }
 
 void main() {
+  testWidgets(
+    'dirty settings cannot overwrite a newer authoritative snapshot',
+    (tester) async {
+      final rooms = FakeRoomRepository(currentRoom: sampleRoom);
+      final container = await _pump(tester, rooms);
+      await tester.ensureVisible(find.byKey(const Key('difficulty-selector')));
+      await tester.tap(find.byKey(const Key('difficulty-selector')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Khó').last);
+      await tester.pumpAndSettle();
+      container
+          .read(appSessionControllerProvider.notifier)
+          .setRoom(
+            RoomSnapshot(
+              roomId: sampleRoom.roomId,
+              code: sampleRoom.code,
+              gameType: sampleRoom.gameType,
+              status: sampleRoom.status,
+              maxPlayers: sampleRoom.maxPlayers,
+              hostId: sampleRoom.hostId,
+              members: sampleRoom.members,
+              revision: sampleRoom.revision + 1,
+              settings: const LobbySettings(
+                impostorCount: 1,
+                categoryKey: 'food',
+                clueSeconds: 45,
+                discussionSeconds: 120,
+              ),
+            ),
+          );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('reload-room-settings')), findsOneWidget);
+      expect(
+        tester
+            .widget<FilledButton>(find.byKey(const Key('save-settings-button')))
+            .onPressed,
+        isNull,
+      );
+      expect(rooms.settingsCalls, 0);
+      await tester.ensureVisible(find.byKey(const Key('reload-room-settings')));
+      await tester.tap(find.byKey(const Key('reload-room-settings')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('reload-room-settings')), findsNothing);
+    },
+  );
+
+  testWidgets('cancel leave preserves room membership', (tester) async {
+    final rooms = FakeRoomRepository(currentRoom: sampleRoom);
+    await _pump(tester, rooms, locale: const Locale('en'));
+    await tester.ensureVisible(find.byKey(const Key('leave-room-button')));
+    await tester.tap(find.byKey(const Key('leave-room-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('CANCEL'));
+    await tester.pumpAndSettle();
+    expect(rooms.leaveCalls, 0);
+    expect(find.byKey(RoomScreen.screenKey), findsOneWidget);
+  });
+
   testWidgets('host saves server category and difficulty together', (
     tester,
   ) async {
@@ -180,6 +241,9 @@ void main() {
     await tester.tap(find.byKey(const Key('leave-room-button')));
     await tester.pumpAndSettle();
 
+    expect(rooms.leaveCalls, 0);
+    await tester.tap(find.byKey(const Key('confirm-leave-room')));
+    await tester.pumpAndSettle();
     expect(rooms.leaveCalls, 1);
     expect(find.byKey(HomeScreen.screenKey), findsOneWidget);
   });

@@ -35,6 +35,13 @@ abstract final class ErrorMessageMapper {
       InvalidMaxPlayersAppError() => localizations.errorInvalidMaxPlayers,
       ProfileRequiredAppError() => localizations.errorProfileRequired,
       NotRoomMemberAppError() => localizations.errorNotRoomMember,
+      StaleRoomSettingsAppError() => localizations.staleRoomSettings,
+      HostRequiredAppError() => localizations.hostActionRequired,
+      GameStartBlockedAppError(reason: final reason) => switch (reason) {
+        GameStartBlockedReason.players => localizations.minimumPlayersRequired,
+        GameStartBlockedReason.readiness => localizations.playersNotReady,
+        GameStartBlockedReason.settings => localizations.invalidLobbySettings,
+      },
       RoomOperationAppError() => localizations.errorRoomOperation,
       RoomInGameAppError() => localizations.errorRoomInGame,
       WordContentUnavailableAppError() =>

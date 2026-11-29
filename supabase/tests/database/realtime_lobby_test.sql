@@ -48,7 +48,7 @@ select is((public.get_current_room()->>'can_start')::boolean, true, 'Three playe
 
 select set_config('request.jwt.claim.sub', '20000000-0000-4000-8000-00000000000a', true);
 select throws_ok($$ select public.set_ready(true) $$, 'P0001', 'host_ready_not_allowed', 'Host readiness is forbidden and ignored');
-select lives_ok($$ select public.update_room_settings(1, 'food', 45, 120) $$, 'Host updates valid settings');
+select lives_ok($$ select public.update_room_content_settings(1, 'food', 45, 120, null, (get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid) $$, 'Host updates valid settings');
 select is((public.get_current_room()->'settings'->>'category_key'), 'food', 'Snapshot contains selected category');
 select is((public.get_current_room()->'settings'->>'clue_seconds')::integer, 45, 'Snapshot contains timers');
 select is((public.get_current_room()->>'can_start')::boolean, false, 'Settings change resets start eligibility');
@@ -58,18 +58,18 @@ select is((select count(*)::integer from public.room_players where room_id = (se
 
 set local role authenticated;
 select set_config('request.jwt.claim.sub', '20000000-0000-4000-8000-00000000000b', true);
-select throws_ok($$ select public.update_room_settings(1, 'food', 30, 90) $$, 'P0001', 'host_required', 'Non-host cannot update settings');
+select throws_ok($$ select public.update_room_content_settings(1, 'food', 30, 90, null, (get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid) $$, 'P0001', 'host_required', 'Non-host cannot update settings');
 select set_config('request.jwt.claim.sub', '20000000-0000-4000-8000-00000000000a', true);
-select throws_ok($$ select public.update_room_settings(3, 'food', 30, 90) $$, 'P0001', 'invalid_impostor_count', 'Invalid impostor count rejected');
-select throws_ok($$ select public.update_room_settings(1, 'food', 20, 90) $$, 'P0001', 'invalid_clue_time', 'Invalid clue timer rejected');
-select throws_ok($$ select public.update_room_settings(1, 'food', 30, 30) $$, 'P0001', 'invalid_discussion_time', 'Invalid discussion timer rejected');
-select throws_ok($$ select public.update_room_settings(1, 'missing', 30, 90) $$, 'P0001', 'invalid_category', 'Unknown category rejected');
+select throws_ok($$ select public.update_room_content_settings(3, 'food', 30, 90, null, (get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid) $$, 'P0001', 'invalid_impostor_count', 'Invalid impostor count rejected');
+select throws_ok($$ select public.update_room_content_settings(1, 'food', 20, 90, null, (get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid) $$, 'P0001', 'invalid_clue_time', 'Invalid clue timer rejected');
+select throws_ok($$ select public.update_room_content_settings(1, 'food', 30, 30, null, (get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid) $$, 'P0001', 'invalid_discussion_time', 'Invalid discussion timer rejected');
+select throws_ok($$ select public.update_room_content_settings(1, 'missing', 30, 90, null, (get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid) $$, 'P0001', 'invalid_category', 'Unknown category rejected');
 
 set local role postgres;
 update public.categories set is_active = false where key = 'jobs';
 set local role authenticated;
-select throws_ok($$ select public.update_room_settings(1, 'jobs', 30, 90) $$, 'P0001', 'invalid_category', 'Inactive category rejected');
-select lives_ok($$ select public.update_room_settings(2, 'random', 30, 90) $$, 'Two impostors allowed for capacity eight');
+select throws_ok($$ select public.update_room_content_settings(1, 'jobs', 30, 90, null, (get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid) $$, 'P0001', 'invalid_category', 'Inactive category rejected');
+select lives_ok($$ select public.update_room_content_settings(2, 'random', 30, 90, null, (get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid) $$, 'Two impostors allowed for capacity eight');
 select ok((public.get_current_room()->'settings'->>'category_key') is null, 'Random category is represented by null stable identity');
 select ok((public.get_current_room()->'members'->0) ? 'is_ready', 'Safe snapshot contains ready state');
 select ok(public.get_current_room() ?& array['revision', 'settings', 'can_start'], 'Safe snapshot contains lobby authority fields');

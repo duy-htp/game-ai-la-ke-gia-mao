@@ -88,7 +88,11 @@ class SupabaseRoomRepository implements RoomRepository {
   }
 
   @override
-  Future<RoomSnapshot> updateSettings(LobbySettings settings) async {
+  Future<RoomSnapshot> updateSettings(
+    LobbySettings settings, {
+    int? expectedRevision,
+    String? expectedRoomId,
+  }) async {
     try {
       return _parseSnapshot(
         await _client.rpc<Object?>(
@@ -97,6 +101,8 @@ class SupabaseRoomRepository implements RoomRepository {
             'p_impostor_count': settings.impostorCount,
             'p_category_key': settings.categoryKey ?? 'random',
             'p_word_difficulty': settings.wordDifficulty,
+            'p_expected_revision': expectedRevision,
+            'p_expected_room_id': expectedRoomId,
             'p_clue_seconds': settings.clueSeconds,
             'p_discussion_seconds': settings.discussionSeconds,
           },

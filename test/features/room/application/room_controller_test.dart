@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:ai_la_ke_gia_mao/features/room/domain/room_code.dart';
+import 'package:ai_la_ke_gia_mao/features/room/domain/room_snapshot.dart';
 import 'package:ai_la_ke_gia_mao/core/config/app_config.dart';
 import 'package:ai_la_ke_gia_mao/core/config/app_environment.dart';
 import 'package:ai_la_ke_gia_mao/core/errors/app_error.dart';
@@ -42,7 +46,42 @@ Future<void> _initialize(ProviderContainer container) async {
   await container.read(appSessionControllerProvider.notifier).initialize();
 }
 
+class _DelayedJoin extends FakeRoomRepository {
+  final pending = Completer<RoomSnapshot>();
+  @override
+  Future<RoomSnapshot> joinRoom(RoomCode code) {
+    joinCalls++;
+    return pending.future;
+  }
+}
+
 void main() {
+  test(
+    'duplicate join is blocked and delayed response cannot restore a left room',
+    () async {
+      final rooms = _DelayedJoin();
+      final container = _container(rooms);
+      addTearDown(container.dispose);
+      await _initialize(container);
+      final controller = container.read(roomControllerProvider.notifier);
+      final joining = controller.joinRoom('AB2K9P');
+      controller.clearError();
+      await controller.joinRoom('AB2K9P');
+      expect(rooms.joinCalls, 1);
+      expect(
+        container.read(roomControllerProvider),
+        isA<RoomActionSubmitting>(),
+      );
+      container.read(appSessionControllerProvider.notifier).clearRoom();
+      rooms.pending.complete(sampleRoom);
+      await joining;
+      expect(
+        (container.read(appSessionControllerProvider) as AppSessionReady).room,
+        isNull,
+      );
+    },
+  );
+
   test('create room success updates authoritative application state', () async {
     final rooms = FakeRoomRepository();
     final container = _container(rooms);
@@ -217,5 +256,7 @@ void main() {
 
     expect(rooms.settingsCalls, 1);
     expect(rooms.submittedSettings, settings);
+    expect(rooms.submittedSettingsRevision, sampleRoom.revision);
+    expect(rooms.submittedSettingsRoomId, sampleRoom.roomId);
   });
 }

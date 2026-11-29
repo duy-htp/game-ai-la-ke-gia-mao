@@ -1351,6 +1351,102 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa đủ từ cho lựa chọn này. Chủ phòng hãy đổi chủ đề hoặc độ khó.'**
   String get errorWordContentUnavailable;
+
+  /// No description provided for @roomInvitation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào chơi AI LÀ KẺ GIẢ MẠO? cùng tôi! Mã phòng: {code}. Mở ứng dụng và nhập mã để tham gia.'**
+  String roomInvitation(String code);
+
+  /// No description provided for @copyRoomCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép mã phòng'**
+  String get copyRoomCode;
+
+  /// No description provided for @shareRoomCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ mã phòng'**
+  String get shareRoomCode;
+
+  /// No description provided for @roomCodeCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép mã phòng'**
+  String get roomCodeCopied;
+
+  /// No description provided for @roomInvitationFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thể sao chép hoặc chia sẻ. Hãy thử lại.'**
+  String get roomInvitationFailed;
+
+  /// No description provided for @staleRoomSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt phòng đã thay đổi. Tải lại cài đặt trước khi lưu.'**
+  String get staleRoomSettings;
+
+  /// No description provided for @reloadRoomSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải lại cài đặt'**
+  String get reloadRoomSettings;
+
+  /// No description provided for @hostActionRequired.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ chủ phòng mới thực hiện được thao tác này.'**
+  String get hostActionRequired;
+
+  /// No description provided for @playersNotReady.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ các thành viên sẵn sàng rồi thử lại.'**
+  String get playersNotReady;
+
+  /// No description provided for @leaveRoomConfirmation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn muốn rời phòng này?'**
+  String get leaveRoomConfirmation;
+
+  /// No description provided for @leaveRoomExplanation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn sẽ trở về màn hình chính nếu máy chủ chấp nhận yêu cầu rời phòng.'**
+  String get leaveRoomExplanation;
+
+  /// No description provided for @playerWon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã thắng ván này!'**
+  String get playerWon;
+
+  /// No description provided for @playerLost.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã thua ván này.'**
+  String get playerLost;
+
+  /// No description provided for @resultNormalRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người thường'**
+  String get resultNormalRole;
+
+  /// No description provided for @resultImpostorRole.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kẻ giả mạo'**
+  String get resultImpostorRole;
+
+  /// No description provided for @resultVoteCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} phiếu'**
+  String resultVoteCount(int count);
 }
 
 class _AppLocalizationsDelegate

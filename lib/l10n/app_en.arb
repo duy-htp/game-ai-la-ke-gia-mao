@@ -239,5 +239,36 @@
   "difficultyHard": "Hard",
   "contentLoadFailed": "Could not load categories. Please retry.",
   "retryContent": "Reload categories",
-  "errorWordContentUnavailable": "Not enough words for these settings. Ask the host to change category or difficulty."
+  "errorWordContentUnavailable": "Not enough words for these settings. Ask the host to change category or difficulty.",
+  "roomInvitation": "Join me in AI LÀ KẺ GIẢ MẠO?! Room code: {code}. Open the app and enter the code to join.",
+  "copyRoomCode": "Copy room code",
+  "shareRoomCode": "Share room code",
+  "roomCodeCopied": "Room code copied",
+  "roomInvitationFailed": "Could not copy or share. Please try again.",
+  "staleRoomSettings": "Room settings changed. Reload settings before saving.",
+  "reloadRoomSettings": "Reload settings",
+  "hostActionRequired": "Only the host can perform this action.",
+  "playersNotReady": "Wait for all members to be ready, then retry.",
+  "leaveRoomConfirmation": "Leave this room?",
+  "leaveRoomExplanation": "You will return home when the server accepts your request to leave.",
+  "playerWon": "You won this game!",
+  "playerLost": "You lost this game.",
+  "resultNormalRole": "Normal player",
+  "resultImpostorRole": "Impostor",
+  "resultVoteCount": "{count} votes",
+  "@roomInvitation": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@resultVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+
 }

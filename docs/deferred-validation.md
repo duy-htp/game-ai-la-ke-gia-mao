@@ -8,6 +8,7 @@ M12 audit lại. Không ghi deferred là PASS. Không disable/weaken tests.
 
 M12: **FEATURE COMPLETE — INTEGRATION AND ACCEPTANCE DEFERRED**.
 M13: **IMPLEMENTED — VALIDATION DEFERRED**; chưa là release certification.
+M14: **IMPLEMENTED — VALIDATION DEFERRED**; chưa compile native hoặc chạy E2E.
 
 ## Kết quả M12 đã có (bằng chứng lịch sử, không chạy lại ở M13)
 
@@ -26,6 +27,7 @@ Theo thứ tự, chưa production deployment:
 2. `20261129010000_entitlement_sources.sql` — đã chạy local M12.
 3. `20261130010000_word_content_management.sql` — M13, chưa chạy kể cả local.
 4. `20261130020000_vietnamese_word_library.sql` — M13, chưa chạy kể cả local.
+5. `20261201010000_room_settings_revision.sql` — M14, chưa apply; yêu cầu client mới (room ID + revision), không hỗ trợ signature cũ.
 
 Pending Edge Functions: `admob-ssv`, `revenuecat-webhook`.
 Không sửa/deploy lại M11. M13 không cần Edge Function mới. Flutter M13 dùng
@@ -47,7 +49,7 @@ Old `update_room_settings` vẫn hoạt động và giữ difficulty hiện có.
 ## M13 tests đã viết, CHƯA CHẠY
 
 - `supabase/tests/database/word_content_test.sql`: role/grants, host-only settings,
-  random default, legacy RPC compatibility, filtering, ready reset, reserved four
+  random default, settings/difficulty persistence (caller nâng cấp theo M14), filtering, ready reset, reserved four
   choices, hidden snapshots, live-content edit guard, retirement, recent/fallback,
   empty pool và insufficient distractors.
 - Cập nhật `secure_game_engine_test.sql`: >=300 distinct Vietnamese words thay
@@ -76,7 +78,38 @@ Old `update_room_settings` vẫn hoạt động và giữ difficulty hiện có.
 - M12 polling có giới hạn; outage vượt retry window provider cần vận hành xử lý.
 - M13 còn cần concurrency review cho content maintenance đồng thời start game.
 
-## M14–M19
+## M14 tests đã viết/cập nhật, CHƯA CHẠY
+
+- `room_invitation_test.dart`: normalized clipboard, native share VI/EN, platform error.
+- `room_controller_test.dart`: duplicate join, pending guard, stale response sau leave,
+  expected revision truyền xuống repository.
+- `game_controller_test.dart`: duplicate start, late start sau leave, game refresh
+  trước replay không hồi sinh game đã clear.
+- `room_screens_test.dart`: dirty draft conflict/reload, disabled save, leave confirm/cancel.
+- `error_message_mapper_test.dart`: lỗi M14 an toàn, localize VI/EN.
+- `room_settings_revision_test.sql`: 13 assertions cho CAS revision + room ID,
+  stale/no revision rejection, legacy public path removal, private helper denial,
+  host/member permission, difficulty persistence và readiness reset.
+- `realtime_lobby_test.sql` và `word_content_test.sql`: callers nâng cấp theo RPC mới,
+  giữ authorization và content assertions.
+- Tests cũ về normalize/create/join/start idempotency/replay/deadlines/recovery được giữ.
+- Chỉ gen-l10n và dart format đã thực thi. Không ghi PASS cho bất kỳ test deferred nào.
+
+Acceptance M14 còn phải chạy:
+- [ ] Flutter analyze/unit/widget, bao gồm role secret dispose/game transition.
+- [ ] DB migration/grants/schema cache, CAS race hai host requests cùng revision:
+  chỉ một settings khác được ghi; request còn lại stale, không partial reset ready.
+- [ ] Client cũ bị từ chối an toàn; rollout đồng bộ client/backend.
+- [ ] Native compile Android/iOS; share/cancel/no-handler và iPad popover.
+- [ ] Full loop nhiều thiết bị qua mọi phase, replay nhiều ván/settings/recent words.
+- [ ] Network loss/resume/restart, late responses và realtime unsubscribe sau leave.
+- [ ] Result rewards chỉ server, không duplicate ledger; host/member/outsider secret isolation.
+- [ ] Leave host/member/active-game vẫn đúng luật server hiện hữu; VI/EN small-screen UI.
+- [ ] Chạy lại toàn bộ suites M12/M13/M14 khi đến đợt validation được duyệt.
+
+Chi tiết/giới hạn/tương thích: [M14 room gameplay](m14-room-gameplay.md).
+
+## M15–M19
 
 Scope chưa duyệt/chưa triển khai. Mỗi mốc phải bổ sung tests viết mới, migrations,
 provider dependencies, limitations và validation chưa chạy vào tài liệu này.
@@ -96,3 +129,6 @@ Không tạo migration trống hoặc speculative schema.
 - [ ] Physical-device iOS/Android, recovery/restart/network/lifecycle.
 - [ ] Signing/package/store privacy và release approval.
 - [ ] Staging rehearsal và production rollout chỉ sau phê duyệt.
+
+Kiểm tra vệ sinh diff M14: `git diff --check` đã chạy, không có lỗi whitespace.
+Đây không phải kết quả analyze/test hoặc chứng nhận build.

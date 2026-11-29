@@ -700,4 +700,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorWordContentUnavailable =>
       'Not enough words for these settings. Ask the host to change category or difficulty.';
+
+  @override
+  String roomInvitation(String code) {
+    return 'Join me in AI LÀ KẺ GIẢ MẠO?! Room code: $code. Open the app and enter the code to join.';
+  }
+
+  @override
+  String get copyRoomCode => 'Copy room code';
+
+  @override
+  String get shareRoomCode => 'Share room code';
+
+  @override
+  String get roomCodeCopied => 'Room code copied';
+
+  @override
+  String get roomInvitationFailed =>
+      'Could not copy or share. Please try again.';
+
+  @override
+  String get staleRoomSettings =>
+      'Room settings changed. Reload settings before saving.';
+
+  @override
+  String get reloadRoomSettings => 'Reload settings';
+
+  @override
+  String get hostActionRequired => 'Only the host can perform this action.';
+
+  @override
+  String get playersNotReady => 'Wait for all members to be ready, then retry.';
+
+  @override
+  String get leaveRoomConfirmation => 'Leave this room?';
+
+  @override
+  String get leaveRoomExplanation =>
+      'You will return home when the server accepts your request to leave.';
+
+  @override
+  String get playerWon => 'You won this game!';
+
+  @override
+  String get playerLost => 'You lost this game.';
+
+  @override
+  String get resultNormalRole => 'Normal player';
+
+  @override
+  String get resultImpostorRole => 'Impostor';
+
+  @override
+  String resultVoteCount(int count) {
+    return '$count votes';
+  }
 }

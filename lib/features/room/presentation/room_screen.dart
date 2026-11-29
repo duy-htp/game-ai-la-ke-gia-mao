@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/errors/error_message_mapper.dart';
+import '../../../core/recovery/recovery_controller.dart';
+import '../domain/room_invitation.dart';
+import 'leave_room_confirmation.dart';
 import '../../../core/localization/localization_extension.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../auth/application/app_session_controller.dart';
@@ -26,6 +30,34 @@ class RoomScreen extends ConsumerStatefulWidget {
 class _RoomScreenState extends ConsumerState<RoomScreen> {
   LobbySettings? _draft;
   LobbySettings? _draftBase;
+  String? _draftRoom;
+  bool _inviting = false;
+
+  Future<void> _invite(bool share) async {
+    if (_inviting) return;
+    final session = ref.read(appSessionControllerProvider);
+    if (session is! AppSessionReady || session.room == null) return;
+    setState(() => _inviting = true);
+    try {
+      final service = ref.read(roomInvitationProvider);
+      if (share) {
+        await service.share(session.room!.code, context.l10n);
+      } else {
+        await service.copy(session.room!.code);
+        if (mounted)
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(context.l10n.roomCodeCopied)));
+      }
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.roomInvitationFailed)),
+        );
+    } finally {
+      if (mounted) setState(() => _inviting = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,11 +74,15 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
         action is RoomActionSubmitting || gameAction is GameActionSubmitting;
     // Preserve an unsaved host draft across membership/ready revisions. Only an
     // authoritative settings change replaces it.
-    if (_draft == null ||
+    if (!isHost ||
+        _draftRoom != room.roomId ||
+        _draft == null ||
         (_draftBase != room.settings && _draft == _draftBase)) {
+      _draftRoom = room.roomId;
       _draft = room.settings;
       _draftBase = room.settings;
     }
+    final conflict = _draftBase != room.settings;
     final unready = room.members.where((m) => !m.isHost && !m.isReady).length;
     final reason = room.members.length < 3
         ? context.l10n.minimumPlayersRequired
@@ -85,6 +121,44 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                         ?.copyWith(color: AppColors.gold, letterSpacing: 7),
                   ),
                   Text(context.l10n.gameTitle, textAlign: TextAlign.center),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    children: [
+                      TextButton.icon(
+                        key: const Key('copy-room-code'),
+                        onPressed: _inviting ? null : () => _invite(false),
+                        icon: const Icon(Icons.copy),
+                        label: Text(context.l10n.copyRoomCode),
+                      ),
+                      TextButton.icon(
+                        key: const Key('share-room-code'),
+                        onPressed: _inviting ? null : () => _invite(true),
+                        icon: const Icon(Icons.share),
+                        label: Text(context.l10n.shareRoomCode),
+                      ),
+                    ],
+                  ),
+                  if (action is RoomActionError ||
+                      gameAction is GameActionError) ...[
+                    Text(
+                      ErrorMessageMapper.localize(
+                        action is RoomActionError
+                            ? action.error
+                            : (gameAction as GameActionError).error,
+                        context.l10n,
+                      ),
+                      key: const Key('lobby-error'),
+                    ),
+                    TextButton(
+                      onPressed: busy
+                          ? null
+                          : () => ref
+                                .read(recoveryControllerProvider.notifier)
+                                .recover(RecoveryReason.manual),
+                      child: Text(context.l10n.retry),
+                    ),
+                  ],
                   const SizedBox(height: 22),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -110,24 +184,47 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                     ),
                   ),
                   const SizedBox(height: 18),
+                  if (conflict) ...[
+                    Text(context.l10n.staleRoomSettings),
+                    TextButton(
+                      key: const Key('reload-room-settings'),
+                      onPressed: busy
+                          ? null
+                          : () => setState(() {
+                              _draft = room.settings;
+                              _draftBase = room.settings;
+                            }),
+                      child: Text(context.l10n.reloadRoomSettings),
+                    ),
+                  ],
                   _SettingsCard(
                     room: room,
                     draft: _draft!,
                     isHost: isHost,
-                    busy: busy,
+                    busy: busy || conflict,
                     onChanged: (value) => setState(() => _draft = value),
                     onSave: () async {
                       await ref
                           .read(roomControllerProvider.notifier)
-                          .updateSettings(_draft!);
-                      if (mounted) setState(() => _draftBase = _draft);
+                          .updateSettings(
+                            _draft!,
+                            expectedRevision: room.revision,
+                            expectedRoomId: room.roomId,
+                          );
+                      if (!mounted) return;
+                      final updated = ref.read(appSessionControllerProvider);
+                      if (updated is AppSessionReady &&
+                          updated.room?.settings == _draft) {
+                        setState(() => _draftBase = _draft);
+                      }
                     },
                   ),
                   const SizedBox(height: 14),
                   if (isHost)
                     FilledButton.icon(
                       key: const Key('start-game-button'),
-                      onPressed: room.canStart && !busy
+                      onPressed:
+                          room.canStart && !busy && _draft == room.settings
                           ? ref.read(gameControllerProvider.notifier).startGame
                           : null,
                       icon: gameAction is GameActionSubmitting
@@ -137,7 +234,11 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                             )
                           : const Icon(Icons.play_arrow_rounded),
                       label: Text(
-                        room.canStart ? context.l10n.startGame : reason,
+                        _draft != room.settings
+                            ? context.l10n.saveSettings
+                            : room.canStart
+                            ? context.l10n.startGame
+                            : reason,
                       ),
                     )
                   else
@@ -178,9 +279,17 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                     onPressed: busy
                         ? null
                         : () async {
-                            await ref
-                                .read(roomControllerProvider.notifier)
-                                .leaveRoom();
+                            if (await confirmLeaveRoom(context) && mounted) {
+                              final current = ref.read(
+                                appSessionControllerProvider,
+                              );
+                              if (current is AppSessionReady &&
+                                  current.room?.roomId == room.roomId) {
+                                await ref
+                                    .read(roomControllerProvider.notifier)
+                                    .leaveRoom();
+                              }
+                            }
                           },
                     icon: const Icon(Icons.logout_rounded),
                     label: Text(context.l10n.leaveRoom),
@@ -320,7 +429,7 @@ class _SettingsCard extends ConsumerWidget {
                     (v) => ChoiceChip(
                       label: Text('$v'),
                       selected: draft.impostorCount == v,
-                      onSelected: isHost
+                      onSelected: isHost && !busy
                           ? (_) => onChanged(_copy(impostors: v))
                           : null,
                     ),
@@ -409,7 +518,7 @@ class _SettingsCard extends ConsumerWidget {
                     (v) => ChoiceChip(
                       label: Text('${v}s'),
                       selected: draft.clueSeconds == v,
-                      onSelected: isHost
+                      onSelected: isHost && !busy
                           ? (_) => onChanged(_copy(clue: v))
                           : null,
                     ),
@@ -425,7 +534,7 @@ class _SettingsCard extends ConsumerWidget {
                     (v) => ChoiceChip(
                       label: Text('${v}s'),
                       selected: draft.discussionSeconds == v,
-                      onSelected: isHost
+                      onSelected: isHost && !busy
                           ? (_) => onChanged(_copy(discussion: v))
                           : null,
                     ),

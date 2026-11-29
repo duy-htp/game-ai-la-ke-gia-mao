@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/errors/app_error.dart';
@@ -31,6 +34,8 @@ class SupabaseGameRepository implements GameRepository {
       return PlayerGameSecret.fromJson(Map<String, Object?>.from(value));
     } catch (error) {
       if (error is AppError) rethrow;
+      if (error is SocketException || error is TimeoutException)
+        throw const NetworkAppError();
       throw const SecretUnavailableAppError();
     }
   }
@@ -63,8 +68,16 @@ class SupabaseGameRepository implements GameRepository {
       final value = await _client.rpc<Object?>('play_again');
       if (value is! Map) throw const GameOperationAppError();
       return RoomSnapshot.fromJson(Map<String, Object?>.from(value));
+    } on PostgrestException catch (error) {
+      throw switch (error.message) {
+        'not_host' => const HostRequiredAppError(),
+        'not_room_member' => const NotRoomMemberAppError(),
+        _ => const GameOperationAppError(),
+      };
     } catch (error) {
       if (error is AppError) rethrow;
+      if (error is SocketException || error is TimeoutException)
+        throw const NetworkAppError();
       throw const GameOperationAppError();
     }
   }
@@ -81,8 +94,25 @@ class SupabaseGameRepository implements GameRepository {
       return _game(value);
     } on AppError {
       rethrow;
+    } on SocketException {
+      throw const NetworkAppError();
+    } on TimeoutException {
+      throw const NetworkAppError();
     } on PostgrestException catch (error) {
       throw switch (error.message) {
+        'not_host' || 'host_required' => const HostRequiredAppError(),
+        'not_room_member' => const NotRoomMemberAppError(),
+        'room_closed' => const RoomClosedAppError(),
+        'game_already_started' => const RoomInGameAppError(),
+        'not_enough_players' => const GameStartBlockedAppError(
+          GameStartBlockedReason.players,
+        ),
+        'players_not_ready' => const GameStartBlockedAppError(
+          GameStartBlockedReason.readiness,
+        ),
+        'invalid_game_settings' => const GameStartBlockedAppError(
+          GameStartBlockedReason.settings,
+        ),
         'not_current_turn' => const NotCurrentTurnAppError(),
         'turn_expired' => const TurnExpiredAppError(),
         'invalid_clue' => const InvalidClueAppError(),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/app_error.dart';
+import '../../../core/recovery/session_operation_scope.dart';
 import '../../../core/recovery/recovery_controller.dart';
 import '../../auth/application/app_session_controller.dart';
 import '../../auth/application/app_session_state.dart';
@@ -30,6 +31,7 @@ final class GamePhaseFailure extends GamePhaseActionState {
 
 class GamePhaseController extends Notifier<GamePhaseActionState> {
   bool _advancing = false;
+  bool _performing = false;
 
   @override
   GamePhaseActionState build() => const GamePhaseIdle();
@@ -50,24 +52,36 @@ class GamePhaseController extends Notifier<GamePhaseActionState> {
       _perform((repository) => repository.submitFinalGuess(choiceId));
 
   Future<void> playAgain() async {
-    if (state is GamePhaseSubmitting) return;
+    if (_performing || state is GamePhaseSubmitting) return;
+    final valid = captureSessionScope(ref);
     final repository = ref.read(gameRepositoryProvider);
     if (repository == null) return;
     state = const GamePhaseSubmitting();
     try {
       final room = await repository.playAgain();
-      ref.read(appSessionControllerProvider.notifier).setRoom(room);
-      ref.read(appSessionControllerProvider.notifier).setGame(null);
+      if (!valid()) {
+        if (ref.mounted) state = const GamePhaseIdle();
+        return;
+      }
+      ref
+          .read(appSessionControllerProvider.notifier)
+          .applyRecovered(room: room, game: null);
       state = const GamePhaseIdle();
     } on AppError catch (error) {
+      if (!valid()) {
+        if (ref.mounted) state = const GamePhaseIdle();
+        return;
+      }
       if (error is NetworkAppError) {
         await ref
             .read(recoveryControllerProvider.notifier)
             .recover(RecoveryReason.uncertainMutation);
-        state = const GamePhaseIdle();
+        if (ref.mounted) state = const GamePhaseFailure(NetworkAppError());
       } else {
         state = GamePhaseFailure(error);
       }
+    } catch (_) {
+      if (ref.mounted) state = const GamePhaseFailure(GameOperationAppError());
     }
   }
 
@@ -85,11 +99,12 @@ class GamePhaseController extends Notifier<GamePhaseActionState> {
   }
 
   Future<void> refresh() async {
+    final valid = captureSessionScope(ref);
     final repository = ref.read(gameRepositoryProvider);
     if (repository == null) return;
     try {
       final game = await repository.loadCurrentGame();
-      if (game != null) _apply(game);
+      if (valid() && game != null) _apply(game);
     } catch (_) {}
   }
 
@@ -97,28 +112,40 @@ class GamePhaseController extends Notifier<GamePhaseActionState> {
     Future<GameSnapshot> Function(GameRepository repository) operation, {
     bool showBusy = true,
   }) async {
-    if (showBusy && state is GamePhaseSubmitting) return;
+    if (_performing || state is GamePhaseSubmitting) return;
+    final valid = captureSessionScope(ref);
     final repository = ref.read(gameRepositoryProvider);
     if (repository == null) {
       state = const GamePhaseFailure(GameOperationAppError());
       return;
     }
+    _performing = true;
     if (showBusy) state = const GamePhaseSubmitting();
     try {
       final game = await operation(repository);
+      if (!valid()) {
+        if (showBusy && ref.mounted) state = const GamePhaseIdle();
+        return;
+      }
       _apply(game);
-      state = const GamePhaseIdle();
+      if (showBusy) state = const GamePhaseIdle();
     } on AppError catch (error) {
+      if (!valid()) {
+        if (ref.mounted) state = const GamePhaseIdle();
+        return;
+      }
       if (error is NetworkAppError) {
         await ref
             .read(recoveryControllerProvider.notifier)
             .recover(RecoveryReason.uncertainMutation);
-        state = const GamePhaseIdle();
+        if (ref.mounted) state = const GamePhaseFailure(NetworkAppError());
       } else {
         state = GamePhaseFailure(error);
       }
     } catch (_) {
-      state = const GamePhaseFailure(GameOperationAppError());
+      if (ref.mounted) state = const GamePhaseFailure(GameOperationAppError());
+    } finally {
+      _performing = false;
     }
   }
 

@@ -12,9 +12,9 @@ select is((get_current_room()->'settings'->>'word_difficulty'),null::text,'Legac
 select throws_ok($$select * from words$$,'42501',null,'Word pool inaccessible');
 select throws_ok($$select private.pick_room_word(null)$$,'42501',null,'No client picker access');
 select throws_ok($$select * from final_guess_options$$,'42501',null,'Reserved answers inaccessible');
-select throws_ok($$select update_room_content_settings(1,'random',30,90,4)$$,'P0001','invalid_word_difficulty','Difficulty validated on server');
-select is((update_room_content_settings(1,'food',30,90,2)->'settings'->>'word_difficulty')::int,2,'Host selects difficulty');
-select is(update_room_settings(1,'food',30,90)->'settings'->>'word_difficulty','2','Legacy settings endpoint preserves difficulty');
+select throws_ok($$select update_room_content_settings(1,'random',30,90,4,(get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid)$$,'P0001','invalid_word_difficulty','Difficulty validated on server');
+select is((update_room_content_settings(1,'food',30,90,2,(get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid)->'settings'->>'word_difficulty')::int,2,'Host selects difficulty');
+select is(update_room_content_settings(1,'food',30,90,2,(get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid)->'settings'->>'word_difficulty','2','Versioned settings endpoint preserves difficulty');
 reset role;
 create temporary table m13_room as select id,code from rooms where host_id=auth.uid();
 grant select on m13_room to authenticated;
@@ -22,11 +22,11 @@ select ok((select w.difficulty=2 and c.key='food' from words w join categories c
 set local role authenticated;
 select set_config('request.jwt.claim.sub','88000000-0000-4000-8000-000000000002',true);
 do $$begin perform join_room((select code from m13_room));perform set_ready(true);end;$$;
-select throws_ok($$select update_room_content_settings(1,'animals',30,90,1)$$,'P0001','host_required','Member cannot change content');
+select throws_ok($$select update_room_content_settings(1,'animals',30,90,1,(get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid)$$,'P0001','host_required','Member cannot change content');
 select set_config('request.jwt.claim.sub','88000000-0000-4000-8000-000000000003',true);
 do $$begin perform join_room((select code from m13_room));perform set_ready(true);end;$$;
 select set_config('request.jwt.claim.sub','88000000-0000-4000-8000-000000000001',true);
-do $$begin perform update_room_content_settings(1,'food',30,90,1);end;$$;
+do $$begin perform update_room_content_settings(1,'food',30,90,1,(get_current_room()->>'revision')::bigint, (public.get_current_room()->>'room_id')::uuid);end;$$;
 reset role;
 select ok(not exists(select 1 from room_players where room_id=(select id from m13_room) and player_id<>auth.uid() and is_ready),'Difficulty change clears readiness');
 update room_players set is_ready=true where room_id=(select id from m13_room) and player_id<>auth.uid();

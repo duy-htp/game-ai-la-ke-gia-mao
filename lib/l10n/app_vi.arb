@@ -239,5 +239,36 @@
   "difficultyHard": "Khó",
   "contentLoadFailed": "Chưa tải được chủ đề. Vui lòng thử lại.",
   "retryContent": "Tải lại chủ đề",
-  "errorWordContentUnavailable": "Chưa đủ từ cho lựa chọn này. Chủ phòng hãy đổi chủ đề hoặc độ khó."
+  "errorWordContentUnavailable": "Chưa đủ từ cho lựa chọn này. Chủ phòng hãy đổi chủ đề hoặc độ khó.",
+  "roomInvitation": "Vào chơi AI LÀ KẺ GIẢ MẠO? cùng tôi! Mã phòng: {code}. Mở ứng dụng và nhập mã để tham gia.",
+  "copyRoomCode": "Sao chép mã phòng",
+  "shareRoomCode": "Chia sẻ mã phòng",
+  "roomCodeCopied": "Đã sao chép mã phòng",
+  "roomInvitationFailed": "Không thể sao chép hoặc chia sẻ. Hãy thử lại.",
+  "staleRoomSettings": "Cài đặt phòng đã thay đổi. Tải lại cài đặt trước khi lưu.",
+  "reloadRoomSettings": "Tải lại cài đặt",
+  "hostActionRequired": "Chỉ chủ phòng mới thực hiện được thao tác này.",
+  "playersNotReady": "Chờ các thành viên sẵn sàng rồi thử lại.",
+  "leaveRoomConfirmation": "Bạn muốn rời phòng này?",
+  "leaveRoomExplanation": "Bạn sẽ trở về màn hình chính nếu máy chủ chấp nhận yêu cầu rời phòng.",
+  "playerWon": "Bạn đã thắng ván này!",
+  "playerLost": "Bạn đã thua ván này.",
+  "resultNormalRole": "Người thường",
+  "resultImpostorRole": "Kẻ giả mạo",
+  "resultVoteCount": "{count} phiếu",
+  "@roomInvitation": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@resultVoteCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+
 }

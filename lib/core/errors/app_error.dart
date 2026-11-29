@@ -176,3 +176,18 @@ final class FinalGuessExpiredAppError extends AppError {
 final class WordContentUnavailableAppError extends AppError {
   const WordContentUnavailableAppError() : super('word_content_unavailable');
 }
+
+final class StaleRoomSettingsAppError extends AppError {
+  const StaleRoomSettingsAppError() : super('stale_room_settings');
+}
+
+final class HostRequiredAppError extends AppError {
+  const HostRequiredAppError() : super('host_required');
+}
+
+final class GameStartBlockedAppError extends AppError {
+  const GameStartBlockedAppError(this.reason) : super('game_start_blocked');
+  final GameStartBlockedReason reason;
+}
+
+enum GameStartBlockedReason { players, readiness, settings }

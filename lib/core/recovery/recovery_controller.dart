@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'session_operation_scope.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/auth/application/app_session_controller.dart';
@@ -86,6 +88,7 @@ class RecoveryController extends Notifier<RecoveryState> {
   }
 
   Future<void> _recoverOnce(int generation) async {
+    final valid = captureSessionScope(ref);
     final current = ref.read(appSessionControllerProvider);
     if (current is! AppSessionReady) return;
     final rooms = ref.read(roomRepositoryProvider);
@@ -93,18 +96,18 @@ class RecoveryController extends Notifier<RecoveryState> {
     final profiles = ref.read(profileRepositoryProvider);
     if (rooms == null || games == null || profiles == null) return;
     final profile = await profiles.fetchOwnProfile();
-    if (generation != _generation || profile == null) return;
+    if (!valid() || generation != _generation || profile == null) return;
     final room = await rooms.loadCurrentRoom();
-    if (generation != _generation) return;
+    if (!valid() || generation != _generation) return;
     GameSnapshot? game;
     if (room?.status == RoomStatus.inGame) {
       game = await games.loadCurrentGame();
-      if (generation != _generation) return;
+      if (!valid() || generation != _generation) return;
       for (var i = 0; i < maxDueAdvances && _isDue(game); i++) {
         game = await games.advanceIfDue();
-        if (generation != _generation) return;
+        if (!valid() || generation != _generation) return;
         game = await games.loadCurrentGame() ?? game;
-        if (generation != _generation) return;
+        if (!valid() || generation != _generation) return;
       }
     }
     ref.read(appSessionControllerProvider.notifier).setProfile(profile);

@@ -80,7 +80,7 @@ class FakeGameRepository implements GameRepository {
   });
   GameSnapshot? currentGame;
   final PlayerGameSecret secret;
-  final Object? error;
+  Object? error;
   int startCalls = 0;
   int loadCalls = 0;
   int secretCalls = 0;
@@ -318,6 +318,8 @@ class FakeRoomRepository implements RoomRepository {
   RoomCode? submittedCode;
   bool? submittedReady;
   LobbySettings? submittedSettings;
+  int? submittedSettingsRevision;
+  String? submittedSettingsRoomId;
   FakeRoomRealtimeSession? lastRealtimeSession;
 
   @override
@@ -364,9 +366,15 @@ class FakeRoomRepository implements RoomRepository {
   }
 
   @override
-  Future<RoomSnapshot> updateSettings(LobbySettings settings) async {
+  Future<RoomSnapshot> updateSettings(
+    LobbySettings settings, {
+    int? expectedRevision,
+    String? expectedRoomId,
+  }) async {
     settingsCalls += 1;
     submittedSettings = settings;
+    submittedSettingsRevision = expectedRevision;
+    submittedSettingsRoomId = expectedRoomId;
     if (settingsError case final error?) throw error;
     return currentRoom ?? sampleRoom;
   }

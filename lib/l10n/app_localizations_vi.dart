@@ -695,4 +695,60 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get errorWordContentUnavailable =>
       'Chưa đủ từ cho lựa chọn này. Chủ phòng hãy đổi chủ đề hoặc độ khó.';
+
+  @override
+  String roomInvitation(String code) {
+    return 'Vào chơi AI LÀ KẺ GIẢ MẠO? cùng tôi! Mã phòng: $code. Mở ứng dụng và nhập mã để tham gia.';
+  }
+
+  @override
+  String get copyRoomCode => 'Sao chép mã phòng';
+
+  @override
+  String get shareRoomCode => 'Chia sẻ mã phòng';
+
+  @override
+  String get roomCodeCopied => 'Đã sao chép mã phòng';
+
+  @override
+  String get roomInvitationFailed =>
+      'Không thể sao chép hoặc chia sẻ. Hãy thử lại.';
+
+  @override
+  String get staleRoomSettings =>
+      'Cài đặt phòng đã thay đổi. Tải lại cài đặt trước khi lưu.';
+
+  @override
+  String get reloadRoomSettings => 'Tải lại cài đặt';
+
+  @override
+  String get hostActionRequired =>
+      'Chỉ chủ phòng mới thực hiện được thao tác này.';
+
+  @override
+  String get playersNotReady => 'Chờ các thành viên sẵn sàng rồi thử lại.';
+
+  @override
+  String get leaveRoomConfirmation => 'Bạn muốn rời phòng này?';
+
+  @override
+  String get leaveRoomExplanation =>
+      'Bạn sẽ trở về màn hình chính nếu máy chủ chấp nhận yêu cầu rời phòng.';
+
+  @override
+  String get playerWon => 'Bạn đã thắng ván này!';
+
+  @override
+  String get playerLost => 'Bạn đã thua ván này.';
+
+  @override
+  String get resultNormalRole => 'Người thường';
+
+  @override
+  String get resultImpostorRole => 'Kẻ giả mạo';
+
+  @override
+  String resultVoteCount(int count) {
+    return '$count phiếu';
+  }
 }

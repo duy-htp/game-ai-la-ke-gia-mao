@@ -52,11 +52,20 @@ Quyết định nhỏ có thể đảo ngược: cửa sổ 10 ván, random diff
 editorial 1/2/3, fallback chỉ nới recent exclusion. Không đổi XP/coins/timer/roles.
 VI/EN tiếp tục là hai cột hiện có: không thêm language picker hoặc locale mới.
 
-## M14–M20 — đề xuất, chưa tự phê duyệt implementation
+## M14 — Room & Gameplay Completion
+
+Đã triển khai source, validation deferred. Chi tiết: [M14](m14-room-gameplay.md).
+Copy/share native VI/EN; lobby lỗi/retry và settings conflict; CAS theo room ID +
+revision phía server; chặn duplicate/late responses; secret scoped theo game;
+result bản thân/voting, replay isolation và leave confirmation. Giữ nguyên engine,
+rules, recovery, rewards và auth. Migration mới:
+`20261201010000_room_settings_revision.sql`, chưa apply; client cũ không tương thích
+RPC settings mới. Test viết/cập nhật chưa chạy; không coi là release-ready.
+
+## M15–M20 — đề xuất, chưa tự phê duyệt implementation
 
 | Mốc | Scope đề xuất / phần đã có | Phần thiếu cần chốt | Phụ thuộc / DB dự kiến | Acceptance đề xuất |
 |---|---|---|---|---|
-| M14 Room & Gameplay Completion | Có create/join/leave/host/ready/timers/play-again | UX chia sẻ mã/mời phòng; room lifecycle và host/member edge cases; không viết lại engine | M13; migration chỉ nếu lifecycle cần đổi | Settings bảo toàn qua replay, game loop/recovery hoàn chỉnh, không lộ secrets |
 | M15 Progression & Economy | Có XP/level/coins/stats/reward ledger | Chốt nội dung sử dụng coins, progression dài hạn | M14; schema shop/inventory chỉ sau duyệt | Server-authoritative, không tạo tiền/duplicate reward |
 | M16 Social & Player Engagement | Có profile/history, chưa có social graph | Bạn bè/invite/engagement cần privacy và moderation rules | M14/M15; bảng quan hệ sau duyệt | Quyền dữ liệu và chặn spam rõ ràng |
 | M17 Administration & Live Operations | Content hiện quản trị bằng SQL đặc quyền | Workflow biên tập, audit, phân quyền, moderation | M13/M16; audit/admin roles sau duyệt | Ordinary player không có admin quyền |
@@ -64,10 +73,10 @@ VI/EN tiếp tục là hai cột hiện có: không thêm language picker hoặc
 | M19 Release Foundation | Có config/signing guards và runbooks | Chốt privacy/legal, store metadata, observability, packaging | M12/M18; chưa dự kiến migration | Release artifact/config có kiểm soát, chưa deploy |
 | M20 Full Integration, Acceptance & Release | Kế hoạch validation tập trung | Chạy lại toàn bộ tests và provider/device E2E, rehearsal rồi release được duyệt | Tất cả mốc trước | Chỉ đánh dấu PASS theo bằng chứng thực chạy |
 
-Cần chủ sản phẩm duyệt: scope cụ thể M14–M19; luật host kick/rejoin/room expiry,
+Cần chủ sản phẩm duyệt: scope cụ thể M15–M19; luật host kick/rejoin/room expiry,
 progression và tiêu coins, social/privacy, admin quyền, locale mới/category premium.
 Không triển khai Apple/Facebook hay thay đổi monetization theo roadmap đề xuất.
 
-Khuyến nghị M14: hoàn thiện room/game loop dựa trên cơ chế hiện có, ưu tiên
-chia sẻ mã phòng, UX trạng thái thành viên/host và replay/settings; ghi riêng
-mọi quyết định thay đổi luật trước khi triển khai. Chưa bắt đầu M14.
+Khuyến nghị tiếp theo M15: hoàn thiện progression/economy dựa trên ledger hiện hữu;
+chốt catalog, giá và coin sinks trước shop/inventory. Không đổi reward hoặc triển khai
+M15 tự động. M14 dừng ở implementation; acceptance tập trung vẫn hoãn.
