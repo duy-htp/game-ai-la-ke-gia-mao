@@ -988,4 +988,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String socialMinimumGames(int count) {
     return 'Win-rate ranking requires at least $count matches.';
   }
+
+  @override
+  String get economyPriceChanged =>
+      'The price changed. Review the refreshed price and confirm again.';
+
+  @override
+  String get economyFeatured => 'Featured';
+
+  @override
+  String get reportPlayer => 'Report player';
+
+  @override
+  String get reportPlayers => 'Current room / recent match players';
+
+  @override
+  String get myReports => 'My reports';
+
+  @override
+  String get reportDescription => 'Description (optional)';
+
+  @override
+  String get reportPrivacy =>
+      'Reports are private to moderation. They do not automatically penalize anyone or end a game.';
+
+  @override
+  String get reportSent => 'Report recorded.';
+
+  @override
+  String get announcementsRetry => 'Reload announcements';
+
+  @override
+  String reportCategory(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'name': 'Inappropriate name',
+      'harassment': 'Harassment',
+      'cheating': 'Suspected cheating',
+      'spam': 'Spam',
+      'other': 'Other',
+      'other': 'Unable to complete. Please retry.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String reportStatus(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'pending': 'Pending',
+      'under_review': 'Under review',
+      'resolved': 'Resolved',
+      'dismissed': 'Dismissed',
+      'other': 'Unable to complete. Please retry.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String reportError(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'report_rate_limit': 'Daily reporting limit reached.',
+      'report_unavailable': 'No authorized context for reporting this player.',
+      'invalid_report': 'Please check your report.',
+      'other': 'Unable to complete. Please retry.',
+    });
+    return '$_temp0';
+  }
 }

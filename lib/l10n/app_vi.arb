@@ -391,5 +391,38 @@
         "type": "int"
       }
     }
+  },
+  "economyPriceChanged": "Giá đã thay đổi. Xem giá mới và xác nhận lại trước khi mua.",
+  "economyFeatured": "Nổi bật",
+  "reportPlayer": "Báo cáo người chơi",
+  "reportPlayers": "Người chơi cùng phòng / trận gần đây",
+  "myReports": "Báo cáo của tôi",
+  "reportDescription": "Mô tả (không bắt buộc)",
+  "reportPrivacy": "Báo cáo riêng tư cho đội kiểm duyệt. Không tự động phạt hoặc kết thúc ván.",
+  "reportSent": "Đã ghi nhận báo cáo.",
+  "announcementsRetry": "Tải lại thông báo hệ thống",
+  "reportCategory": "{value, select, name{Tên không phù hợp} harassment{Quấy rối} cheating{Nghi gian lận} spam{Spam} other{Khác} other{Không thể hoàn tất. Hãy thử lại.}}",
+  "@reportCategory": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportStatus": "{value, select, pending{Chờ xử lý} under_review{Đang xem xét} resolved{Đã xử lý} dismissed{Đã đóng} other{Không thể hoàn tất. Hãy thử lại.}}",
+  "@reportStatus": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reportError": "{value, select, report_rate_limit{Đã đạt giới hạn báo cáo hôm nay.} report_unavailable{Không có ngữ cảnh hợp lệ để báo cáo người chơi này.} invalid_report{Vui lòng kiểm tra nội dung báo cáo.} other{Không thể hoàn tất. Hãy thử lại.}}",
+  "@reportError": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -102,10 +102,11 @@ class EconomyController extends Notifier<EconomyState> {
     state = state.copy(data: data, clearError: true);
   }
 
-  Future<bool> purchase(String itemId) => _mutate(
+  Future<bool> purchase(String itemId, int expectedPrice) => _mutate(
     (repo) => repo.purchase(
       itemId,
       _requests.putIfAbsent(itemId, () => const Uuid().v4()),
+      expectedPrice,
     ),
     purchasedItem: itemId,
   );
@@ -131,6 +132,16 @@ class EconomyController extends Notifier<EconomyState> {
       await loadHistory(reset: true);
       return valid();
     } catch (e) {
+      if (valid() && _failure(e) == EconomyFailure.priceChanged) {
+        if (purchasedItem != null) _requests.remove(purchasedItem);
+        try {
+          final data = await ref.read(economyRepositoryProvider)!.load();
+          if (!valid()) return false;
+          _apply(data);
+        } catch (_) {
+          /* Keep old catalog with explicit price-change error; no retry purchase. */
+        }
+      }
       if (valid()) state = state.copy(busy: false, error: _failure(e));
       return false;
     }

@@ -184,6 +184,10 @@ class SocialController extends Notifier<SocialState> {
     state = state.copy(loading: true, clearError: true);
     try {
       final result = await switch (page) {
+        'reports' => _call('get_report_targets'),
+        'my_reports' => _call('get_my_reports', {
+          'p_before': more ? state.next : null,
+        }),
         'achievements' => _call('get_my_achievements'),
         'leaderboard' => _call('get_social_leaderboard', {
           'p_scope': state.scope,

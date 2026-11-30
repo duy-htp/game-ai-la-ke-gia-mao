@@ -45,16 +45,16 @@ if __name__ == "__main__":
                 f"values('{item}','title','Đua','Race','title_detective','standard',300);")
         requests = [str(uuid.uuid4()), str(uuid.uuid4())]
         result = race(
-            lambda: user_sql(players[0], f"select purchase_cosmetic('{items[0]}','{requests[0]}')"),
-            lambda: user_sql(players[0], f"select purchase_cosmetic('{items[1]}','{requests[1]}')"))
+            lambda: user_sql(players[0], f"select purchase_cosmetic('{items[0]}','{requests[0]}',300)"),
+            lambda: user_sql(players[0], f"select purchase_cosmetic('{items[1]}','{requests[1]}',300)"))
         check(sum(status == "ok" for status, _ in result) == 1, str(result))
         check(any("insufficient_coins" in output for status, output in result if status == "error"), str(result))
         check(sql(f"select coins from profiles where id='{players[0]}'") == "200", "Overspending")
         winner = sql(f"select item_id from cosmetic_inventory where player_id='{players[0]}'")
         request = requests[items.index(winner)]
         result = race(
-            lambda: user_sql(players[0], f"select purchase_cosmetic('{winner}','{request}')"),
-            lambda: user_sql(players[0], f"select purchase_cosmetic('{winner}','{uuid.uuid4()}')"))
+            lambda: user_sql(players[0], f"select purchase_cosmetic('{winner}','{request}',300)"),
+            lambda: user_sql(players[0], f"select purchase_cosmetic('{winner}','{uuid.uuid4()}',300)"))
         check(all(status == "ok" for status, _ in result), str(result))
         check(sql(f"select count(*) from coin_transactions where player_id='{players[0]}' and reason='purchase'") == "1", "Duplicate charge")
         challenge = uuid.uuid4().hex + uuid.uuid4().hex
@@ -65,7 +65,7 @@ if __name__ == "__main__":
         grant = (f"select process_verified_ad_reward('{challenge}','admob','{event}',"
                  f"'local-race-unit','{occurred}',repeat('b',64));")
         result = race(
-            lambda: user_sql(players[1], f"select purchase_cosmetic('{items[0]}','{uuid.uuid4()}')"),
+            lambda: user_sql(players[1], f"select purchase_cosmetic('{items[0]}','{uuid.uuid4()}',300)"),
             lambda: sql("begin;select set_config('request.jwt.claim.role','service_role',true);" + grant + "commit;"))
         check(all(status == "ok" for status, _ in result), str(result))
         check(sql(f"select coins from profiles where id='{players[1]}'") == "50", "Purchase/reward lost update")

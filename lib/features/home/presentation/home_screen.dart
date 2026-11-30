@@ -1,3 +1,4 @@
+import '../../live_ops/presentation/announcement_panel.dart';
 import '../../social/presentation/social_screen.dart';
 
 import 'package:flutter/material.dart';
@@ -68,6 +69,7 @@ class HomeScreen extends ConsumerWidget {
                             if (profile != null) ...[
                               _ProfileSummary(profile: profile),
                               const SocialEntry(),
+                              const AnnouncementPanel(),
                               const SizedBox(height: 30),
                             ],
                             _IdentityMark(label: l10n.identityMarkLabel),

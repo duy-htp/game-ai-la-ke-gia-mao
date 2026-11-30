@@ -55,6 +55,7 @@ class _EconomyScreenState extends ConsumerState<EconomyScreen> {
     EconomyFailure.notOwned => context.l10n.economyNotOwned,
     EconomyFailure.unavailable ||
     EconomyFailure.invalidItem => context.l10n.economyUnavailable,
+    EconomyFailure.priceChanged => context.l10n.economyPriceChanged,
     EconomyFailure.requestConflict => context.l10n.economyConflict,
     EconomyFailure.network => context.l10n.errorNetworkUnavailable,
     EconomyFailure.unknown => context.l10n.economyFailed,
@@ -219,6 +220,10 @@ class _EconomyScreenState extends ConsumerState<EconomyScreen> {
                                         ? context.l10n.cosmeticFree
                                         : context.l10n.coinBalance(item.price),
                                   ),
+                                  if (widget.page == EconomyPage.shop &&
+                                      items.indexOf(item) <
+                                          (state.data?.featuredCount ?? 0))
+                                    Text(context.l10n.economyFeatured),
                                   if (item.equipped)
                                     Text(context.l10n.cosmeticEquipped)
                                   else if (item.owned)
@@ -293,7 +298,7 @@ class _EconomyScreenState extends ConsumerState<EconomyScreen> {
       return;
     final success = await ref
         .read(economyControllerProvider.notifier)
-        .purchase(item.id);
+        .purchase(item.id, item.price);
     if (success && mounted)
       ScaffoldMessenger.of(
         context,

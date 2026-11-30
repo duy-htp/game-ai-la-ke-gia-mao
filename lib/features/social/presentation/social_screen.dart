@@ -1,3 +1,5 @@
+import '../../live_ops/presentation/report_dialog.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -89,6 +91,8 @@ class _SocialScreenState extends ConsumerState<SocialScreen> {
     'achievements',
     'privacy',
     'blocked',
+    'reports',
+    'my_reports',
   ];
   SocialController get _controller =>
       ref.read(socialControllerProvider.notifier);
@@ -115,7 +119,14 @@ class _SocialScreenState extends ConsumerState<SocialScreen> {
     super.dispose();
   }
 
-  String _label(String key) => context.l10n.socialAction(key);
+  String _label(String key) => key == 'report'
+      ? context.l10n.reportPlayer
+      : context.l10n.socialAction(key);
+  String _section(String key) => key == 'reports'
+      ? context.l10n.reportPlayers
+      : key == 'my_reports'
+      ? context.l10n.myReports
+      : context.l10n.socialSection(key);
   String _date(Object? value) {
     final date = DateTime.tryParse(value?.toString() ?? '')?.toLocal();
     return date == null
@@ -125,7 +136,9 @@ class _SocialScreenState extends ConsumerState<SocialScreen> {
 
   void _close() {
     if (widget.embedded) {
-      Navigator.pop(context);
+      final route = ModalRoute.of(context);
+      if (route != null && route.isActive)
+        Navigator.of(context).removeRoute(route);
     } else {
       context.go(RoutePaths.profile);
     }
@@ -229,7 +242,7 @@ class _SocialScreenState extends ConsumerState<SocialScreen> {
                 children: [
                   for (final page in _pages)
                     ChoiceChip(
-                      label: Text(l.socialSection(page)),
+                      label: Text(_section(page)),
                       selected: state.page == page,
                       onSelected: locked
                           ? null
@@ -347,6 +360,13 @@ class _SocialScreenState extends ConsumerState<SocialScreen> {
             for (final row in state.rows)
               if (state.page == 'achievements')
                 _achievement(row)
+              else if (state.page == 'my_reports')
+                ListTile(
+                  title: Text(l.reportCategory(row['category'] as String)),
+                  subtitle: Text(
+                    '${l.reportStatus(row['status'] as String)} • ${_date(row['created_at'])}',
+                  ),
+                )
               else if (state.page == 'notifications')
                 _notification(row, locked)
               else
@@ -392,10 +412,11 @@ class _SocialScreenState extends ConsumerState<SocialScreen> {
     final actions = inviteMode
         ? ['invite']
         : switch (state.page) {
-            'friends' => ['remove', 'block'],
-            'incoming' => ['accept', 'decline', 'block'],
-            'outgoing' => ['cancel', 'block'],
-            'blocked' => ['unblock'],
+            'friends' => ['remove', 'block', 'report'],
+            'incoming' => ['accept', 'decline', 'block', 'report'],
+            'outgoing' => ['cancel', 'block', 'report'],
+            'blocked' => ['unblock', 'report'],
+            'reports' => ['report'],
             'discover' => ['request', 'block'],
             'invitations' when status == 'pending' =>
               row['incoming'] == true ? ['accept', 'decline'] : ['cancel'],
@@ -539,6 +560,13 @@ class _SocialScreenState extends ConsumerState<SocialScreen> {
   }
 
   Future<void> _act(String action, String code, SocialJson row) async {
+    if (action == 'report') {
+      await showDialog<void>(
+        context: context,
+        builder: (_) => ReportDialog(code: code),
+      );
+      return;
+    }
     final before = ref.read(appSessionControllerProvider);
     final generation = ref
         .read(appSessionControllerProvider.notifier)

@@ -14,7 +14,12 @@ class SupabaseEconomyRepository implements EconomyRepository {
     Map<String, Object?>? params,
   ]) async {
     try {
-      return jsonMap(await client.rpc<Object?>(name, params: params));
+      final data = jsonMap(await client.rpc<Object?>(name, params: params));
+      if (data['error'] == 'price_changed')
+        throw const EconomyException(EconomyFailure.priceChanged);
+      return data;
+    } on EconomyException {
+      rethrow;
     } on PostgrestException catch (e) {
       throw EconomyException(switch (e.message) {
         'insufficient_coins' => EconomyFailure.insufficientCoins,
@@ -38,15 +43,19 @@ class SupabaseEconomyRepository implements EconomyRepository {
   Future<EconomySnapshot> load() async =>
       EconomySnapshot.fromJson(await _rpc('get_my_economy'));
   @override
-  Future<EconomySnapshot> purchase(String itemId, String requestId) async =>
-      EconomySnapshot.fromJson(
-        jsonMap(
-          (await _rpc('purchase_cosmetic', {
-            'p_item_id': itemId,
-            'p_request_id': requestId,
-          }))['economy'],
-        ),
-      );
+  Future<EconomySnapshot> purchase(
+    String itemId,
+    String requestId,
+    int expectedPrice,
+  ) async => EconomySnapshot.fromJson(
+    jsonMap(
+      (await _rpc('purchase_cosmetic', {
+        'p_item_id': itemId,
+        'p_request_id': requestId,
+        'p_expected_price': expectedPrice,
+      }))['economy'],
+    ),
+  );
   @override
   Future<EconomySnapshot> equip(CosmeticKind slot, String? itemId) async =>
       EconomySnapshot.fromJson(

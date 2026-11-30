@@ -1,0 +1,26 @@
+{
+  "name": "ai-la-ke-gia-mao-admin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vue-tsc --noEmit && vite build",
+    "test": "vitest run",
+    "format": "prettier --write src tests *.json *.ts index.html"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.21",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "vite": "^7.1.7",
+    "typescript": "~5.9.2",
+    "vue-tsc": "^3.0.8",
+    "vitest": "^3.2.4",
+    "prettier": "^3.6.2"
+  }
+}

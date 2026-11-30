@@ -82,19 +82,28 @@ Home/Profile/Lobby; session/page generation guards. Không thay reward/economy/a
 Migration mới `20261203010000_social_engagement.sql`, chưa apply. Defaults/limits
 provisional; không phải release acceptance. M14 coordinated upgrade vẫn bắt buộc.
 
-## M17–M20 — đề xuất, chưa tự phê duyệt implementation
+## M17 — Administration & Live Operations
+
+Đã triển khai source, **VALIDATION DEFERRED**. Chi tiết: [M17](m17-administration-live-operations.md).
+Admin Vue3/TypeScript riêng, MFA/RBAC DB, dashboard, players/content/catalog/economy/
+achievements/moderation/announcements/config/audit. Owner-only bounded adjustments;
+Flutter reports/announcements; expected-price purchase precondition bảo vệ giá đã
+confirm và receipt retry. Ba migrations `20261204010000`–`20261204030000` chưa apply.
+Không sửa auth/game/reward rules. Tests viết chưa chạy; M14 coordinated upgrade còn
+bắt buộc và bổ sung purchase RPC3args. Không deploy/commit/push.
+
+## M18–M20 — đề xuất, chưa tự phê duyệt implementation
 
 | Mốc | Scope đề xuất / phần đã có | Phần thiếu cần chốt | Phụ thuộc / DB dự kiến | Acceptance đề xuất |
 |---|---|---|---|---|
-| M17 Administration & Live Operations | Content hiện quản trị bằng SQL đặc quyền | Workflow biên tập, audit, phân quyền, moderation | M13/M16; audit/admin roles sau duyệt | Ordinary player không có admin quyền |
 | M18 UI/UX & Product Polish | Có VI/EN, theme, loading/errors | Accessibility, onboarding/help, trải nghiệm nhất quán | M14–M17; thường không schema | Layout nhỏ, localization, trạng thái lỗi đầy đủ |
 | M19 Release Foundation | Có config/signing guards và runbooks | Chốt privacy/legal, store metadata, observability, packaging | M12/M18; chưa dự kiến migration | Release artifact/config có kiểm soát, chưa deploy |
 | M20 Full Integration, Acceptance & Release | Kế hoạch validation tập trung | Chạy lại toàn bộ tests và provider/device E2E, rehearsal rồi release được duyệt | Tất cả mốc trước | Chỉ đánh dấu PASS theo bằng chứng thực chạy |
 
-Cần chủ sản phẩm duyệt: scope cụ thể M17–M19; luật host kick/rejoin/room expiry,
+Cần chủ sản phẩm duyệt: scope cụ thể M18–M19; luật host kick/rejoin/room expiry,
 progression và tiêu coins, social/privacy, admin quyền, locale mới/category premium.
 Không triển khai Apple/Facebook hay thay đổi monetization theo roadmap đề xuất.
 
-Khuyến nghị tiếp theo M17: Administration & Live Operations; chốt roles/trusted
-admin boundary, workflow content, audit config/catalog, moderation policy và công cụ
-vận hành. Không bắt đầu M17 tự động. Validation M12–M16 vẫn tập trung ở đợt được duyệt.
+Khuyến nghị tiếp theo M18: UI/UX & Product Polish, accessibility, onboarding/help,
+responsive mobile/admin và VI/EN consistency. Không bắt đầu M18 tự động.
+Validation M12–M17 vẫn tập trung ở đợt được duyệt, không coi implementation là acceptance.

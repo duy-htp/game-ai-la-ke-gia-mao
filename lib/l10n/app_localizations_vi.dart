@@ -982,4 +982,70 @@ class AppLocalizationsVi extends AppLocalizations {
   String socialMinimumGames(int count) {
     return 'Tỷ lệ thắng chỉ xếp hạng sau ít nhất $count trận.';
   }
+
+  @override
+  String get economyPriceChanged =>
+      'Giá đã thay đổi. Xem giá mới và xác nhận lại trước khi mua.';
+
+  @override
+  String get economyFeatured => 'Nổi bật';
+
+  @override
+  String get reportPlayer => 'Báo cáo người chơi';
+
+  @override
+  String get reportPlayers => 'Người chơi cùng phòng / trận gần đây';
+
+  @override
+  String get myReports => 'Báo cáo của tôi';
+
+  @override
+  String get reportDescription => 'Mô tả (không bắt buộc)';
+
+  @override
+  String get reportPrivacy =>
+      'Báo cáo riêng tư cho đội kiểm duyệt. Không tự động phạt hoặc kết thúc ván.';
+
+  @override
+  String get reportSent => 'Đã ghi nhận báo cáo.';
+
+  @override
+  String get announcementsRetry => 'Tải lại thông báo hệ thống';
+
+  @override
+  String reportCategory(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'name': 'Tên không phù hợp',
+      'harassment': 'Quấy rối',
+      'cheating': 'Nghi gian lận',
+      'spam': 'Spam',
+      'other': 'Khác',
+      'other': 'Không thể hoàn tất. Hãy thử lại.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String reportStatus(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'pending': 'Chờ xử lý',
+      'under_review': 'Đang xem xét',
+      'resolved': 'Đã xử lý',
+      'dismissed': 'Đã đóng',
+      'other': 'Không thể hoàn tất. Hãy thử lại.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String reportError(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'report_rate_limit': 'Đã đạt giới hạn báo cáo hôm nay.',
+      'report_unavailable':
+          'Không có ngữ cảnh hợp lệ để báo cáo người chơi này.',
+      'invalid_report': 'Vui lòng kiểm tra nội dung báo cáo.',
+      'other': 'Không thể hoàn tất. Hãy thử lại.',
+    });
+    return '$_temp0';
+  }
 }

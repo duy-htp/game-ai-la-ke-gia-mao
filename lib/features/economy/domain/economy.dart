@@ -29,15 +29,21 @@ class CosmeticItem {
 }
 
 class EconomySnapshot {
-  EconomySnapshot({required this.profile, required this.items});
+  EconomySnapshot({
+    required this.profile,
+    required this.items,
+    this.featuredCount = 0,
+  });
   factory EconomySnapshot.fromJson(Map<String, Object?> json) =>
       EconomySnapshot(
         profile: PlayerProfile.fromJson(jsonMap(json['profile'])),
+        featuredCount: json['featured_count'] as int? ?? 0,
         items: (json['items']! as List)
             .map((e) => CosmeticItem.fromJson(jsonMap(e)))
             .toList(growable: false),
       );
   final PlayerProfile profile;
+  final int featuredCount;
   final List<CosmeticItem> items;
 }
 
@@ -72,6 +78,7 @@ enum EconomyFailure {
   notOwned,
   invalidItem,
   requestConflict,
+  priceChanged,
   network,
   unknown,
 }

@@ -4,7 +4,11 @@ import 'economy.dart';
 
 abstract interface class EconomyRepository {
   Future<EconomySnapshot> load();
-  Future<EconomySnapshot> purchase(String itemId, String requestId);
+  Future<EconomySnapshot> purchase(
+    String itemId,
+    String requestId,
+    int expectedPrice,
+  );
   Future<EconomySnapshot> equip(CosmeticKind slot, String? itemId);
   Future<CoinHistoryPage> history({int? beforeId});
 }

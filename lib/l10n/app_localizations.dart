@@ -1741,6 +1741,78 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tỷ lệ thắng chỉ xếp hạng sau ít nhất {count} trận.'**
   String socialMinimumGames(int count);
+
+  /// No description provided for @economyPriceChanged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giá đã thay đổi. Xem giá mới và xác nhận lại trước khi mua.'**
+  String get economyPriceChanged;
+
+  /// No description provided for @economyFeatured.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nổi bật'**
+  String get economyFeatured;
+
+  /// No description provided for @reportPlayer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo cáo người chơi'**
+  String get reportPlayer;
+
+  /// No description provided for @reportPlayers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người chơi cùng phòng / trận gần đây'**
+  String get reportPlayers;
+
+  /// No description provided for @myReports.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo cáo của tôi'**
+  String get myReports;
+
+  /// No description provided for @reportDescription.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mô tả (không bắt buộc)'**
+  String get reportDescription;
+
+  /// No description provided for @reportPrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo cáo riêng tư cho đội kiểm duyệt. Không tự động phạt hoặc kết thúc ván.'**
+  String get reportPrivacy;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ghi nhận báo cáo.'**
+  String get reportSent;
+
+  /// No description provided for @announcementsRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải lại thông báo hệ thống'**
+  String get announcementsRetry;
+
+  /// No description provided for @reportCategory.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value, select, name{Tên không phù hợp} harassment{Quấy rối} cheating{Nghi gian lận} spam{Spam} other{Khác} other{Không thể hoàn tất. Hãy thử lại.}}'**
+  String reportCategory(String value);
+
+  /// No description provided for @reportStatus.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value, select, pending{Chờ xử lý} under_review{Đang xem xét} resolved{Đã xử lý} dismissed{Đã đóng} other{Không thể hoàn tất. Hãy thử lại.}}'**
+  String reportStatus(String value);
+
+  /// No description provided for @reportError.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value, select, report_rate_limit{Đã đạt giới hạn báo cáo hôm nay.} report_unavailable{Không có ngữ cảnh hợp lệ để báo cáo người chơi này.} invalid_report{Vui lòng kiểm tra nội dung báo cáo.} other{Không thể hoàn tất. Hãy thử lại.}}'**
+  String reportError(String value);
 }
 
 class _AppLocalizationsDelegate

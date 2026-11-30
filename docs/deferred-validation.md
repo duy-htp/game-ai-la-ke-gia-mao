@@ -79,7 +79,7 @@ Old `update_room_settings` vẫn hoạt động và giữ difficulty hiện có.
 - Reserved choices có thể chứa word bị deactivate sau start để ván không kẹt;
   không cho sửa text/category/difficulty đang được ván active tham chiếu.
 - Không có admin UI/API cho player. Trusted content edits cần transaction,
-  kiểm tra live-game guard và review; workflow admin nằm trong M17 đề xuất.
+  kiểm tra live-game guard và review; workflow admin đã có source M17, validation vẫn hoãn.
 - M12 polling có giới hạn; outage vượt retry window provider cần vận hành xử lý.
 - M13 còn cần concurrency review cho content maintenance đồng thời start game.
 
@@ -146,7 +146,7 @@ Acceptance M15 còn hoãn:
 
 Chi tiết: [M15 progression/economy](m15-progression-economy.md).
 
-## M16–M19
+## M18–M19
 
 Scope chưa duyệt/chưa triển khai. Mỗi mốc phải bổ sung tests viết mới, migrations,
 provider dependencies, limitations và validation chưa chạy vào tài liệu này.
@@ -207,4 +207,47 @@ Acceptance vẫn hoãn, chưa đánh dấu PASS:
 
 Không chạy Flutter analyze/test, DB/concurrency/Deno, emulator/device/manual/provider
 E2E trong implementation M16. Chỉ sinh localization, format và kiểm tra whitespace.
-Không deploy/commit/push. M17 chỉ là scope đề xuất, cần phê duyệt riêng.
+Không deploy/commit/push. M17 sau đó đã được duyệt và triển khai source; xem checklist bên dưới.
+
+
+## M17 tests đã viết, CHƯA CHẠY
+
+Chi tiết: [M17 administration/live operations](m17-administration-live-operations.md).
+Không kết luận PASS từ việc cài dependency, format hoặc gen-l10n.
+
+- DB: `supabase/tests/database/admin_operations_test.sql` (auth/MFA/RBAC/revocation,
+  final Owner, audit, CSV/content/live game, purchase price/receipt, adjustments,
+  reports/moderation/announcements/config). Existing economy DB tests giữ assertions,
+  bổ sung expected-price argument.
+- Concurrency: `supabase/tests/concurrency/admin_races.py` (local-only), adjustment+
+  purchase/retry, price edit/purchase race, opposing Owner changes, ledger conservation.
+  Fixtures/audit giữ lại có chủ đích; dùng disposable local DB, chạy pgTAP trước races.
+- Admin: `apps/admin-web/tests/{auth,policy,csv}.spec.ts` cho MFA/revocation/session,
+  route permissions, safe forms và bounded CSV/error handling.
+- Flutter: `test/features/live_ops/live_ops_test.dart`, cập nhật economy controller
+  tests và repository fakes cho expected-price conflict/refresh/new confirmation.
+
+Checklist khi mở validation:
+- [ ] Review/apply3 migrations M17 sau M16, không sửa lịch sử; rehearsal trên snapshot.
+- [ ] Flutter analyze/full tests; admin npm test/build (vue-tsc included).
+- [ ] pgTAP toàn bộ M12–M17 và concurrency, Deno regression suites.
+- [ ] Không lộ secrets trong admin dist/env/logs; CSP/HTTPS/headers, route bypass/RPC
+  trực tiếp, AAL1/2, revoked JWT/membership, no self-escalation và concurrent final Owner.
+- [ ] Price change giữa confirm và purchase, receipt replay sau đổi giá/deactivate,
+  adjustment+purchase+reward đồng thời, ledger/audit exact once và failed reason rollback.
+- [ ] Word edit/deactivate/import đồng thời start/final guess; existing active games và
+  reserved options giữ nguyên; unsafe category/difficulty/pool bị chặn; CSV rollback.
+- [ ] Reports arbitrary/unrelated/self denial, trusted contexts, concurrent duplicate,
+  daily limit24h boundary, privacy/internal notes, no automatic penalty.
+- [ ] Announcements draft/schedule/expire/archive/visibility/VIEN, plaintext, account
+  switch/resume/error, no per-player fanout; report modal closes on session/game change.
+- [ ] Config type/range/CAS/permissions, no M16 limit/SSV/game rule changes.
+- [ ] Admin stale-response isolation on route/user/logout/revocation, MFA QR lifecycle,
+  network retry, page50/offset bounds, desktop/mobile/keyboard/large-text accessibility.
+- [ ] EXPLAIN/large-data dashboard/content/reports/ledger, index costs, retention policy.
+- [ ] Trusted Owner/MFA backup/recovery, report/adjustment caps/dual approval policy.
+- [ ] M14 coordinated upgrade + M17 purchase3args: block incompatible clients, refresh
+  schema cache, rehearse staging and approve release separately. Không deploy trong M17.
+
+Chưa chạy Flutter analyze/test, DB/concurrency/Deno, admin build/test/typecheck hoặc
+emulator/device/E2E. Không apply migrations, tạo admin thật, deploy, commit hay push.

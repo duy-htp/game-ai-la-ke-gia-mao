@@ -22,16 +22,26 @@ class FakeEconomy implements EconomyRepository {
   Completer<EconomySnapshot>? gate;
   EconomyFailure? error;
   final requests = <String>[];
+  final prices = <int>[];
+  EconomyFailure? purchaseError;
+  int loads = 0;
   final cursors = <int?>[];
   @override
   Future<EconomySnapshot> load() async {
+    loads++;
     if (error != null) throw EconomyException(error!);
     return value;
   }
 
   @override
-  Future<EconomySnapshot> purchase(String item, String request) async {
+  Future<EconomySnapshot> purchase(
+    String item,
+    String request,
+    int expectedPrice,
+  ) async {
     requests.add(request);
+    prices.add(expectedPrice);
+    if (purchaseError != null) throw EconomyException(purchaseError!);
     if (error != null) throw EconomyException(error!);
     return gate == null ? value : await gate!.future;
   }
@@ -74,6 +84,30 @@ ProviderContainer economyContainer(FakeEconomy repo) => ProviderContainer(
 
 void main() {
   test(
+    'price conflict refreshes catalog and requires a new explicit purchase',
+    () async {
+      final repo = FakeEconomy()..purchaseError = EconomyFailure.priceChanged;
+      final container = economyContainer(repo);
+      addTearDown(container.dispose);
+      await container.read(appSessionControllerProvider.notifier).initialize();
+      final sub = container.listen(economyControllerProvider, (_, _) {});
+      addTearDown(sub.close);
+      final controller = container.read(economyControllerProvider.notifier);
+      expect(await controller.purchase('avatar_robot', 300), false);
+      expect(repo.loads, 1);
+      expect(repo.requests.length, 1);
+      expect(
+        container.read(economyControllerProvider).error,
+        EconomyFailure.priceChanged,
+      );
+      expect(container.read(economyControllerProvider).data, repo.value);
+      repo.purchaseError = null;
+      expect(await controller.purchase('avatar_robot', 400), true);
+      expect(repo.prices, [300, 400]);
+      expect(repo.requests[0], isNot(repo.requests[1]));
+    },
+  );
+  test(
     'older profile refresh cannot overwrite confirmed purchase balance',
     () async {
       final container = economyContainer(FakeEconomy());
@@ -111,7 +145,7 @@ void main() {
       final sub = container.listen(economyControllerProvider, (_, _) {});
       addTearDown(sub.close);
       final controller = container.read(economyControllerProvider.notifier);
-      expect(await controller.purchase('avatar_robot'), false);
+      expect(await controller.purchase('avatar_robot', 300), false);
       expect(
         (container.read(
           appSessionControllerProvider,
@@ -119,7 +153,7 @@ void main() {
         0,
       );
       repo.error = null;
-      expect(await controller.purchase('avatar_robot'), true);
+      expect(await controller.purchase('avatar_robot', 300), true);
       expect(repo.requests.length, 2);
       expect(repo.requests[0], repo.requests[1]);
     },
@@ -132,9 +166,9 @@ void main() {
     final sub = container.listen(economyControllerProvider, (_, _) {});
     addTearDown(sub.close);
     final controller = container.read(economyControllerProvider.notifier);
-    final pending = controller.purchase('avatar_robot');
+    final pending = controller.purchase('avatar_robot', 300);
     expect(container.read(economyControllerProvider).busy, true);
-    expect(await controller.purchase('avatar_robot'), false);
+    expect(await controller.purchase('avatar_robot', 300), false);
     expect(repo.requests.length, 1);
     await container.read(appSessionControllerProvider.notifier).initialize();
     repo.gate!.complete(repo.value);
