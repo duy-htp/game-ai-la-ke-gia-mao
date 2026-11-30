@@ -1,3 +1,5 @@
+import '../../social/presentation/social_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -109,6 +111,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                       ),
+                      const SocialEntry(compact: true, embedded: true),
                       _ConnectionChip(state: realtime.connection),
                     ],
                   ),
@@ -139,6 +142,17 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                       ),
                     ],
                   ),
+                  if (isHost && session.game == null)
+                    OutlinedButton.icon(
+                      onPressed: busy
+                          ? null
+                          : () => openSocialDialog(
+                              context,
+                              invitingRoomId: room.roomId,
+                            ),
+                      icon: const Icon(Icons.person_add),
+                      label: Text(context.l10n.socialInviteFriend),
+                    ),
                   if (action is RoomActionError ||
                       gameAction is GameActionError) ...[
                     Text(

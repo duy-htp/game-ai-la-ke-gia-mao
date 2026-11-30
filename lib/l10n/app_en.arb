@@ -321,6 +321,75 @@
         "type": "int"
       }
     }
+  },
+  "socialSection": "{value, select, friends{Friends} incoming{Incoming requests} outgoing{Outgoing requests} discover{Find a player} blocked{Blocked players} invitations{Room invitations} notifications{Notifications} achievements{Achievements} leaderboard{Leaderboards} privacy{Privacy} global{Global} xp{Total XP} wins{Matches won} rate{Win rate} other{Social}}",
+  "@socialSection": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "socialAction": "{value, select, request{Add friend} accept{Accept} decline{Decline} cancel{Cancel} remove{Remove friend} block{Block} unblock{Unblock} invite{Invite to room} pending{Pending} accepted{Accepted} declined{Declined} cancelled{Cancelled} expired{Expired} friend_request{New friend request} friend_accepted{Friend request accepted} room_invite{New room invitation} achievement{Achievement unlocked} allow_requests{Allow friend requests} allow_invites{Allow invitations from friends} global_board{Appear on global leaderboards} friends_board{Appear on friends leaderboards} other{Social}}",
+  "@socialAction": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "socialError": "{value, select, social_rate_limit{Daily attempt limit reached. Try again next UTC day.} social_limit{Friend or pending request limit reached.} player_unavailable{This player is unavailable.} social_not_allowed{This action is no longer available. Refresh to continue.} invitation_unavailable{This room invitation is no longer available.} invitation_expired{This invitation has expired.} invitation_cooldown{Please wait before inviting this friend again.} already_in_another_room{You are in another room. Leave it explicitly using the existing room rules before accepting.} room_full{The room is full. Invitations do not reserve seats.} room_closed{The room is no longer waiting.} network{Unable to connect. Please retry.} other{Unable to complete. Please retry.}}",
+  "@socialError": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "socialTitle": "Social & achievements",
+  "socialInviteFriend": "Invite friends",
+  "socialCode": "Player code",
+  "socialCopy": "Copy code",
+  "socialShare": "Share code",
+  "socialCopied": "Player code copied",
+  "socialEmpty": "No visible entries. Check your filters and privacy settings.",
+  "socialReadAll": "Mark all as read",
+  "socialPrivacyHint": "You control each preference. Blocking does not remove anyone from an existing room.",
+  "socialCodeHint": "Enter the exact 8-character player code",
+  "socialSent": "Processed. Check your requests or invitations for the current status.",
+  "socialUnlocked": "Unlocked",
+  "socialLocked": "Locked",
+  "socialInviteHint": "Invitations do not reserve seats. Eligibility is checked again when joining.",
+  "socialOwnRank": "Your rank: {rank}",
+  "@socialOwnRank": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "socialConfirm": "Confirm {action}?",
+  "@socialConfirm": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "socialShareText": "Add me in AI LÀ KẺ GIẢ MẠO? Player code: {code}",
+  "@socialShareText": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "socialMinimumGames": "Win-rate ranking requires at least {count} matches.",
+  "@socialMinimumGames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
-
 }

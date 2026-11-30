@@ -850,4 +850,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gamesLost => 'Matches lost';
+
+  @override
+  String socialSection(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'friends': 'Friends',
+      'incoming': 'Incoming requests',
+      'outgoing': 'Outgoing requests',
+      'discover': 'Find a player',
+      'blocked': 'Blocked players',
+      'invitations': 'Room invitations',
+      'notifications': 'Notifications',
+      'achievements': 'Achievements',
+      'leaderboard': 'Leaderboards',
+      'privacy': 'Privacy',
+      'global': 'Global',
+      'xp': 'Total XP',
+      'wins': 'Matches won',
+      'rate': 'Win rate',
+      'other': 'Social',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String socialAction(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'request': 'Add friend',
+      'accept': 'Accept',
+      'decline': 'Decline',
+      'cancel': 'Cancel',
+      'remove': 'Remove friend',
+      'block': 'Block',
+      'unblock': 'Unblock',
+      'invite': 'Invite to room',
+      'pending': 'Pending',
+      'accepted': 'Accepted',
+      'declined': 'Declined',
+      'cancelled': 'Cancelled',
+      'expired': 'Expired',
+      'friend_request': 'New friend request',
+      'friend_accepted': 'Friend request accepted',
+      'room_invite': 'New room invitation',
+      'achievement': 'Achievement unlocked',
+      'allow_requests': 'Allow friend requests',
+      'allow_invites': 'Allow invitations from friends',
+      'global_board': 'Appear on global leaderboards',
+      'friends_board': 'Appear on friends leaderboards',
+      'other': 'Social',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String socialError(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'social_rate_limit':
+          'Daily attempt limit reached. Try again next UTC day.',
+      'social_limit': 'Friend or pending request limit reached.',
+      'player_unavailable': 'This player is unavailable.',
+      'social_not_allowed':
+          'This action is no longer available. Refresh to continue.',
+      'invitation_unavailable': 'This room invitation is no longer available.',
+      'invitation_expired': 'This invitation has expired.',
+      'invitation_cooldown': 'Please wait before inviting this friend again.',
+      'already_in_another_room': 'You are in another room. Leave it explicitly using the existing room rules before accepting.',
+      'room_full': 'The room is full. Invitations do not reserve seats.',
+      'room_closed': 'The room is no longer waiting.',
+      'network': 'Unable to connect. Please retry.',
+      'other': 'Unable to complete. Please retry.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get socialTitle => 'Social & achievements';
+
+  @override
+  String get socialInviteFriend => 'Invite friends';
+
+  @override
+  String get socialCode => 'Player code';
+
+  @override
+  String get socialCopy => 'Copy code';
+
+  @override
+  String get socialShare => 'Share code';
+
+  @override
+  String get socialCopied => 'Player code copied';
+
+  @override
+  String get socialEmpty =>
+      'No visible entries. Check your filters and privacy settings.';
+
+  @override
+  String get socialReadAll => 'Mark all as read';
+
+  @override
+  String get socialPrivacyHint =>
+      'You control each preference. Blocking does not remove anyone from an existing room.';
+
+  @override
+  String get socialCodeHint => 'Enter the exact 8-character player code';
+
+  @override
+  String get socialSent =>
+      'Processed. Check your requests or invitations for the current status.';
+
+  @override
+  String get socialUnlocked => 'Unlocked';
+
+  @override
+  String get socialLocked => 'Locked';
+
+  @override
+  String get socialInviteHint =>
+      'Invitations do not reserve seats. Eligibility is checked again when joining.';
+
+  @override
+  String socialOwnRank(int rank) {
+    return 'Your rank: $rank';
+  }
+
+  @override
+  String socialConfirm(String action) {
+    return 'Confirm $action?';
+  }
+
+  @override
+  String socialShareText(String code) {
+    return 'Add me in AI LÀ KẺ GIẢ MẠO? Player code: $code';
+  }
+
+  @override
+  String socialMinimumGames(int count) {
+    return 'Win-rate ranking requires at least $count matches.';
+  }
 }

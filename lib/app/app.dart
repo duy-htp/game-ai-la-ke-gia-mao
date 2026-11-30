@@ -1,3 +1,5 @@
+import '../features/social/application/social_controller.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -48,6 +50,7 @@ class _AppState extends ConsumerState<App> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      unawaited(ref.read(socialControllerProvider.notifier).refresh());
       unawaited(
         ref
             .read(recoveryControllerProvider.notifier)
@@ -58,6 +61,7 @@ class _AppState extends ConsumerState<App> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(socialControllerProvider.select((s) => s.summary['unread']));
     ref.listen<AppSessionState>(appSessionControllerProvider, (_, next) {
       unawaited(
         ref.read(recoveryControllerProvider.notifier).syncSubscription(),

@@ -1,3 +1,4 @@
+import '../../features/social/presentation/social_screen.dart';
 import '../../features/economy/presentation/economy_screen.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,6 +55,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           RoutePaths.home ||
           RoutePaths.createRoom ||
           RoutePaths.joinRoom => null,
+          RoutePaths.social ||
           RoutePaths.profile ||
           RoutePaths.shop ||
           RoutePaths.inventory ||
@@ -71,6 +73,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       };
     },
     routes: [
+      GoRoute(
+        name: RouteNames.social,
+        path: RoutePaths.social,
+        builder: (context, state) => SocialScreen(
+          initialPage: state.uri.queryParameters['page'] ?? 'friends',
+        ),
+      ),
       GoRoute(
         name: RouteNames.shop,
         path: RoutePaths.shop,

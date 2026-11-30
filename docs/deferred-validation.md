@@ -10,6 +10,7 @@ M12: **FEATURE COMPLETE — INTEGRATION AND ACCEPTANCE DEFERRED**.
 M13: **IMPLEMENTED — VALIDATION DEFERRED**; chưa là release certification.
 M14: **IMPLEMENTED — VALIDATION DEFERRED**; chưa compile native hoặc chạy E2E.
 M15: **IMPLEMENTED — VALIDATION DEFERRED**; economy migration/tests chưa thực thi.
+M16: **IMPLEMENTED — VALIDATION DEFERRED**; social migration/tests chưa thực thi.
 
 ## Kết quả M12 đã có (bằng chứng lịch sử, không chạy lại ở M13)
 
@@ -30,6 +31,8 @@ Theo thứ tự, chưa production deployment:
 4. `20261130020000_vietnamese_word_library.sql` — M13, chưa chạy kể cả local.
 5. `20261201010000_room_settings_revision.sql` — M14, chưa apply; yêu cầu client mới (room ID + revision), không hỗ trợ signature cũ.
 6. `20261202010000_progression_economy.sql` — M15, chưa apply; opening audit cần transaction/profile lock, giữ toàn bộ balances/XP/avatar.
+
+7. `20261203010000_social_engagement.sql` — M16, chưa apply; public codes/achievements backfill, social RPC và private realtime.
 
 Pending Edge Functions: `admob-ssv`, `revenuecat-webhook`.
 Không sửa/deploy lại M11. M13 không cần Edge Function mới. Flutter M13 dùng
@@ -166,3 +169,42 @@ Không tạo migration trống hoặc speculative schema.
 
 Kiểm tra vệ sinh diff M14: `git diff --check` đã chạy, không có lỗi whitespace.
 Đây không phải kết quả analyze/test hoặc chứng nhận build.
+
+## M16 tests đã viết, CHƯA CHẠY
+
+Chi tiết kiến trúc/defaults/giới hạn: [M16](m16-social-engagement.md).
+
+- `supabase/tests/database/social_engagement_test.sql`: mã, privacy, grants/RLS,
+  friend authorization/duplicate/crossed/limits, counters, block/unblock, invite
+  host/friend/TTL/cooldown/phase/capacity/room conflict, leaderboard eligibility/
+  ties/own-rank/blocked, achievements idempotency/history/no reward, notices và UID.
+- `supabase/tests/concurrency/social_races.py`: local-only; crossed requests,
+  accept vs block, duplicate invite accept, final room seat vs ordinary join,
+  friend slot200/pending slot20 races, concurrent achievement reconciliation/dedup.
+- `test/features/social/social_controller_test.dart`: loading/state/lookup errors,
+  cursor/filter/own-rank, stale page/room/session, duplicate mutation, Realtime refetch.
+- `test/features/social/social_screen_test.dart`: VI/EN loading/error/retry/empty,
+  public code, achievement progress/unlock giữ nguyên dù progress giảm.
+
+Acceptance vẫn hoãn, chưa đánh dấu PASS:
+- [ ] Apply toàn bộ migrations local theo thứ tự, rồi chạy pgTAP và races M12–M16.
+- [ ] Flutter analyze/full tests; không suy luận compile từ dart format/gen-l10n.
+- [ ] Hai account kiểm tra private social channel/notifications, không spoof broadcast.
+- [ ] Guest→Google cùng UID giữ toàn bộ graph/code/preferences/unlocks; account switch
+  loại bỏ responses/subscriptions cũ. Không mở rộng auth hoặc thêm merge.
+- [ ] Host gửi/recipient accept/decline/cancel; TTL, cooldown, opt-out/block/room phase
+  thay đổi sau gửi, leave/join/accept đồng thời, app đang ở phòng khác không auto-leave.
+- [ ] Small-screen/large-text VI/EN, native copy/share, unread badge, modal đóng khi game
+  start; loading/retry/offline/resume/restart/reconnect.
+- [ ] Leaderboard nhiều trang/ties/own-rank, privacy, EXPLAIN + data volume, offset drift.
+- [ ] Historical backfill/re-run và reconciliation sau match/purchase/friend accept;
+  không duplicate rewards, notifications hoặc ledger mutations.
+- [ ] Chốt defaults: 200 friends, 20 pending/20 request attempts/day, 60 searches/day,
+  30 invite attempts/day, 200 management attempts/day, TTL300s/cooldown60s, rate≥20games;
+  bốn privacy flags false và friends-board opt-in riêng; 10 achievement thresholds.
+- [ ] Migration/backfill lock duration/rehearsal, retention/audit policy và coordinated
+  M14→M16 backend/client rollout. Không apply staging/production trong M16.
+
+Không chạy Flutter analyze/test, DB/concurrency/Deno, emulator/device/manual/provider
+E2E trong implementation M16. Chỉ sinh localization, format và kiểm tra whitespace.
+Không deploy/commit/push. M17 chỉ là scope đề xuất, cần phê duyệt riêng.

@@ -1,3 +1,5 @@
+import '../../social/presentation/social_screen.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/route_names.dart';
@@ -47,7 +49,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final googleAuth = ref.watch(googleAuthControllerProvider);
     return Scaffold(
       key: ProfileScreen.screenKey,
-      appBar: AppBar(title: Text(context.l10n.profileTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.profileTitle),
+        actions: const [SocialEntry(compact: true)],
+      ),
       body: RefreshIndicator(
         onRefresh: () async {
           await ref.read(monetizationControllerProvider.notifier).refresh();

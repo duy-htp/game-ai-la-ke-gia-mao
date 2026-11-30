@@ -1,3 +1,5 @@
+import '../../social/presentation/social_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -65,6 +67,7 @@ class HomeScreen extends ConsumerWidget {
                             ],
                             if (profile != null) ...[
                               _ProfileSummary(profile: profile),
+                              const SocialEntry(),
                               const SizedBox(height: 30),
                             ],
                             _IdentityMark(label: l10n.identityMarkLabel),

@@ -1615,6 +1615,132 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Trận thua'**
   String get gamesLost;
+
+  /// No description provided for @socialSection.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value, select, friends{Bạn bè} incoming{Lời mời kết bạn nhận được} outgoing{Lời mời kết bạn đã gửi} discover{Tìm người chơi} blocked{Người chơi đã chặn} invitations{Lời mời phòng} notifications{Thông báo} achievements{Thành tựu} leaderboard{Bảng xếp hạng} privacy{Quyền riêng tư} global{Toàn cầu} xp{Tổng XP} wins{Số trận thắng} rate{Tỷ lệ thắng} other{Xã hội}}'**
+  String socialSection(String value);
+
+  /// No description provided for @socialAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value, select, request{Kết bạn} accept{Chấp nhận} decline{Từ chối} cancel{Hủy} remove{Xóa bạn} block{Chặn} unblock{Bỏ chặn} invite{Mời vào phòng} pending{Đang chờ} accepted{Đã chấp nhận} declined{Đã từ chối} cancelled{Đã hủy} expired{Đã hết hạn} friend_request{Lời mời kết bạn mới} friend_accepted{Lời mời kết bạn đã được chấp nhận} room_invite{Lời mời phòng mới} achievement{Đã mở khóa thành tựu} allow_requests{Cho phép lời mời kết bạn} allow_invites{Cho phép bạn bè mời vào phòng} global_board{Xuất hiện trên bảng xếp hạng toàn cầu} friends_board{Xuất hiện trên bảng xếp hạng bạn bè} other{Xã hội}}'**
+  String socialAction(String value);
+
+  /// No description provided for @socialError.
+  ///
+  /// In vi, this message translates to:
+  /// **'{value, select, social_rate_limit{Đã đạt giới hạn thao tác hôm nay. Hãy thử lại vào ngày UTC tiếp theo.} social_limit{Đã đạt giới hạn bạn bè hoặc lời mời đang chờ.} player_unavailable{Không thể tương tác với người chơi này.} social_not_allowed{Thao tác không còn khả dụng. Hãy tải lại.} invitation_unavailable{Lời mời phòng không còn khả dụng.} invitation_expired{Lời mời đã hết hạn.} invitation_cooldown{Vui lòng chờ trước khi mời lại người bạn này.} already_in_another_room{Bạn đang ở phòng khác. Hãy chủ động rời phòng theo quy tắc hiện tại trước khi nhận lời mời.} room_full{Phòng đã đầy. Lời mời không giữ chỗ.} room_closed{Phòng không còn chờ người chơi.} network{Không thể kết nối. Vui lòng thử lại.} other{Không thể hoàn tất. Vui lòng thử lại.}}'**
+  String socialError(String value);
+
+  /// No description provided for @socialTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn bè & thành tựu'**
+  String get socialTitle;
+
+  /// No description provided for @socialInviteFriend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời bạn bè'**
+  String get socialInviteFriend;
+
+  /// No description provided for @socialCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã người chơi'**
+  String get socialCode;
+
+  /// No description provided for @socialCopy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép mã'**
+  String get socialCopy;
+
+  /// No description provided for @socialShare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chia sẻ mã'**
+  String get socialShare;
+
+  /// No description provided for @socialCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép mã người chơi'**
+  String get socialCopied;
+
+  /// No description provided for @socialEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có dữ liệu được phép hiển thị. Kiểm tra bộ lọc và quyền riêng tư.'**
+  String get socialEmpty;
+
+  /// No description provided for @socialReadAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đánh dấu tất cả đã đọc'**
+  String get socialReadAll;
+
+  /// No description provided for @socialPrivacyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn kiểm soát từng lựa chọn. Chặn không đẩy người chơi khỏi phòng đang tham gia.'**
+  String get socialPrivacyHint;
+
+  /// No description provided for @socialCodeHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập đúng mã gồm 8 chữ cái hoặc chữ số'**
+  String get socialCodeHint;
+
+  /// No description provided for @socialSent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xử lý. Xem danh sách lời mời để kiểm tra trạng thái.'**
+  String get socialSent;
+
+  /// No description provided for @socialUnlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã mở khóa'**
+  String get socialUnlocked;
+
+  /// No description provided for @socialLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở khóa'**
+  String get socialLocked;
+
+  /// No description provided for @socialInviteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời mời không giữ chỗ. Quyền nhận lời mời được kiểm tra lại khi tham gia.'**
+  String get socialInviteHint;
+
+  /// No description provided for @socialOwnRank.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạng của bạn: {rank}'**
+  String socialOwnRank(int rank);
+
+  /// No description provided for @socialConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận {action}?'**
+  String socialConfirm(String action);
+
+  /// No description provided for @socialShareText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết bạn với tôi trong AI LÀ KẺ GIẢ MẠO? Mã người chơi: {code}'**
+  String socialShareText(String code);
+
+  /// No description provided for @socialMinimumGames.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tỷ lệ thắng chỉ xếp hạng sau ít nhất {count} trận.'**
+  String socialMinimumGames(int count);
 }
 
 class _AppLocalizationsDelegate

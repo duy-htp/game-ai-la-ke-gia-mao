@@ -846,4 +846,140 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get gamesLost => 'Trận thua';
+
+  @override
+  String socialSection(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'friends': 'Bạn bè',
+      'incoming': 'Lời mời kết bạn nhận được',
+      'outgoing': 'Lời mời kết bạn đã gửi',
+      'discover': 'Tìm người chơi',
+      'blocked': 'Người chơi đã chặn',
+      'invitations': 'Lời mời phòng',
+      'notifications': 'Thông báo',
+      'achievements': 'Thành tựu',
+      'leaderboard': 'Bảng xếp hạng',
+      'privacy': 'Quyền riêng tư',
+      'global': 'Toàn cầu',
+      'xp': 'Tổng XP',
+      'wins': 'Số trận thắng',
+      'rate': 'Tỷ lệ thắng',
+      'other': 'Xã hội',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String socialAction(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'request': 'Kết bạn',
+      'accept': 'Chấp nhận',
+      'decline': 'Từ chối',
+      'cancel': 'Hủy',
+      'remove': 'Xóa bạn',
+      'block': 'Chặn',
+      'unblock': 'Bỏ chặn',
+      'invite': 'Mời vào phòng',
+      'pending': 'Đang chờ',
+      'accepted': 'Đã chấp nhận',
+      'declined': 'Đã từ chối',
+      'cancelled': 'Đã hủy',
+      'expired': 'Đã hết hạn',
+      'friend_request': 'Lời mời kết bạn mới',
+      'friend_accepted': 'Lời mời kết bạn đã được chấp nhận',
+      'room_invite': 'Lời mời phòng mới',
+      'achievement': 'Đã mở khóa thành tựu',
+      'allow_requests': 'Cho phép lời mời kết bạn',
+      'allow_invites': 'Cho phép bạn bè mời vào phòng',
+      'global_board': 'Xuất hiện trên bảng xếp hạng toàn cầu',
+      'friends_board': 'Xuất hiện trên bảng xếp hạng bạn bè',
+      'other': 'Xã hội',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String socialError(String value) {
+    String _temp0 = intl.Intl.selectLogic(value, {
+      'social_rate_limit': 'Đã đạt giới hạn thao tác hôm nay. Hãy thử lại vào ngày UTC tiếp theo.',
+      'social_limit': 'Đã đạt giới hạn bạn bè hoặc lời mời đang chờ.',
+      'player_unavailable': 'Không thể tương tác với người chơi này.',
+      'social_not_allowed': 'Thao tác không còn khả dụng. Hãy tải lại.',
+      'invitation_unavailable': 'Lời mời phòng không còn khả dụng.',
+      'invitation_expired': 'Lời mời đã hết hạn.',
+      'invitation_cooldown': 'Vui lòng chờ trước khi mời lại người bạn này.',
+      'already_in_another_room': 'Bạn đang ở phòng khác. Hãy chủ động rời phòng theo quy tắc hiện tại trước khi nhận lời mời.',
+      'room_full': 'Phòng đã đầy. Lời mời không giữ chỗ.',
+      'room_closed': 'Phòng không còn chờ người chơi.',
+      'network': 'Không thể kết nối. Vui lòng thử lại.',
+      'other': 'Không thể hoàn tất. Vui lòng thử lại.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get socialTitle => 'Bạn bè & thành tựu';
+
+  @override
+  String get socialInviteFriend => 'Mời bạn bè';
+
+  @override
+  String get socialCode => 'Mã người chơi';
+
+  @override
+  String get socialCopy => 'Sao chép mã';
+
+  @override
+  String get socialShare => 'Chia sẻ mã';
+
+  @override
+  String get socialCopied => 'Đã sao chép mã người chơi';
+
+  @override
+  String get socialEmpty =>
+      'Chưa có dữ liệu được phép hiển thị. Kiểm tra bộ lọc và quyền riêng tư.';
+
+  @override
+  String get socialReadAll => 'Đánh dấu tất cả đã đọc';
+
+  @override
+  String get socialPrivacyHint =>
+      'Bạn kiểm soát từng lựa chọn. Chặn không đẩy người chơi khỏi phòng đang tham gia.';
+
+  @override
+  String get socialCodeHint => 'Nhập đúng mã gồm 8 chữ cái hoặc chữ số';
+
+  @override
+  String get socialSent =>
+      'Đã xử lý. Xem danh sách lời mời để kiểm tra trạng thái.';
+
+  @override
+  String get socialUnlocked => 'Đã mở khóa';
+
+  @override
+  String get socialLocked => 'Chưa mở khóa';
+
+  @override
+  String get socialInviteHint =>
+      'Lời mời không giữ chỗ. Quyền nhận lời mời được kiểm tra lại khi tham gia.';
+
+  @override
+  String socialOwnRank(int rank) {
+    return 'Hạng của bạn: $rank';
+  }
+
+  @override
+  String socialConfirm(String action) {
+    return 'Xác nhận $action?';
+  }
+
+  @override
+  String socialShareText(String code) {
+    return 'Kết bạn với tôi trong AI LÀ KẺ GIẢ MẠO? Mã người chơi: $code';
+  }
+
+  @override
+  String socialMinimumGames(int count) {
+    return 'Tỷ lệ thắng chỉ xếp hạng sau ít nhất $count trận.';
+  }
 }

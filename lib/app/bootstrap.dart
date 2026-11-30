@@ -1,3 +1,5 @@
+import '../features/social/data/supabase_social_repository.dart';
+import '../features/social/domain/social_repository.dart';
 import '../features/economy/data/supabase_economy_repository.dart';
 import '../features/economy/domain/economy_repository.dart';
 
@@ -33,6 +35,7 @@ Future<void> bootstrap() async {
   AuthRepository? authRepository;
   ProfileRepository? profileRepository;
   EconomyRepository? economyRepository;
+  SocialRepository? socialRepository;
   RoomRepository? roomRepository;
   GameRepository? gameRepository;
   MonetizationRepository? monetizationRepository;
@@ -57,6 +60,7 @@ Future<void> bootstrap() async {
     );
     profileRepository = SupabaseProfileRepository(client);
     economyRepository = SupabaseEconomyRepository(client);
+    socialRepository = SupabaseSocialRepository(client);
     roomRepository = SupabaseRoomRepository(client);
     gameRepository = SupabaseGameRepository(client);
     monetizationRepository = SupabaseMonetizationRepository(client);
@@ -92,6 +96,8 @@ Future<void> bootstrap() async {
         appLoggerProvider.overrideWithValue(logger),
         if (authRepository != null)
           authRepositoryProvider.overrideWithValue(authRepository),
+        if (socialRepository != null)
+          socialRepositoryProvider.overrideWithValue(socialRepository),
         if (economyRepository != null)
           economyRepositoryProvider.overrideWithValue(economyRepository),
         if (profileRepository != null)
