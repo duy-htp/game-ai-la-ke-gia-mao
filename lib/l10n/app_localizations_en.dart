@@ -755,4 +755,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String resultVoteCount(int count) {
     return '$count votes';
   }
+
+  @override
+  String get inventory => 'Inventory';
+
+  @override
+  String get coinHistory => 'Coin history';
+
+  @override
+  String get cosmeticAvatar => 'Avatar';
+
+  @override
+  String get cosmeticFrame => 'Avatar frame';
+
+  @override
+  String get cosmeticTitle => 'Player title';
+
+  @override
+  String get economyInsufficient =>
+      'Not enough coins. Visit your profile for optional rewarded ads.';
+
+  @override
+  String get economyNotOwned => 'You do not own this item.';
+
+  @override
+  String get economyUnavailable =>
+      'This item or the shop is unavailable. Please refresh.';
+
+  @override
+  String get economyConflict =>
+      'Purchase request conflict. Reopen the shop and check your inventory.';
+
+  @override
+  String get economyFailed =>
+      'The action is not confirmed. Refresh to check; retrying the purchase will not charge twice.';
+
+  @override
+  String get economyEarnCoins => 'Go to profile rewards';
+
+  @override
+  String get coinOpening => 'Opening balance';
+
+  @override
+  String get coinMatch => 'Match reward';
+
+  @override
+  String get coinAd => 'Verified ad reward';
+
+  @override
+  String get coinPurchase => 'Cosmetic purchase';
+
+  @override
+  String get coinAdjustment => 'Balance adjustment';
+
+  @override
+  String get coinHistoryEmpty => 'No transactions yet.';
+
+  @override
+  String get cosmeticDefault => 'Restore default for this slot';
+
+  @override
+  String get inventoryEmpty => 'No items in this category.';
+
+  @override
+  String get cosmeticFree => 'Free';
+
+  @override
+  String get cosmeticEquipped => 'Equipped';
+
+  @override
+  String get cosmeticEquip => 'Equip';
+
+  @override
+  String get cosmeticPurchaseTitle => 'Confirm purchase';
+
+  @override
+  String cosmeticPurchaseConfirm(String name, int price) {
+    return 'Buy $name for the listed $price coins? The server checks the price when processing. This item is cosmetic only.';
+  }
+
+  @override
+  String get cosmeticPurchased =>
+      'The server confirmed the item in your inventory.';
+
+  @override
+  String totalXp(int amount) {
+    return 'Total XP: $amount';
+  }
+
+  @override
+  String remainingXp(int amount) {
+    return '$amount XP to next level';
+  }
+
+  @override
+  String get gamesLost => 'Matches lost';
 }

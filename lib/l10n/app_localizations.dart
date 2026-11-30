@@ -1447,6 +1447,174 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{count} phiếu'**
   String resultVoteCount(int count);
+
+  /// No description provided for @inventory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bộ sưu tập'**
+  String get inventory;
+
+  /// No description provided for @coinHistory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch sử coins'**
+  String get coinHistory;
+
+  /// No description provided for @cosmeticAvatar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Avatar'**
+  String get cosmeticAvatar;
+
+  /// No description provided for @cosmeticFrame.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khung avatar'**
+  String get cosmeticFrame;
+
+  /// No description provided for @cosmeticTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh hiệu'**
+  String get cosmeticTitle;
+
+  /// No description provided for @economyInsufficient.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đủ coins. Bạn có thể quay lại hồ sơ để xem quảng cáo nhận thưởng.'**
+  String get economyInsufficient;
+
+  /// No description provided for @economyNotOwned.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chưa sở hữu vật phẩm này.'**
+  String get economyNotOwned;
+
+  /// No description provided for @economyUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vật phẩm hoặc cửa hàng hiện không khả dụng. Hãy tải lại.'**
+  String get economyUnavailable;
+
+  /// No description provided for @economyConflict.
+  ///
+  /// In vi, this message translates to:
+  /// **'Yêu cầu mua không khớp. Hãy mở lại cửa hàng và kiểm tra bộ sưu tập.'**
+  String get economyConflict;
+
+  /// No description provided for @economyFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xác nhận được thao tác. Tải lại để kiểm tra; thử mua lại không trừ tiền hai lần.'**
+  String get economyFailed;
+
+  /// No description provided for @economyEarnCoins.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến hồ sơ nhận thưởng'**
+  String get economyEarnCoins;
+
+  /// No description provided for @coinOpening.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số dư mở đầu'**
+  String get coinOpening;
+
+  /// No description provided for @coinMatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thưởng trận đấu'**
+  String get coinMatch;
+
+  /// No description provided for @coinAd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thưởng quảng cáo đã xác minh'**
+  String get coinAd;
+
+  /// No description provided for @coinPurchase.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mua cosmetic'**
+  String get coinPurchase;
+
+  /// No description provided for @coinAdjustment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điều chỉnh số dư'**
+  String get coinAdjustment;
+
+  /// No description provided for @coinHistoryEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có giao dịch.'**
+  String get coinHistoryEmpty;
+
+  /// No description provided for @cosmeticDefault.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục mặc định cho mục này'**
+  String get cosmeticDefault;
+
+  /// No description provided for @inventoryEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có vật phẩm trong mục này.'**
+  String get inventoryEmpty;
+
+  /// No description provided for @cosmeticFree.
+  ///
+  /// In vi, this message translates to:
+  /// **'Miễn phí'**
+  String get cosmeticFree;
+
+  /// No description provided for @cosmeticEquipped.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang sử dụng'**
+  String get cosmeticEquipped;
+
+  /// No description provided for @cosmeticEquip.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sử dụng'**
+  String get cosmeticEquip;
+
+  /// No description provided for @cosmeticPurchaseTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận mua'**
+  String get cosmeticPurchaseTitle;
+
+  /// No description provided for @cosmeticPurchaseConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mua {name} với giá niêm yết {price} coins? Giá được máy chủ kiểm tra khi xử lý. Vật phẩm chỉ để trang trí.'**
+  String cosmeticPurchaseConfirm(String name, int price);
+
+  /// No description provided for @cosmeticPurchased.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chủ đã xác nhận vật phẩm trong bộ sưu tập.'**
+  String get cosmeticPurchased;
+
+  /// No description provided for @totalXp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng XP: {amount}'**
+  String totalXp(int amount);
+
+  /// No description provided for @remainingXp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {amount} XP để lên cấp'**
+  String remainingXp(int amount);
+
+  /// No description provided for @gamesLost.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trận thua'**
+  String get gamesLost;
 }
 
 class _AppLocalizationsDelegate

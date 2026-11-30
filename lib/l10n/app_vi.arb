@@ -269,6 +269,58 @@
         "type": "int"
       }
     }
+  },
+  "inventory": "Bộ sưu tập",
+  "coinHistory": "Lịch sử coins",
+  "cosmeticAvatar": "Avatar",
+  "cosmeticFrame": "Khung avatar",
+  "cosmeticTitle": "Danh hiệu",
+  "economyInsufficient": "Không đủ coins. Bạn có thể quay lại hồ sơ để xem quảng cáo nhận thưởng.",
+  "economyNotOwned": "Bạn chưa sở hữu vật phẩm này.",
+  "economyUnavailable": "Vật phẩm hoặc cửa hàng hiện không khả dụng. Hãy tải lại.",
+  "economyConflict": "Yêu cầu mua không khớp. Hãy mở lại cửa hàng và kiểm tra bộ sưu tập.",
+  "economyFailed": "Chưa xác nhận được thao tác. Tải lại để kiểm tra; thử mua lại không trừ tiền hai lần.",
+  "economyEarnCoins": "Đến hồ sơ nhận thưởng",
+  "coinOpening": "Số dư mở đầu",
+  "coinMatch": "Thưởng trận đấu",
+  "coinAd": "Thưởng quảng cáo đã xác minh",
+  "coinPurchase": "Mua cosmetic",
+  "coinAdjustment": "Điều chỉnh số dư",
+  "coinHistoryEmpty": "Chưa có giao dịch.",
+  "cosmeticDefault": "Khôi phục mặc định cho mục này",
+  "inventoryEmpty": "Chưa có vật phẩm trong mục này.",
+  "cosmeticFree": "Miễn phí",
+  "cosmeticEquipped": "Đang sử dụng",
+  "cosmeticEquip": "Sử dụng",
+  "cosmeticPurchaseTitle": "Xác nhận mua",
+  "cosmeticPurchaseConfirm": "Mua {name} với giá niêm yết {price} coins? Giá được máy chủ kiểm tra khi xử lý. Vật phẩm chỉ để trang trí.",
+  "cosmeticPurchased": "Máy chủ đã xác nhận vật phẩm trong bộ sưu tập.",
+  "totalXp": "Tổng XP: {amount}",
+  "remainingXp": "Còn {amount} XP để lên cấp",
+  "gamesLost": "Trận thua",
+  "@totalXp": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "@remainingXp": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "@cosmeticPurchaseConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "int"
+      }
+    }
   }
 
 }

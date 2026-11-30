@@ -9,6 +9,7 @@ M12 audit lại. Không ghi deferred là PASS. Không disable/weaken tests.
 M12: **FEATURE COMPLETE — INTEGRATION AND ACCEPTANCE DEFERRED**.
 M13: **IMPLEMENTED — VALIDATION DEFERRED**; chưa là release certification.
 M14: **IMPLEMENTED — VALIDATION DEFERRED**; chưa compile native hoặc chạy E2E.
+M15: **IMPLEMENTED — VALIDATION DEFERRED**; economy migration/tests chưa thực thi.
 
 ## Kết quả M12 đã có (bằng chứng lịch sử, không chạy lại ở M13)
 
@@ -28,6 +29,7 @@ Theo thứ tự, chưa production deployment:
 3. `20261130010000_word_content_management.sql` — M13, chưa chạy kể cả local.
 4. `20261130020000_vietnamese_word_library.sql` — M13, chưa chạy kể cả local.
 5. `20261201010000_room_settings_revision.sql` — M14, chưa apply; yêu cầu client mới (room ID + revision), không hỗ trợ signature cũ.
+6. `20261202010000_progression_economy.sql` — M15, chưa apply; opening audit cần transaction/profile lock, giữ toàn bộ balances/XP/avatar.
 
 Pending Edge Functions: `admob-ssv`, `revenuecat-webhook`.
 Không sửa/deploy lại M11. M13 không cần Edge Function mới. Flutter M13 dùng
@@ -109,7 +111,39 @@ Acceptance M14 còn phải chạy:
 
 Chi tiết/giới hạn/tương thích: [M14 room gameplay](m14-room-gameplay.md).
 
-## M15–M19
+## M15 tests đã viết/cập nhật, CHƯA CHẠY
+
+- DB `progression_economy_test.sql`: opening/balance, seed pricing/free avatars,
+  purchase/retry/conflict/insufficient, catalog active, owner grants, slots/default,
+  owner history/cursors, same-UID identity upgrade, SSV +50/10, audit/no-negative.
+- `complete_game_test.sql`: thêm audit mapping và conservation cho match rewards,
+  giữ XP/coins/idempotency assertions hiện hữu.
+- `tests/migrations/m15_balance_preservation.sql`: rehearsal transactional trên
+  LOCAL disposable M14 database; bảo toàn mọi balance/XP/avatar, không replay rewards.
+- `tests/concurrency/economy_races.py`: local purchases race, duplicate retry,
+  purchase + SSV và ledger conservation. Không chạy live SSV/provider.
+- Flutter `economy_controller_test.dart`: pending duplicate, retry ID, authoritative
+  balance, scope/session/cross-account guards, paginated history, retry/error.
+- `economy_screen_test.dart`: VI/EN server prices, confirm trước RPC, lỗi không success.
+- `equipped_cosmetics_test.dart`: optional snapshot field/fallback và progression.
+- Không chạy Flutter analyze/test, DB/concurrency/Deno, emulator/device/provider E2E.
+  Chỉ sinh localization/format source; không xem đó là acceptance PASS.
+
+Acceptance M15 còn hoãn:
+- [ ] Baseline migration rehearsal và balance/XP/avatar preservation toàn bộ profiles.
+- [ ] Apply migrations M12→M15 atomically trong LOCAL được duyệt; M14 client compatibility.
+- [ ] Toàn bộ Flutter/DB suites và economy concurrency, rollback/deadlock/timeout.
+- [ ] Reward match/ad ledgers đồng bộ coin audit, retry/daily limit không double-credit.
+- [ ] Owner/cross-account/RLS grants, catalog pricing/retirement, inventory permanence.
+- [ ] Equip/default/free-avatar compatibility; public snapshot không lộ private inventory.
+- [ ] UI VI/EN nhỏ màn hình, progress/stats, confirm/insufficient, pagination và stale scope.
+- [ ] Guest→Google same-UID inventory/ledger và returning Google trên thiết bị khi mở E2E.
+- [ ] Chốt provisional prices/artwork và price-change confirmation policy.
+- [ ] Provider/signing/consent/device blockers M12 vẫn phải đóng ở đợt acceptance chung.
+
+Chi tiết: [M15 progression/economy](m15-progression-economy.md).
+
+## M16–M19
 
 Scope chưa duyệt/chưa triển khai. Mỗi mốc phải bổ sung tests viết mới, migrations,
 provider dependencies, limitations và validation chưa chạy vào tài liệu này.

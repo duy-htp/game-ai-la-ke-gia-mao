@@ -1,3 +1,7 @@
+import 'package:go_router/go_router.dart';
+
+import '../../../core/router/route_names.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -58,7 +62,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           children: [
             Center(
               child: AvatarBadge(
-                emoji: AvatarCatalog.byId(p.avatarId).emoji,
+                emoji:
+                    p.cosmetics.avatar ?? AvatarCatalog.byId(p.avatarId).emoji,
+                frame: p.cosmetics.frame,
                 size: 84,
               ),
             ),
@@ -70,6 +76,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.headlineSmall,
             ),
+            if (p.cosmetics.title(Localizations.localeOf(context).languageCode)
+                case final title?)
+              Text(title, textAlign: TextAlign.center),
             Text(
               context.l10n.playerLevel(p.level),
               textAlign: TextAlign.center,
@@ -86,6 +95,29 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             Text(
               context.l10n.coinBalance(p.coins),
               textAlign: TextAlign.center,
+            ),
+            Text(context.l10n.totalXp(p.xp), textAlign: TextAlign.center),
+            Text(
+              context.l10n.remainingXp(p.xpRemaining),
+              textAlign: TextAlign.center,
+            ),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              children: [
+                TextButton(
+                  onPressed: () => context.go(RoutePaths.shop),
+                  child: Text(context.l10n.shop),
+                ),
+                TextButton(
+                  onPressed: () => context.go(RoutePaths.inventory),
+                  child: Text(context.l10n.inventory),
+                ),
+                TextButton(
+                  onPressed: () => context.go(RoutePaths.coinHistory),
+                  child: Text(context.l10n.coinHistory),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             if (ref.watch(adsPrivacyRequiredProvider).asData?.value == true)
@@ -194,6 +226,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               children: [
                 _Stat(context.l10n.gamesPlayed, p.gamesPlayed),
                 _Stat(context.l10n.gamesWon, p.gamesWon),
+                _Stat(context.l10n.gamesLost, p.gamesLost),
                 _Stat(context.l10n.normalWins, p.normalWins),
                 _Stat(context.l10n.impostorWins, p.impostorWins),
                 _Stat(context.l10n.correctVotes, p.correctVotes),

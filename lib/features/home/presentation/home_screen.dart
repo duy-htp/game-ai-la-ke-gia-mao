@@ -125,6 +125,7 @@ class HomeScreen extends ConsumerWidget {
                                   child: _Shortcut(
                                     icon: Icons.storefront_outlined,
                                     label: l10n.shop,
+                                    onTap: () => context.go(RoutePaths.shop),
                                   ),
                                 ),
                                 const SizedBox(width: 10),
@@ -166,7 +167,10 @@ class _ProfileSummary extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            AvatarBadge(emoji: avatar.emoji),
+            AvatarBadge(
+              emoji: profile.cosmetics.avatar ?? avatar.emoji,
+              frame: profile.cosmetics.frame,
+            ),
             const SizedBox(width: 14),
             Expanded(
               child: Column(

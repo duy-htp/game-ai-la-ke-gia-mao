@@ -1,5 +1,5 @@
 begin;
-select plan(44);
+select plan(46);
 insert into auth.users(id,email)select id,s||'@result.test'from(values
 ('81000000-0000-4000-8000-000000000001'::uuid,'one'),('81000000-0000-4000-8000-000000000002'::uuid,'two'),('81000000-0000-4000-8000-000000000003'::uuid,'three'),('81000000-0000-4000-8000-000000000004'::uuid,'out'))u(id,s);
 insert into public.profiles(id,username,avatar_id)values
@@ -89,4 +89,13 @@ set local role postgres;select is((select count(*)::integer from public.games wh
 select ok((select not is_ready from public.room_players where room_id='81000000-0000-4000-8000-000000000010'and player_id='81000000-0000-4000-8000-000000000002'),'Non-host readiness reset');
 set local role authenticated;select set_config('request.jwt.claim.sub','81000000-0000-4000-8000-000000000002',true);do $$begin perform public.set_ready(true);end$$;select set_config('request.jwt.claim.sub','81000000-0000-4000-8000-000000000003',true);do $$begin perform public.set_ready(true);end$$;select set_config('request.jwt.claim.sub','81000000-0000-4000-8000-000000000001',true);
 select is((public.start_game('81000000-0000-4000-8000-000000000099')->>'round_number')::integer,6,'Next game increments round number');
+
+set local role postgres;
+select ok(not exists(select 1 from public.game_rewards r left join public.coin_transactions t
+ on t.player_id=r.player_id and t.source_ref='match:'||r.id::text
+ where r.game_id in(select id from public.games where id::text like '81000000-%')
+ and (t.id is null or t.amount<>r.coins_delta)),'M15 audits every match reward exactly once');
+select ok(not exists(select 1 from public.profiles p where p.id::text like '81000000-%'
+ and p.coins<>(select sum(t.amount) from public.coin_transactions t where t.player_id=p.id)),
+ 'M15 audit sum preserves authoritative match balances');
 select * from finish();rollback;

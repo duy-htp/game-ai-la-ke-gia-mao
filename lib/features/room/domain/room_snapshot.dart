@@ -1,3 +1,4 @@
+import '../../economy/domain/equipped_cosmetics.dart';
 import '../../../core/errors/app_error.dart';
 import '../../profile/domain/avatar_catalog.dart';
 import 'game_type.dart';
@@ -12,6 +13,7 @@ class RoomMember {
     required this.avatarId,
     required this.seat,
     required this.isHost,
+    this.cosmetics = const EquippedCosmetics(),
     this.isReady = false,
     required this.joinedAt,
   });
@@ -22,6 +24,7 @@ class RoomMember {
         playerId: json['player_id']! as String,
         username: json['username']! as String,
         avatarId: json['avatar_id']! as String,
+        cosmetics: EquippedCosmetics.fromJson(json['cosmetics']),
         seat: json['seat']! as int,
         isHost: json['is_host']! as bool,
         isReady: (json['is_ready'] as bool?) ?? false,
@@ -42,6 +45,7 @@ class RoomMember {
   final String playerId;
   final String username;
   final String avatarId;
+  final EquippedCosmetics cosmetics;
   final int seat;
   final bool isHost;
   final bool isReady;

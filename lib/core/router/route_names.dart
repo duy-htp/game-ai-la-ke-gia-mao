@@ -8,6 +8,8 @@ abstract final class RouteNames {
   static const game = 'game';
   static const profile = 'profile';
   static const shop = 'shop';
+  static const inventory = 'inventory';
+  static const coinHistory = 'coin-history';
   static const settings = 'settings';
 }
 
@@ -21,5 +23,7 @@ abstract final class RoutePaths {
   static const game = '/game';
   static const profile = '/profile';
   static const shop = '/shop';
+  static const inventory = '/inventory';
+  static const coinHistory = '/coin-history';
   static const settings = '/settings';
 }

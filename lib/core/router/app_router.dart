@@ -1,3 +1,5 @@
+import '../../features/economy/presentation/economy_screen.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -52,7 +54,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           RoutePaths.home ||
           RoutePaths.createRoom ||
           RoutePaths.joinRoom => null,
-          RoutePaths.profile => null,
+          RoutePaths.profile ||
+          RoutePaths.shop ||
+          RoutePaths.inventory ||
+          RoutePaths.coinHistory => null,
           _ => RoutePaths.home,
         },
         AppSessionUnauthenticated() || AppSessionNeedsProfile() =>
@@ -66,6 +71,24 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       };
     },
     routes: [
+      GoRoute(
+        name: RouteNames.shop,
+        path: RoutePaths.shop,
+        builder: (context, state) =>
+            const EconomyScreen(page: EconomyPage.shop),
+      ),
+      GoRoute(
+        name: RouteNames.inventory,
+        path: RoutePaths.inventory,
+        builder: (context, state) =>
+            const EconomyScreen(page: EconomyPage.inventory),
+      ),
+      GoRoute(
+        name: RouteNames.coinHistory,
+        path: RoutePaths.coinHistory,
+        builder: (context, state) =>
+            const EconomyScreen(page: EconomyPage.history),
+      ),
       GoRoute(
         name: RouteNames.startup,
         path: RoutePaths.startup,

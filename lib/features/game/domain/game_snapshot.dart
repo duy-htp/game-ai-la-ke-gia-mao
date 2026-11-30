@@ -1,3 +1,4 @@
+import '../../economy/domain/equipped_cosmetics.dart';
 import '../../../core/errors/app_error.dart';
 import '../../profile/domain/avatar_catalog.dart';
 import 'game_status.dart';
@@ -9,6 +10,7 @@ class GameParticipantSummary {
     required this.avatarId,
     required this.roleAcknowledged,
     required this.discussionReady,
+    this.cosmetics = const EquippedCosmetics(),
     this.role,
   });
   factory GameParticipantSummary.fromJson(Map<String, Object?> json) {
@@ -16,6 +18,7 @@ class GameParticipantSummary {
       playerId: json['player_id']! as String,
       username: json['username']! as String,
       avatarId: json['avatar_id']! as String,
+      cosmetics: EquippedCosmetics.fromJson(json['cosmetics']),
       roleAcknowledged: json['role_acknowledged'] as bool? ?? false,
       discussionReady: json['discussion_ready'] as bool? ?? false,
       role: json['role'] as String?,
@@ -30,6 +33,7 @@ class GameParticipantSummary {
   final String playerId;
   final String username;
   final String avatarId;
+  final EquippedCosmetics cosmetics;
   final bool roleAcknowledged;
   final bool discussionReady;
   final String? role;

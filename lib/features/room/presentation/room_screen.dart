@@ -331,7 +331,10 @@ class _MemberCard extends StatelessWidget {
     key: Key('room-member-${member.playerId}'),
     child: ListTile(
       leading: AvatarBadge(
-        emoji: AvatarCatalog.byId(member.avatarId).emoji,
+        emoji:
+            member.cosmetics.avatar ??
+            AvatarCatalog.byId(member.avatarId).emoji,
+        frame: member.cosmetics.frame,
         size: 44,
       ),
       title: Text(
@@ -340,7 +343,14 @@ class _MemberCard extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: Text(
-        online ? context.l10n.onlineLower : context.l10n.disconnected,
+        [
+          if (member.cosmetics.title(
+                Localizations.localeOf(context).languageCode,
+              )
+              case final title?)
+            title,
+          online ? context.l10n.onlineLower : context.l10n.disconnected,
+        ].join(' • '),
       ),
       trailing: member.isHost
           ? Chip(

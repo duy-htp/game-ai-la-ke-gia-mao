@@ -751,4 +751,99 @@ class AppLocalizationsVi extends AppLocalizations {
   String resultVoteCount(int count) {
     return '$count phiếu';
   }
+
+  @override
+  String get inventory => 'Bộ sưu tập';
+
+  @override
+  String get coinHistory => 'Lịch sử coins';
+
+  @override
+  String get cosmeticAvatar => 'Avatar';
+
+  @override
+  String get cosmeticFrame => 'Khung avatar';
+
+  @override
+  String get cosmeticTitle => 'Danh hiệu';
+
+  @override
+  String get economyInsufficient =>
+      'Không đủ coins. Bạn có thể quay lại hồ sơ để xem quảng cáo nhận thưởng.';
+
+  @override
+  String get economyNotOwned => 'Bạn chưa sở hữu vật phẩm này.';
+
+  @override
+  String get economyUnavailable =>
+      'Vật phẩm hoặc cửa hàng hiện không khả dụng. Hãy tải lại.';
+
+  @override
+  String get economyConflict =>
+      'Yêu cầu mua không khớp. Hãy mở lại cửa hàng và kiểm tra bộ sưu tập.';
+
+  @override
+  String get economyFailed =>
+      'Chưa xác nhận được thao tác. Tải lại để kiểm tra; thử mua lại không trừ tiền hai lần.';
+
+  @override
+  String get economyEarnCoins => 'Đến hồ sơ nhận thưởng';
+
+  @override
+  String get coinOpening => 'Số dư mở đầu';
+
+  @override
+  String get coinMatch => 'Thưởng trận đấu';
+
+  @override
+  String get coinAd => 'Thưởng quảng cáo đã xác minh';
+
+  @override
+  String get coinPurchase => 'Mua cosmetic';
+
+  @override
+  String get coinAdjustment => 'Điều chỉnh số dư';
+
+  @override
+  String get coinHistoryEmpty => 'Chưa có giao dịch.';
+
+  @override
+  String get cosmeticDefault => 'Khôi phục mặc định cho mục này';
+
+  @override
+  String get inventoryEmpty => 'Chưa có vật phẩm trong mục này.';
+
+  @override
+  String get cosmeticFree => 'Miễn phí';
+
+  @override
+  String get cosmeticEquipped => 'Đang sử dụng';
+
+  @override
+  String get cosmeticEquip => 'Sử dụng';
+
+  @override
+  String get cosmeticPurchaseTitle => 'Xác nhận mua';
+
+  @override
+  String cosmeticPurchaseConfirm(String name, int price) {
+    return 'Mua $name với giá niêm yết $price coins? Giá được máy chủ kiểm tra khi xử lý. Vật phẩm chỉ để trang trí.';
+  }
+
+  @override
+  String get cosmeticPurchased =>
+      'Máy chủ đã xác nhận vật phẩm trong bộ sưu tập.';
+
+  @override
+  String totalXp(int amount) {
+    return 'Tổng XP: $amount';
+  }
+
+  @override
+  String remainingXp(int amount) {
+    return 'Còn $amount XP để lên cấp';
+  }
+
+  @override
+  String get gamesLost => 'Trận thua';
 }

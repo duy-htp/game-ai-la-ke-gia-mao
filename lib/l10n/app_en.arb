@@ -269,6 +269,58 @@
         "type": "int"
       }
     }
+  },
+  "inventory": "Inventory",
+  "coinHistory": "Coin history",
+  "cosmeticAvatar": "Avatar",
+  "cosmeticFrame": "Avatar frame",
+  "cosmeticTitle": "Player title",
+  "economyInsufficient": "Not enough coins. Visit your profile for optional rewarded ads.",
+  "economyNotOwned": "You do not own this item.",
+  "economyUnavailable": "This item or the shop is unavailable. Please refresh.",
+  "economyConflict": "Purchase request conflict. Reopen the shop and check your inventory.",
+  "economyFailed": "The action is not confirmed. Refresh to check; retrying the purchase will not charge twice.",
+  "economyEarnCoins": "Go to profile rewards",
+  "coinOpening": "Opening balance",
+  "coinMatch": "Match reward",
+  "coinAd": "Verified ad reward",
+  "coinPurchase": "Cosmetic purchase",
+  "coinAdjustment": "Balance adjustment",
+  "coinHistoryEmpty": "No transactions yet.",
+  "cosmeticDefault": "Restore default for this slot",
+  "inventoryEmpty": "No items in this category.",
+  "cosmeticFree": "Free",
+  "cosmeticEquipped": "Equipped",
+  "cosmeticEquip": "Equip",
+  "cosmeticPurchaseTitle": "Confirm purchase",
+  "cosmeticPurchaseConfirm": "Buy {name} for the listed {price} coins? The server checks the price when processing. This item is cosmetic only.",
+  "cosmeticPurchased": "The server confirmed the item in your inventory.",
+  "totalXp": "Total XP: {amount}",
+  "remainingXp": "{amount} XP to next level",
+  "gamesLost": "Matches lost",
+  "@totalXp": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "@remainingXp": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "@cosmeticPurchaseConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "price": {
+        "type": "int"
+      }
+    }
   }
 
 }

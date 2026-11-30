@@ -62,21 +62,30 @@ rules, recovery, rewards và auth. Migration mới:
 `20261201010000_room_settings_revision.sql`, chưa apply; client cũ không tương thích
 RPC settings mới. Test viết/cập nhật chưa chạy; không coi là release-ready.
 
-## M15–M20 — đề xuất, chưa tự phê duyệt implementation
+## M15 — Progression & Economy
+
+Đã triển khai source, validation deferred. Chi tiết: [M15](m15-progression-economy.md).
+Giữ profiles.coins và reward/XP rules; audit ledger với opening balances, không
+replay lịch sử. Catalog avatar/frame/title giá server; purchase atomic/idempotent,
+inventory permanent theo UID, equip/default và public equipped-only projection.
+Profile progression, shop/inventory/history VI/EN, server-only balance update.
+Migration mới `20261202010000_progression_economy.sql`, chưa apply; M14 coordinated
+upgrade vẫn giữ. Giá/artwork provisional, không pay-to-win hoặc paid coin packages.
+
+## M16–M20 — đề xuất, chưa tự phê duyệt implementation
 
 | Mốc | Scope đề xuất / phần đã có | Phần thiếu cần chốt | Phụ thuộc / DB dự kiến | Acceptance đề xuất |
 |---|---|---|---|---|
-| M15 Progression & Economy | Có XP/level/coins/stats/reward ledger | Chốt nội dung sử dụng coins, progression dài hạn | M14; schema shop/inventory chỉ sau duyệt | Server-authoritative, không tạo tiền/duplicate reward |
 | M16 Social & Player Engagement | Có profile/history, chưa có social graph | Bạn bè/invite/engagement cần privacy và moderation rules | M14/M15; bảng quan hệ sau duyệt | Quyền dữ liệu và chặn spam rõ ràng |
 | M17 Administration & Live Operations | Content hiện quản trị bằng SQL đặc quyền | Workflow biên tập, audit, phân quyền, moderation | M13/M16; audit/admin roles sau duyệt | Ordinary player không có admin quyền |
 | M18 UI/UX & Product Polish | Có VI/EN, theme, loading/errors | Accessibility, onboarding/help, trải nghiệm nhất quán | M14–M17; thường không schema | Layout nhỏ, localization, trạng thái lỗi đầy đủ |
 | M19 Release Foundation | Có config/signing guards và runbooks | Chốt privacy/legal, store metadata, observability, packaging | M12/M18; chưa dự kiến migration | Release artifact/config có kiểm soát, chưa deploy |
 | M20 Full Integration, Acceptance & Release | Kế hoạch validation tập trung | Chạy lại toàn bộ tests và provider/device E2E, rehearsal rồi release được duyệt | Tất cả mốc trước | Chỉ đánh dấu PASS theo bằng chứng thực chạy |
 
-Cần chủ sản phẩm duyệt: scope cụ thể M15–M19; luật host kick/rejoin/room expiry,
+Cần chủ sản phẩm duyệt: scope cụ thể M16–M19; luật host kick/rejoin/room expiry,
 progression và tiêu coins, social/privacy, admin quyền, locale mới/category premium.
 Không triển khai Apple/Facebook hay thay đổi monetization theo roadmap đề xuất.
 
-Khuyến nghị tiếp theo M15: hoàn thiện progression/economy dựa trên ledger hiện hữu;
-chốt catalog, giá và coin sinks trước shop/inventory. Không đổi reward hoặc triển khai
-M15 tự động. M14 dừng ở implementation; acceptance tập trung vẫn hoãn.
+Khuyến nghị tiếp theo M16: Social & Player Engagement; chốt friend/invite/block,
+privacy/moderation và anti-spam trước implementation. Tái sử dụng room invitations
+M14. Không bắt đầu M16 tự động. Validation M12–M15 tiếp tục tập trung ở đợt được duyệt.

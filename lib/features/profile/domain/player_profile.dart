@@ -1,3 +1,4 @@
+import '../../economy/domain/equipped_cosmetics.dart';
 import '../../../core/errors/app_error.dart';
 import 'avatar_catalog.dart';
 
@@ -9,6 +10,7 @@ class PlayerProfile {
     required this.coins,
     required this.xp,
     required this.level,
+    this.cosmetics = const EquippedCosmetics(),
     this.gamesPlayed = 0,
     this.gamesWon = 0,
     this.normalWins = 0,
@@ -24,6 +26,7 @@ class PlayerProfile {
         id: json['id']! as String,
         username: json['username']! as String,
         avatarId: json['avatar_id']! as String,
+        cosmetics: EquippedCosmetics.fromJson(json['cosmetics']),
         coins: json['coins']! as int,
         xp: json['xp']! as int,
         level: json['level']! as int,
@@ -58,6 +61,7 @@ class PlayerProfile {
   final String id;
   final String username;
   final String avatarId;
+  final EquippedCosmetics cosmetics;
   final int coins;
   final int xp;
   final int level;
@@ -68,6 +72,9 @@ class PlayerProfile {
   final int correctVotes;
   final DateTime createdAt;
   final DateTime updatedAt;
+
+  int get gamesLost => gamesPlayed - gamesWon;
+  int get xpRemaining => 500 - xpIntoLevel;
 
   int get xpIntoLevel => xp % 500;
   double get xpProgress => xpIntoLevel / 500;
@@ -80,6 +87,7 @@ class PlayerProfile {
           id == other.id &&
           username == other.username &&
           avatarId == other.avatarId &&
+          cosmetics == other.cosmetics &&
           coins == other.coins &&
           xp == other.xp &&
           level == other.level &&
@@ -96,6 +104,7 @@ class PlayerProfile {
     id,
     username,
     avatarId,
+    cosmetics,
     coins,
     xp,
     level,

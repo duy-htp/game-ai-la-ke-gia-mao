@@ -1,3 +1,6 @@
+import '../features/economy/data/supabase_economy_repository.dart';
+import '../features/economy/domain/economy_repository.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +32,7 @@ Future<void> bootstrap() async {
   final logger = ConsoleAppLogger(environment: config.environment);
   AuthRepository? authRepository;
   ProfileRepository? profileRepository;
+  EconomyRepository? economyRepository;
   RoomRepository? roomRepository;
   GameRepository? gameRepository;
   MonetizationRepository? monetizationRepository;
@@ -52,6 +56,7 @@ Future<void> bootstrap() async {
           : null,
     );
     profileRepository = SupabaseProfileRepository(client);
+    economyRepository = SupabaseEconomyRepository(client);
     roomRepository = SupabaseRoomRepository(client);
     gameRepository = SupabaseGameRepository(client);
     monetizationRepository = SupabaseMonetizationRepository(client);
@@ -87,6 +92,8 @@ Future<void> bootstrap() async {
         appLoggerProvider.overrideWithValue(logger),
         if (authRepository != null)
           authRepositoryProvider.overrideWithValue(authRepository),
+        if (economyRepository != null)
+          economyRepositoryProvider.overrideWithValue(economyRepository),
         if (profileRepository != null)
           profileRepositoryProvider.overrideWithValue(profileRepository),
         if (roomRepository != null)

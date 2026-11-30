@@ -122,7 +122,9 @@ class AppSessionController extends Notifier<AppSessionState> {
   void setProfile(PlayerProfile profile) {
     final current = state;
     if (current is AppSessionReady) {
-      if (current.profile.id != profile.id || current.profile == profile)
+      if (current.profile.id != profile.id ||
+          current.profile == profile ||
+          profile.updatedAt.isBefore(current.profile.updatedAt))
         return;
       state = AppSessionReady(profile, room: current.room, game: current.game);
     }
