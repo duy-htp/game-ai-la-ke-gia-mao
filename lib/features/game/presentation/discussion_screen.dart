@@ -1,3 +1,5 @@
+import '../../../core/presentation/party_components.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -57,8 +59,9 @@ class _DiscussionScreenState extends ConsumerState<DiscussionScreen>
       key: DiscussionScreen.screenKey,
       appBar: AppBar(title: Text(context.l10n.discussion)),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: PartyTokens.pagePadding(context),
         children: [
+          PhaseHint(text: context.l10n.phaseDiscussionHelp),
           if (game.phaseEndsAt != null)
             GameCountdown(
               endsAt: game.phaseEndsAt!,

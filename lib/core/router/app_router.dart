@@ -1,3 +1,7 @@
+import 'package:flutter/material.dart';
+
+import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/help/presentation/help_screen.dart';
 import '../../features/social/presentation/social_screen.dart';
 import '../../features/economy/presentation/economy_screen.dart';
 
@@ -55,6 +59,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           RoutePaths.home ||
           RoutePaths.createRoom ||
           RoutePaths.joinRoom => null,
+          RoutePaths.settings ||
+          RoutePaths.help ||
           RoutePaths.social ||
           RoutePaths.profile ||
           RoutePaths.shop ||
@@ -73,6 +79,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       };
     },
     routes: [
+      GoRoute(
+        path: RoutePaths.settings,
+        name: RouteNames.settings,
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.help,
+        name: RouteNames.help,
+        builder: (context, state) => const HelpScreen(),
+      ),
       GoRoute(
         name: RouteNames.social,
         path: RoutePaths.social,
@@ -131,7 +147,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         name: RouteNames.room,
         path: RoutePaths.room,
-        builder: (context, state) => const RoomScreen(),
+        builder: (context, state) =>
+            const PopScope(canPop: false, child: RoomScreen()),
       ),
       GoRoute(
         name: RouteNames.game,
@@ -139,15 +156,46 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final current = ref.read(appSessionControllerProvider);
           final game = current is AppSessionReady ? current.game : null;
-          return switch (game?.status) {
-            GameStatus.clue => const ClueScreen(),
-            GameStatus.discussion => const DiscussionScreen(),
-            GameStatus.voting => const VotingScreen(),
-            GameStatus.voteResult => const VoteResultScreen(),
-            GameStatus.finalGuess => const FinalGuessScreen(),
-            GameStatus.result => const GameResultScreen(),
-            _ => const RoleRevealScreen(),
-          };
+          return PopScope(
+            canPop: false,
+            child: switch (game?.status) {
+              GameStatus.clue => ClueScreen(
+                key: ValueKey(
+                  '${current is AppSessionReady ? current.profile.id : ''}:${game?.gameId}:${game?.status.name}',
+                ),
+              ),
+              GameStatus.discussion => DiscussionScreen(
+                key: ValueKey(
+                  '${current is AppSessionReady ? current.profile.id : ''}:${game?.gameId}:${game?.status.name}',
+                ),
+              ),
+              GameStatus.voting => VotingScreen(
+                key: ValueKey(
+                  '${current is AppSessionReady ? current.profile.id : ''}:${game?.gameId}:${game?.status.name}',
+                ),
+              ),
+              GameStatus.voteResult => VoteResultScreen(
+                key: ValueKey(
+                  '${current is AppSessionReady ? current.profile.id : ''}:${game?.gameId}:${game?.status.name}',
+                ),
+              ),
+              GameStatus.finalGuess => FinalGuessScreen(
+                key: ValueKey(
+                  '${current is AppSessionReady ? current.profile.id : ''}:${game?.gameId}:${game?.status.name}',
+                ),
+              ),
+              GameStatus.result => GameResultScreen(
+                key: ValueKey(
+                  '${current is AppSessionReady ? current.profile.id : ''}:${game?.gameId}:${game?.status.name}',
+                ),
+              ),
+              _ => RoleRevealScreen(
+                key: ValueKey(
+                  '${current is AppSessionReady ? current.profile.id : ''}:${game?.gameId}:${game?.status.name}',
+                ),
+              ),
+            },
+          );
         },
       ),
     ],

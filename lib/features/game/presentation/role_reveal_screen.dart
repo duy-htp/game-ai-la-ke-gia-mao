@@ -1,3 +1,7 @@
+import '../../../core/presentation/party_components.dart';
+import '../../../core/presentation/presentation_feedback.dart';
+import '../../../core/theme/app_colors.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -79,6 +83,10 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen>
 
   void _reveal() {
     if (!mounted) return;
+    if (ref.read(roleSecretControllerProvider) is! RoleSecretReady) return;
+    unawaited(
+      ref.read(presentationFeedbackProvider).emit(PresentationCue.roleReveal),
+    );
     setState(() => _revealed = true);
     _hideTimer?.cancel();
     _hideTimer = Timer(const Duration(seconds: 5), _hide);
@@ -92,6 +100,13 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen>
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(roleSecretControllerProvider, (before, after) {
+      if (after is! RoleSecretReady) {
+        _holdTimer?.cancel();
+        _hideTimer?.cancel();
+        _revealed = false;
+      }
+    });
     final state = ref.watch(roleSecretControllerProvider);
     return Scaffold(
       key: RoleRevealScreen.screenKey,
@@ -102,7 +117,10 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen>
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
               child: switch (state) {
-                RoleSecretLoading() => const CircularProgressIndicator(),
+                RoleSecretLoading() => PartyStatus(
+                  message: context.l10n.loadingPresentation,
+                  loading: true,
+                ),
                 RoleSecretError(:final error) => Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -122,14 +140,16 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen>
                 ),
                 RoleSecretReady(:final secret) =>
                   _revealed
-                      ? _SecretContent(
-                          secret: secret,
-                          onRemembered: () {
-                            _hide();
-                            ref
-                                .read(gamePhaseControllerProvider.notifier)
-                                .acknowledgeRole();
-                          },
+                      ? PartyEntrance(
+                          child: _SecretContent(
+                            secret: secret,
+                            onRemembered: () {
+                              _hide();
+                              ref
+                                  .read(gamePhaseControllerProvider.notifier)
+                                  .acknowledgeRole();
+                            },
+                          ),
                         )
                       : Listener(
                           key: const Key('hold-to-reveal'),
@@ -138,21 +158,34 @@ class _RoleRevealScreenState extends ConsumerState<RoleRevealScreen>
                           onPointerCancel: (_) => _cancelHold(),
                           child: Card(
                             child: SizedBox(
-                              height: 260,
-                              child: Center(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Icon(
-                                      Icons.touch_app_rounded,
-                                      size: 64,
-                                    ),
-                                    const SizedBox(height: 16),
-                                    Text(
-                                      context.l10n.holdToReveal,
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ],
+                              width: double.infinity,
+                              child: Padding(
+                                padding: const EdgeInsets.all(24),
+                                child: Center(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(
+                                        Icons.touch_app_rounded,
+                                        size: 64,
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        context.l10n.holdToReveal,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                      TextButton(
+                                        onPressed: _reveal,
+                                        child: Text(
+                                          context.l10n.revealAccessible,
+                                        ),
+                                      ),
+                                      Text(
+                                        context.l10n.rolePrivateHint,
+                                        textAlign: TextAlign.center,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -185,6 +218,7 @@ class _SecretContent extends StatelessWidget {
             Icon(
               normal ? Icons.groups_rounded : Icons.theater_comedy_rounded,
               size: 72,
+              color: normal ? AppColors.success : AppColors.impostorRed,
             ),
             const SizedBox(height: 16),
             Text(

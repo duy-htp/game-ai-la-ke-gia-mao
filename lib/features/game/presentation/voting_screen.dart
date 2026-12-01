@@ -1,3 +1,7 @@
+import '../../profile/domain/avatar_catalog.dart';
+import '../../profile/presentation/avatar_badge.dart';
+import '../../../core/presentation/party_components.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,6 +22,7 @@ class VotingScreen extends ConsumerStatefulWidget {
 
 class _VotingScreenState extends ConsumerState<VotingScreen>
     with WidgetsBindingObserver {
+  String? selected;
   @override
   void initState() {
     super.initState();
@@ -48,6 +53,9 @@ class _VotingScreenState extends ConsumerState<VotingScreen>
   }
 
   Future<void> _confirm(String id, String username) async {
+    final snapshot = ref.read(appSessionControllerProvider);
+    if (snapshot is! AppSessionReady) return;
+    setState(() => selected = id);
     final accepted = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -66,6 +74,15 @@ class _VotingScreenState extends ConsumerState<VotingScreen>
         ],
       ),
     );
+    if (!mounted) return;
+    setState(() => selected = null);
+    final current = ref.read(appSessionControllerProvider);
+    if (current is! AppSessionReady ||
+        current.profile.id != snapshot.profile.id ||
+        current.game?.gameId != snapshot.game?.gameId ||
+        current.game?.status != snapshot.game?.status ||
+        current.game?.voting?.roundNumber != snapshot.game?.voting?.roundNumber)
+      return;
     if (accepted == true && mounted) {
       await ref.read(gamePhaseControllerProvider.notifier).submitVote(id);
     }
@@ -88,8 +105,9 @@ class _VotingScreenState extends ConsumerState<VotingScreen>
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: PartyTokens.pagePadding(context),
         children: [
+          PhaseHint(text: context.l10n.phaseVotingHelp),
           GameCountdown(
             endsAt: voting.endsAt,
             serverNow: game.serverNow,
@@ -109,8 +127,25 @@ class _VotingScreenState extends ConsumerState<VotingScreen>
           for (final candidate in voting.candidates)
             Card(
               child: ListTile(
+                selected: selected == candidate.playerId,
                 title: Text(candidate.username),
-                leading: const CircleAvatar(child: Icon(Icons.person)),
+                trailing: Icon(
+                  selected == candidate.playerId
+                      ? Icons.radio_button_checked
+                      : Icons.radio_button_unchecked,
+                ),
+                subtitle: Text(
+                  selected == candidate.playerId
+                      ? context.l10n.selectedChoice
+                      : context.l10n.chooseAction,
+                ),
+                leading: AvatarBadge(
+                  emoji:
+                      game.participant(candidate.playerId)?.cosmetics.avatar ??
+                      AvatarCatalog.byId(candidate.avatarId).emoji,
+                  frame: game.participant(candidate.playerId)?.cosmetics.frame,
+                  size: 44,
+                ),
                 onTap: locked || candidate.playerId == session.profile.id
                     ? null
                     : () => _confirm(candidate.playerId, candidate.username),

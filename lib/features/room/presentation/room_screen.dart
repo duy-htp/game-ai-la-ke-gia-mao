@@ -1,3 +1,4 @@
+import '../../../core/presentation/party_components.dart';
 import '../../social/presentation/social_screen.dart';
 
 import 'package:flutter/material.dart';
@@ -173,6 +174,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                       child: Text(context.l10n.retry),
                     ),
                   ],
+                  PhaseHint(text: context.l10n.lobbyReadyHint),
                   const SizedBox(height: 22),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -189,14 +191,7 @@ class _RoomScreenState extends ConsumerState<RoomScreen> {
                       ),
                     ],
                   ),
-                  ...room.members.map(
-                    (member) => _MemberCard(
-                      member: member,
-                      online: realtime.onlinePlayerIds.contains(
-                        member.playerId,
-                      ),
-                    ),
-                  ),
+                  _MemberList(room: room, online: realtime.onlinePlayerIds),
                   const SizedBox(height: 18),
                   if (conflict) ...[
                     Text(context.l10n.staleRoomSettings),
@@ -336,50 +331,116 @@ class _ConnectionChip extends StatelessWidget {
   );
 }
 
+class _MemberList extends StatefulWidget {
+  const _MemberList({required this.room, required this.online});
+  final RoomSnapshot room;
+  final Set<String> online;
+  @override
+  State<_MemberList> createState() => _MemberListState();
+}
+
+class _MemberListState extends State<_MemberList> {
+  Set<String> arrived = {};
+  @override
+  void didUpdateWidget(covariant _MemberList old) {
+    super.didUpdateWidget(old);
+    if (old.room.roomId != widget.room.roomId) {
+      arrived = {};
+    } else if (widget.room.revision > old.room.revision) {
+      final ids = old.room.members.map((m) => m.playerId).toSet();
+      arrived = widget.room.members
+          .map((m) => m.playerId)
+          .where((id) => !ids.contains(id))
+          .toSet();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedSize(
+    duration: MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : PartyTokens.motion,
+    alignment: Alignment.topCenter,
+    child: Column(
+      children: [
+        for (final member in widget.room.members)
+          PartyEntrance(
+            key: ValueKey(
+              '${widget.room.roomId}:${member.playerId}:${member.joinedAt}',
+            ),
+            animate: arrived.contains(member.playerId),
+            child: _MemberCard(
+              member: member,
+              online: widget.online.contains(member.playerId),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
 class _MemberCard extends StatelessWidget {
-  const _MemberCard({required this.member, required this.online});
+  const _MemberCard({super.key, required this.member, required this.online});
   final RoomMember member;
   final bool online;
   @override
   Widget build(BuildContext context) => Card(
     key: Key('room-member-${member.playerId}'),
-    child: ListTile(
-      leading: AvatarBadge(
-        emoji:
-            member.cosmetics.avatar ??
-            AvatarCatalog.byId(member.avatarId).emoji,
-        frame: member.cosmetics.frame,
-        size: 44,
-      ),
-      title: Text(
-        member.username,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      subtitle: Text(
-        [
-          if (member.cosmetics.title(
-                Localizations.localeOf(context).languageCode,
-              )
-              case final title?)
-            title,
-          online ? context.l10n.onlineLower : context.l10n.disconnected,
-        ].join(' • '),
-      ),
-      trailing: member.isHost
-          ? Chip(
-              avatar: const Icon(Icons.star_rounded, size: 17),
-              label: Text(context.l10n.host),
-            )
-          : Chip(
-              avatar: Icon(
-                member.isReady ? Icons.check_circle : Icons.schedule,
-                size: 17,
-              ),
-              label: Text(
-                member.isReady ? context.l10n.ready : context.l10n.notReady,
-              ),
+    child: Column(
+      children: [
+        ListTile(
+          leading: AvatarBadge(
+            emoji:
+                member.cosmetics.avatar ??
+                AvatarCatalog.byId(member.avatarId).emoji,
+            frame: member.cosmetics.frame,
+            size: 44,
+          ),
+          title: Text(
+            member.username,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          subtitle: Text(
+            [
+              if (member.cosmetics.title(
+                    Localizations.localeOf(context).languageCode,
+                  )
+                  case final title?)
+                title,
+              online ? context.l10n.onlineLower : context.l10n.disconnected,
+            ].join(' • '),
+          ),
+          trailing: null,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: AnimatedSize(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : PartyTokens.motion,
+              child: member.isHost
+                  ? Chip(
+                      avatar: const Icon(Icons.star_rounded, size: 17),
+                      label: Text(context.l10n.host),
+                    )
+                  : Chip(
+                      avatar: Icon(
+                        member.isReady ? Icons.check_circle : Icons.schedule,
+                        size: 17,
+                      ),
+                      label: Text(
+                        member.isReady
+                            ? context.l10n.ready
+                            : context.l10n.notReady,
+                      ),
+                    ),
             ),
+          ),
+        ),
+      ],
     ),
   );
 }

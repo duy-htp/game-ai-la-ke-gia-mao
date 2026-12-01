@@ -1,3 +1,6 @@
+import '../../../core/presentation/presentation_feedback.dart';
+import '../../../core/presentation/party_components.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -102,7 +105,7 @@ class _EconomyScreenState extends ConsumerState<EconomyScreen> {
         onRefresh: _reload,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(20),
+          padding: PartyTokens.pagePadding(context),
           children: [
             Text(
               context.l10n.coinBalance(session.profile.coins),
@@ -299,6 +302,14 @@ class _EconomyScreenState extends ConsumerState<EconomyScreen> {
     final success = await ref
         .read(economyControllerProvider.notifier)
         .purchase(item.id, item.price);
+    if (success && mounted) {
+      ref
+          .read(presentationFeedbackProvider)
+          .emit(
+            PresentationCue.purchase,
+            event: 'purchase:${before.profile.id}:${item.id}',
+          );
+    }
     if (success && mounted)
       ScaffoldMessenger.of(
         context,

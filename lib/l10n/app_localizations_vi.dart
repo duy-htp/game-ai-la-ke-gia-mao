@@ -1048,4 +1048,133 @@ class AppLocalizationsVi extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get helpTitle => 'Cách chơi';
+
+  @override
+  String get introTitle => 'Một bí mật. Ai đang giả vờ?';
+
+  @override
+  String get introStart => 'Khám phá cách chơi';
+
+  @override
+  String get skipIntro => 'Bỏ qua';
+
+  @override
+  String get nextStep => 'Tiếp theo';
+
+  @override
+  String get previousStep => 'Quay lại';
+
+  @override
+  String get finishIntro => 'Sẵn sàng chơi';
+
+  @override
+  String get presentationSettings => 'Trải nghiệm trên thiết bị';
+
+  @override
+  String get languageSetting => 'Ngôn ngữ';
+
+  @override
+  String get soundSetting => 'Hiệu ứng âm thanh';
+
+  @override
+  String get soundPlaceholder =>
+      'Chưa có bộ âm thanh được duyệt. Ứng dụng hiện giữ im lặng.';
+
+  @override
+  String get hapticSetting => 'Phản hồi rung nhẹ';
+
+  @override
+  String get motionSetting => 'Giảm chuyển động';
+
+  @override
+  String get motionHint => 'Đồng thời tôn trọng cài đặt trợ năng của thiết bị.';
+
+  @override
+  String get preferenceSaveError =>
+      'Chưa lưu được tùy chọn trên thiết bị. Hãy thử lại.';
+
+  @override
+  String get privacyAndPurchases => 'Quyền riêng tư và giao dịch';
+
+  @override
+  String get privacyPurchaseHint =>
+      'Mở hồ sơ để dùng tùy chọn quyền riêng tư quảng cáo, Remove Ads và khôi phục giao dịch hiện có.';
+
+  @override
+  String get socialPrivacyShortcut => 'Quyền riêng tư xã hội';
+
+  @override
+  String get appVersionLabel => 'Phiên bản';
+
+  @override
+  String get revealAccessible => 'Chạm để xem vai trò riêng';
+
+  @override
+  String get rolePrivateHint =>
+      'Chỉ xem khi màn hình không bị người khác nhìn thấy.';
+
+  @override
+  String get phaseClueHelp =>
+      'Đến lượt bạn, nhập gợi ý liên quan đến từ bí mật nhưng đừng nói thẳng từ đó.';
+
+  @override
+  String get phaseDiscussionHelp =>
+      'So sánh các gợi ý và trao đổi cùng nhóm trước khi bỏ phiếu.';
+
+  @override
+  String get phaseVotingHelp =>
+      'Chọn người bạn nghi ngờ rồi xác nhận. Bạn không thể tự bỏ phiếu cho mình.';
+
+  @override
+  String get phaseGuessHelp =>
+      'Chỉ người được chỉ định mới chọn một trong bốn đáp án. Xác nhận trước khi hết giờ.';
+
+  @override
+  String get phaseResultHelp =>
+      'Kết quả và phần thưởng bên dưới đã được máy chủ xác nhận. Chủ phòng có thể cho cả nhóm chơi tiếp.';
+
+  @override
+  String get remainingTimeLabel => 'Thời gian còn lại';
+
+  @override
+  String get lobbyReadyHint =>
+      'Chủ phòng bắt đầu khi đủ người và các thành viên đã sẵn sàng. Thay đổi thiết lập sẽ cần sẵn sàng lại.';
+
+  @override
+  String get selectedChoice => 'Đã chọn';
+
+  @override
+  String get chooseAction => 'Chọn';
+
+  @override
+  String get loadingPresentation => 'Đang tải dữ liệu…';
+
+  @override
+  String helpStepTitle(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      '0': 'Mời bạn bè vào phòng',
+      '1': 'Giữ kín vai trò',
+      '2': 'Gợi ý và thảo luận',
+      '3': 'Bỏ phiếu và đoán cuối',
+      '4': 'Kết quả và chơi tiếp',
+      'other': 'Kết quả và chơi tiếp',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpStepBody(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      '0': 'Tạo phòng riêng và chia sẻ mã, hoặc nhập mã của bạn bè để tham gia. Chủ phòng chọn thiết lập. Thành viên sẵn sàng trước khi bắt đầu.',
+      '1': 'Người thường biết từ bí mật. Kẻ giả mạo không biết từ và phải hòa vào nhóm. Chỉ xem vai trò của mình; không để lộ màn hình.',
+      '2': 'Lần lượt gửi gợi ý ngắn mà không nói thẳng từ bí mật. Sau vòng gợi ý, cả nhóm thảo luận để tìm người đáng nghi. Đồng hồ dùng thời hạn từ máy chủ.',
+      '3': 'Không tự bỏ phiếu cho mình. Nếu hòa ở vòng đầu, nhóm bỏ phiếu lại giữa những người hòa. Nếu vòng hai vẫn hòa, máy chủ chọn ngẫu nhiên trong nhóm hòa. Nếu loại người thường, phe giả mạo thắng. Nếu loại kẻ giả mạo, người đó có cơ hội chọn từ đúng trong bốn đáp án: đúng thì phe giả mạo thắng; sai hoặc hết giờ thì phe thường thắng.',
+      '4': 'Xem vai trò được công bố, kết quả và coins/XP đã xác nhận. Chủ phòng chọn Chơi lại để đưa nhóm về phòng chờ. Bạn cũng có thể rời phòng sau khi xác nhận.',
+      'other': 'Xem vai trò được công bố, kết quả và coins/XP đã xác nhận. Chủ phòng chọn Chơi lại để đưa nhóm về phòng chờ. Bạn cũng có thể rời phòng sau khi xác nhận.',
+    });
+    return '$_temp0';
+  }
 }

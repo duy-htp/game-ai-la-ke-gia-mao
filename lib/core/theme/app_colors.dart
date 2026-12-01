@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 abstract final class AppColors {
+  static const success = Color(0xFF67E8A0);
+  static const warning = gold;
+  static const danger = impostorRed;
   static const navy950 = Color(0xFF090B21);
   static const navy900 = Color(0xFF10132F);
   static const navy800 = Color(0xFF191D3D);

@@ -12,6 +12,7 @@ abstract final class RouteNames {
   static const coinHistory = 'coin-history';
   static const social = 'social';
   static const settings = 'settings';
+  static const help = 'help';
 }
 
 abstract final class RoutePaths {
@@ -28,4 +29,5 @@ abstract final class RoutePaths {
   static const coinHistory = '/coin-history';
   static const social = '/social';
   static const settings = '/settings';
+  static const help = '/help';
 }

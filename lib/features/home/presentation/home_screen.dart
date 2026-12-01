@@ -1,3 +1,5 @@
+import '../../../core/presentation/presentation_feedback.dart';
+import '../../help/presentation/help_screen.dart';
 import '../../live_ops/presentation/announcement_panel.dart';
 import '../../social/presentation/social_screen.dart';
 
@@ -20,6 +22,11 @@ class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   static const screenKey = Key('home-screen');
+
+  void _navigate(BuildContext context, WidgetRef ref, String path) {
+    ref.read(presentationFeedbackProvider).emit(PresentationCue.selection);
+    context.go(path);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -68,8 +75,6 @@ class HomeScreen extends ConsumerWidget {
                             ],
                             if (profile != null) ...[
                               _ProfileSummary(profile: profile),
-                              const SocialEntry(),
-                              const AnnouncementPanel(),
                               const SizedBox(height: 30),
                             ],
                             _IdentityMark(label: l10n.identityMarkLabel),
@@ -94,15 +99,19 @@ class HomeScreen extends ConsumerWidget {
                             const SizedBox(height: 40),
                             FilledButton.icon(
                               key: const Key('create-room-button'),
-                              onPressed: () =>
-                                  context.go(RoutePaths.createRoom),
+                              onPressed: () => _navigate(
+                                context,
+                                ref,
+                                RoutePaths.createRoom,
+                              ),
                               icon: const Icon(Icons.add_rounded),
                               label: Text(l10n.createRoom),
                             ),
                             const SizedBox(height: 14),
                             FilledButton.icon(
                               key: const Key('join-room-button'),
-                              onPressed: () => context.go(RoutePaths.joinRoom),
+                              onPressed: () =>
+                                  _navigate(context, ref, RoutePaths.joinRoom),
                               style: FilledButton.styleFrom(
                                 backgroundColor: AppColors.navy800,
                                 foregroundColor: AppColors.textPrimary,
@@ -114,7 +123,16 @@ class HomeScreen extends ConsumerWidget {
                               icon: const Icon(Icons.login_rounded),
                               label: Text(l10n.joinRoom),
                             ),
-                            const SizedBox(height: 32),
+                            const SizedBox(height: 24),
+                            const FirstPlayGuide(),
+                            const SocialEntry(),
+                            const AnnouncementPanel(),
+                            TextButton.icon(
+                              onPressed: () => context.go(RoutePaths.help),
+                              icon: const Icon(Icons.help_outline),
+                              label: Text(l10n.helpTitle),
+                            ),
+                            const SizedBox(height: 16),
                             Row(
                               children: [
                                 Expanded(
@@ -138,6 +156,8 @@ class HomeScreen extends ConsumerWidget {
                                   child: _Shortcut(
                                     icon: Icons.settings_outlined,
                                     label: l10n.settings,
+                                    onTap: () =>
+                                        context.go(RoutePaths.settings),
                                   ),
                                 ),
                               ],
@@ -184,26 +204,28 @@ class _ProfileSummary extends StatelessWidget {
                   Text(
                     profile.username,
                     key: const Key('profile-username'),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const SizedBox(height: 3),
                   Text(l10n.playerLevel(profile.level)),
+                  Semantics(
+                    label: l10n.coinBalance(profile.coins),
+                    excludeSemantics: true,
+                    child: Text(
+                      '🪙 ${profile.coins}',
+                      key: const Key('profile-coins'),
+                      style: const TextStyle(
+                        color: AppColors.gold,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ),
+                  if (profile.cosmetics.title(
+                        Localizations.localeOf(context).languageCode,
+                      )
+                      case final title?)
+                    Text(title),
                 ],
-              ),
-            ),
-            const SizedBox(width: 10),
-            Semantics(
-              label: l10n.coinBalance(profile.coins),
-              child: Text(
-                '🪙 ${profile.coins}',
-                key: const Key('profile-coins'),
-                style: const TextStyle(
-                  color: AppColors.gold,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 16,
-                ),
               ),
             ),
           ],
@@ -318,8 +340,6 @@ class _Shortcut extends StatelessWidget {
                 const SizedBox(height: 7),
                 Text(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: AppColors.textMuted,

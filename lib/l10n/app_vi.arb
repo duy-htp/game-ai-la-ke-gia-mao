@@ -20,15 +20,27 @@
   "startPlaying": "BẮT ĐẦU CHƠI",
   "avatarOption": "Nhân vật {number}",
   "@avatarOption": {
-    "placeholders": {"number": {"type": "int"}}
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   },
   "playerLevel": "Cấp {level}",
   "@playerLevel": {
-    "placeholders": {"level": {"type": "int"}}
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
   "coinBalance": "Số dư {coins} xu",
   "@coinBalance": {
-    "placeholders": {"coins": {"type": "int"}}
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
   },
   "errorNetworkUnavailable": "Không có kết nối mạng. Vui lòng thử lại.",
   "errorSessionExpired": "Phiên đăng nhập đã hết hạn. Vui lòng bắt đầu lại.",
@@ -67,9 +79,24 @@
   "correctVotes": "Bình chọn đúng",
   "winRateLabel": "Tỷ lệ thắng",
   "winRate": "Tỷ lệ thắng: {percent}%",
-  "@winRate": {"placeholders": {"percent": {"type": "int"}}},
+  "@winRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "xpProgress": "{current} / {required} XP",
-  "@xpProgress": {"placeholders": {"current": {"type": "int"}, "required": {"type": "int"}}},
+  "@xpProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "required": {
+        "type": "int"
+      }
+    }
+  },
   "recentGames": "LỊCH SỬ GẦN ĐÂY",
   "noGameHistory": "Chưa có ván hoàn thành.",
   "historyWin": "THẮNG",
@@ -77,12 +104,22 @@
   "loadMore": "TẢI THÊM",
   "levelUp": "LÊN CẤP!",
   "roomCodeValue": "Mã phòng {code}",
-  "@roomCodeValue": {"placeholders": {"code": {"type": "String"}}},
+  "@roomCodeValue": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "capacity": "{current}/{maximum}",
   "@capacity": {
     "placeholders": {
-      "current": {"type": "int"},
-      "maximum": {"type": "int"}
+      "current": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
     }
   },
   "errorInvalidRoomCode": "Mã phòng phải gồm đúng 6 ký tự hợp lệ.",
@@ -111,7 +148,13 @@
   "saveSettings": "LƯU CÀI ĐẶT",
   "minimumPlayersRequired": "Cần ít nhất 3 người chơi",
   "waitingReadyPlayers": "Đang chờ {count} người sẵn sàng",
-  "@waitingReadyPlayers": {"placeholders": {"count": {"type": "int"}}},
+  "@waitingReadyPlayers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invalidLobbySettings": "Cài đặt phòng chưa hợp lệ",
   "startGame": "BẮT ĐẦU",
   "startAvailableMilestoneFive": "BẮT ĐẦU · MILESTONE 5",
@@ -132,13 +175,18 @@
   "impostorHint": "Hãy quan sát manh mối và tìm ra từ khóa.",
   "remembered": "ĐÃ NHỚ",
   "secretHidden": "Vai trò đang được ẩn",
-  "retry": "THỬ LẠI",
   "errorGameOperation": "Không thể bắt đầu hoặc tải ván chơi.",
   "errorSecretUnavailable": "Không thể tải vai trò bí mật. Vui lòng thử lại.",
   "clueRound": "VÒNG MANH MỐI",
   "yourClueTurn": "ĐẾN LƯỢT BẠN",
   "waitingForClue": "Đang chờ {username} đưa manh mối...",
-  "@waitingForClue": {"placeholders": {"username": {"type": "String"}}},
+  "@waitingForClue": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "clueHint": "Nhập manh mối (tối đa 80 ký tự)",
   "submitClue": "GỬI MANH MỐI",
   "submittedClues": "Các manh mối",
@@ -156,10 +204,25 @@
   "votingTitle": "BỎ PHIẾU",
   "revoteTitle": "BỎ PHIẾU LẠI · VÒNG 2",
   "votesSubmitted": "Đã bỏ {submitted}/{total} phiếu",
-  "@votesSubmitted": {"placeholders": {"submitted": {"type": "int"}, "total": {"type": "int"}}},
+  "@votesSubmitted": {
+    "placeholders": {
+      "submitted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "confirmVoteTitle": "Xác nhận bỏ phiếu",
   "confirmVoteFor": "Bạn muốn bỏ phiếu cho {username}?",
-  "@confirmVoteFor": {"placeholders": {"username": {"type": "String"}}},
+  "@confirmVoteFor": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "confirmVote": "XÁC NHẬN",
   "voteSubmitted": "Đã bỏ phiếu",
   "waitingForVotes": "Đang chờ những người chơi còn lại...",
@@ -167,7 +230,13 @@
   "voteTie": "HÒA PHIẾU",
   "randomTieBreak": "Hòa phiếu — hệ thống đã chọn ngẫu nhiên.",
   "eliminatedPlayer": "Người bị loại: {username}",
-  "@eliminatedPlayer": {"placeholders": {"username": {"type": "String"}}},
+  "@eliminatedPlayer": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "errorInvalidVoteTarget": "Không thể bỏ phiếu cho người chơi này.",
   "errorSelfVote": "Bạn không thể bỏ phiếu cho chính mình.",
   "errorVoteAlreadySubmitted": "Phiếu của bạn trong vòng này đã được chốt.",
@@ -175,25 +244,67 @@
   "finalGuessTitle": "ĐOÁN TỪ KHÓA",
   "chooseKeyword": "Chọn từ khóa bí mật",
   "waitingForFinalGuess": "{username} đang đoán từ khóa...",
-  "@waitingForFinalGuess": {"placeholders": {"username": {"type": "String"}}},
+  "@waitingForFinalGuess": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "finalGuessConfirmTitle": "Câu trả lời cuối",
   "finalGuessConfirm": "Bạn chắc chắn chọn {choice}?",
-  "@finalGuessConfirm": {"placeholders": {"choice": {"type": "String"}}},
+  "@finalGuessConfirm": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
   "gameResultTitle": "KẾT QUẢ VÁN CHƠI",
   "normalTeamWins": "NGƯỜI THƯỜNG CHIẾN THẮNG!",
   "impostorTeamWins": "KẺ GIẢ MẠO CHIẾN THẮNG!",
   "resultKeyword": "Từ khóa: {keyword}",
-  "@resultKeyword": {"placeholders": {"keyword": {"type": "String"}}},
+  "@resultKeyword": {
+    "placeholders": {
+      "keyword": {
+        "type": "String"
+      }
+    }
+  },
   "resultReasonNormalEliminated": "Một Người Thường đã bị loại.",
   "resultReasonGuessCorrect": "Kẻ Giả Mạo đã đoán đúng từ khóa.",
   "resultReasonGuessWrong": "Kẻ Giả Mạo đã đoán sai từ khóa.",
   "resultReasonGuessTimeout": "Kẻ Giả Mạo đã hết thời gian.",
   "xpGained": "+{xp} XP",
-  "@xpGained": {"placeholders": {"xp": {"type": "int"}}},
+  "@xpGained": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
   "coinsGained": "+{coins} xu",
-  "@coinsGained": {"placeholders": {"coins": {"type": "int"}}},
+  "@coinsGained": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "newTotals": "Cấp {level} · {xp} XP · {coins} xu",
-  "@newTotals": {"placeholders": {"level": {"type": "int"}, "xp": {"type": "int"}, "coins": {"type": "int"}}},
+  "@newTotals": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "playAgain": "CHƠI LẠI",
   "connectionLost": "MẤT KẾT NỐI — HÃY THỬ LẠI NẾU KHÔNG TỰ KHÔI PHỤC",
   "waitingForHost": "Đang chờ chủ phòng...",
@@ -203,7 +314,16 @@
   "errorFinalGuessExpired": "Thời gian đoán từ khóa đã hết.",
   "watchAdCoins": "XEM QUẢNG CÁO +50 XU",
   "rewardedRemaining": "Còn {remaining}/{maximum} lượt hôm nay",
-  "@rewardedRemaining": {"placeholders": {"remaining": {"type": "int"}, "maximum": {"type": "int"}}},
+  "@rewardedRemaining": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
   "removeAds": "GỠ QUẢNG CÁO",
   "alreadyOwned": "ĐÃ SỞ HỮU",
   "storeUnavailable": "Cửa hàng hiện không khả dụng",
@@ -421,6 +541,53 @@
   "@reportError": {
     "placeholders": {
       "value": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTitle": "Cách chơi",
+  "introTitle": "Một bí mật. Ai đang giả vờ?",
+  "introStart": "Khám phá cách chơi",
+  "skipIntro": "Bỏ qua",
+  "nextStep": "Tiếp theo",
+  "previousStep": "Quay lại",
+  "finishIntro": "Sẵn sàng chơi",
+  "presentationSettings": "Trải nghiệm trên thiết bị",
+  "languageSetting": "Ngôn ngữ",
+  "soundSetting": "Hiệu ứng âm thanh",
+  "soundPlaceholder": "Chưa có bộ âm thanh được duyệt. Ứng dụng hiện giữ im lặng.",
+  "hapticSetting": "Phản hồi rung nhẹ",
+  "motionSetting": "Giảm chuyển động",
+  "motionHint": "Đồng thời tôn trọng cài đặt trợ năng của thiết bị.",
+  "preferenceSaveError": "Chưa lưu được tùy chọn trên thiết bị. Hãy thử lại.",
+  "privacyAndPurchases": "Quyền riêng tư và giao dịch",
+  "privacyPurchaseHint": "Mở hồ sơ để dùng tùy chọn quyền riêng tư quảng cáo, Remove Ads và khôi phục giao dịch hiện có.",
+  "socialPrivacyShortcut": "Quyền riêng tư xã hội",
+  "appVersionLabel": "Phiên bản",
+  "revealAccessible": "Chạm để xem vai trò riêng",
+  "rolePrivateHint": "Chỉ xem khi màn hình không bị người khác nhìn thấy.",
+  "phaseClueHelp": "Đến lượt bạn, nhập gợi ý liên quan đến từ bí mật nhưng đừng nói thẳng từ đó.",
+  "phaseDiscussionHelp": "So sánh các gợi ý và trao đổi cùng nhóm trước khi bỏ phiếu.",
+  "phaseVotingHelp": "Chọn người bạn nghi ngờ rồi xác nhận. Bạn không thể tự bỏ phiếu cho mình.",
+  "phaseGuessHelp": "Chỉ người được chỉ định mới chọn một trong bốn đáp án. Xác nhận trước khi hết giờ.",
+  "phaseResultHelp": "Kết quả và phần thưởng bên dưới đã được máy chủ xác nhận. Chủ phòng có thể cho cả nhóm chơi tiếp.",
+  "remainingTimeLabel": "Thời gian còn lại",
+  "lobbyReadyHint": "Chủ phòng bắt đầu khi đủ người và các thành viên đã sẵn sàng. Thay đổi thiết lập sẽ cần sẵn sàng lại.",
+  "selectedChoice": "Đã chọn",
+  "chooseAction": "Chọn",
+  "loadingPresentation": "Đang tải dữ liệu…",
+  "helpStepTitle": "{step, select, 0{Mời bạn bè vào phòng} 1{Giữ kín vai trò} 2{Gợi ý và thảo luận} 3{Bỏ phiếu và đoán cuối} 4{Kết quả và chơi tiếp} other{Kết quả và chơi tiếp}}",
+  "@helpStepTitle": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "helpStepBody": "{step, select, 0{Tạo phòng riêng và chia sẻ mã, hoặc nhập mã của bạn bè để tham gia. Chủ phòng chọn thiết lập. Thành viên sẵn sàng trước khi bắt đầu.} 1{Người thường biết từ bí mật. Kẻ giả mạo không biết từ và phải hòa vào nhóm. Chỉ xem vai trò của mình; không để lộ màn hình.} 2{Lần lượt gửi gợi ý ngắn mà không nói thẳng từ bí mật. Sau vòng gợi ý, cả nhóm thảo luận để tìm người đáng nghi. Đồng hồ dùng thời hạn từ máy chủ.} 3{Không tự bỏ phiếu cho mình. Nếu hòa ở vòng đầu, nhóm bỏ phiếu lại giữa những người hòa. Nếu vòng hai vẫn hòa, máy chủ chọn ngẫu nhiên trong nhóm hòa. Nếu loại người thường, phe giả mạo thắng. Nếu loại kẻ giả mạo, người đó có cơ hội chọn từ đúng trong bốn đáp án: đúng thì phe giả mạo thắng; sai hoặc hết giờ thì phe thường thắng.} 4{Xem vai trò được công bố, kết quả và coins/XP đã xác nhận. Chủ phòng chọn Chơi lại để đưa nhóm về phòng chờ. Bạn cũng có thể rời phòng sau khi xác nhận.} other{Xem vai trò được công bố, kết quả và coins/XP đã xác nhận. Chủ phòng chọn Chơi lại để đưa nhóm về phòng chờ. Bạn cũng có thể rời phòng sau khi xác nhận.}}",
+  "@helpStepBody": {
+    "placeholders": {
+      "step": {
         "type": "String"
       }
     }

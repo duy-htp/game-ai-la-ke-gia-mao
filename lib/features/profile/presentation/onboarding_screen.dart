@@ -97,12 +97,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       GridView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 4,
-                              mainAxisSpacing: 10,
-                              crossAxisSpacing: 10,
-                            ),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount:
+                              MediaQuery.textScalerOf(context).scale(1) > 1.4
+                              ? 3
+                              : 4,
+                          mainAxisSpacing: 10,
+                          crossAxisSpacing: 10,
+                        ),
                         itemCount: AvatarCatalog.options.length,
                         itemBuilder: (context, index) {
                           final avatar = AvatarCatalog.options[index];
@@ -120,7 +122,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                       () => _selectedAvatarId = avatar.id,
                                     ),
                               child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 160),
+                                duration:
+                                    MediaQuery.disableAnimationsOf(context)
+                                    ? Duration.zero
+                                    : const Duration(milliseconds: 160),
                                 decoration: BoxDecoration(
                                   color: AppColors.navy800,
                                   borderRadius: BorderRadius.circular(20),

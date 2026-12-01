@@ -6,6 +6,16 @@ import { sections, mayVisit } from "./policy";
 import { locale, t } from "./i18n";
 const auth = useAuth(),
   router = useRouter();
+watch(
+  locale,
+  (value) => {
+    document.documentElement.lang = value;
+    try {
+      localStorage.setItem("admin.presentation.language", value);
+    } catch {}
+  },
+  { immediate: true },
+);
 async function resume() {
   if (document.visibilityState === "visible" && auth.uid) await auth.verify();
 }
@@ -25,14 +35,15 @@ async function logout() {
 </script>
 <template>
   <div class="shell">
+    <a class="skip-link" href="#admin-content">{{ t("skipContent") }}</a>
     <aside>
       <h2>AI LÀ KẺ GIẢ MẠO?</h2>
       <p>Live Operations</p>
-      <select v-model="locale" aria-label="Language">
+      <select v-model="locale" :aria-label="t('language')">
         <option value="vi">Tiếng Việt</option>
         <option value="en">English</option>
       </select>
-      <nav>
+      <nav :aria-label="t('navigation')">
         <template v-for="section in sections" :key="section"
           ><RouterLink
             v-if="mayVisit(auth.permissions, section)"
@@ -45,6 +56,8 @@ async function logout() {
         {{ t("logout") }}
       </button>
     </aside>
-    <RouterView :key="auth.epoch" />
+    <section id="admin-content" tabindex="-1">
+      <RouterView :key="auth.epoch" />
+    </section>
   </div>
 </template>

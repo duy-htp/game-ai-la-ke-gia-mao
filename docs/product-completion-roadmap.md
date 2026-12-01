@@ -92,18 +92,27 @@ confirm và receipt retry. Ba migrations `20261204010000`–`20261204030000` ch�
 Không sửa auth/game/reward rules. Tests viết chưa chạy; M14 coordinated upgrade còn
 bắt buộc và bổ sung purchase RPC3args. Không deploy/commit/push.
 
-## M18–M20 — đề xuất, chưa tự phê duyệt implementation
+## M18 — UI/UX & Product Polish
+
+Đã triển khai source, **VALIDATION DEFERRED**. [Chi tiết M18](m18-ui-ux-product-polish.md).
+Giữ navy/purple/gold identity, theme/components, Home hierarchy, device Settings,
+first-play Help VI/EN, gameplay hints/selection/countdown, best-effort privacy shield,
+optional haptics và Noop sound adapter (chưa có audio assets). Responsive gutters,
+reduced motion, result decoration dedup và admin accessibility consistency.
+Không migration/business-rule changes. Tests viết chưa chạy; M14/M17 coordinated
+upgrade vẫn giữ nguyên. Không deploy/commit/push.
+
+## M19–M20 — đề xuất, chưa tự phê duyệt implementation
 
 | Mốc | Scope đề xuất / phần đã có | Phần thiếu cần chốt | Phụ thuộc / DB dự kiến | Acceptance đề xuất |
 |---|---|---|---|---|
-| M18 UI/UX & Product Polish | Có VI/EN, theme, loading/errors | Accessibility, onboarding/help, trải nghiệm nhất quán | M14–M17; thường không schema | Layout nhỏ, localization, trạng thái lỗi đầy đủ |
 | M19 Release Foundation | Có config/signing guards và runbooks | Chốt privacy/legal, store metadata, observability, packaging | M12/M18; chưa dự kiến migration | Release artifact/config có kiểm soát, chưa deploy |
 | M20 Full Integration, Acceptance & Release | Kế hoạch validation tập trung | Chạy lại toàn bộ tests và provider/device E2E, rehearsal rồi release được duyệt | Tất cả mốc trước | Chỉ đánh dấu PASS theo bằng chứng thực chạy |
 
-Cần chủ sản phẩm duyệt: scope cụ thể M18–M19; luật host kick/rejoin/room expiry,
+Cần chủ sản phẩm duyệt: scope cụ thể M19; luật host kick/rejoin/room expiry,
 progression và tiêu coins, social/privacy, admin quyền, locale mới/category premium.
 Không triển khai Apple/Facebook hay thay đổi monetization theo roadmap đề xuất.
 
-Khuyến nghị tiếp theo M18: UI/UX & Product Polish, accessibility, onboarding/help,
-responsive mobile/admin và VI/EN consistency. Không bắt đầu M18 tự động.
-Validation M12–M17 vẫn tập trung ở đợt được duyệt, không coi implementation là acceptance.
+Khuyến nghị tiếp theo M19: Release Foundation — privacy/legal/account lifecycle,
+store metadata, observability và packaging/runbooks. Không bắt đầu M19 tự động.
+Validation M12–M18 vẫn hoãn; implementation không đồng nghĩa acceptance.

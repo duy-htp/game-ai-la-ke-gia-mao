@@ -1,8 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class GameCountdown extends StatefulWidget {
+import '../../../core/localization/localization_extension.dart';
+import '../../../core/presentation/presentation_feedback.dart';
+import '../../../core/theme/app_colors.dart';
+
+class GameCountdown extends ConsumerStatefulWidget {
   const GameCountdown({
     required this.endsAt,
     required this.serverNow,
@@ -13,13 +18,14 @@ class GameCountdown extends StatefulWidget {
   final DateTime serverNow;
   final VoidCallback onElapsed;
   @override
-  State<GameCountdown> createState() => _GameCountdownState();
+  ConsumerState<GameCountdown> createState() => _GameCountdownState();
 }
 
-class _GameCountdownState extends State<GameCountdown> {
+class _GameCountdownState extends ConsumerState<GameCountdown> {
   Timer? _timer;
   late DateTime _localDeadline;
   bool _fired = false;
+  bool _warningArmed = false;
   @override
   void initState() {
     super.initState();
@@ -31,13 +37,16 @@ class _GameCountdownState extends State<GameCountdown> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.endsAt != widget.endsAt ||
         oldWidget.serverNow != widget.serverNow) {
+      if (oldWidget.endsAt != widget.endsAt) _fired = false;
       _reset();
     }
   }
 
   void _reset() {
     _timer?.cancel();
-    _fired = false;
+    _warningArmed =
+        widget.endsAt.difference(widget.serverNow) >
+        const Duration(seconds: 10);
     _localDeadline = DateTime.now().add(
       widget.endsAt.difference(widget.serverNow),
     );
@@ -47,11 +56,28 @@ class _GameCountdownState extends State<GameCountdown> {
 
   void _tick() {
     if (!mounted) return;
-    if (!_localDeadline.isAfter(DateTime.now()) && !_fired) {
-      _fired = true;
-      widget.onElapsed();
+    final remaining = _localDeadline.difference(DateTime.now());
+    if (_warningArmed &&
+        remaining > Duration.zero &&
+        remaining <= const Duration(seconds: 10)) {
+      _warningArmed = false;
+      unawaited(
+        ref
+            .read(presentationFeedbackProvider)
+            .emit(
+              PresentationCue.countdown,
+              event: 'countdown:${widget.endsAt.toIso8601String()}',
+            ),
+      );
     }
-    setState(() {});
+    if (!_localDeadline.isAfter(DateTime.now())) {
+      _timer?.cancel();
+      if (!_fired) {
+        _fired = true;
+        widget.onElapsed();
+      }
+    }
+    if (mounted) setState(() {});
   }
 
   @override
@@ -66,10 +92,21 @@ class _GameCountdownState extends State<GameCountdown> {
         .difference(DateTime.now())
         .inSeconds
         .clamp(0, 3599);
-    return Text(
-      '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}',
-      key: const Key('game-countdown'),
-      style: Theme.of(context).textTheme.headlineMedium,
+    return Semantics(
+      label: context.l10n.remainingTimeLabel,
+      value: '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}',
+      excludeSemantics: true,
+      child: Chip(
+        avatar: Icon(
+          Icons.timer_outlined,
+          color: seconds <= 10 ? AppColors.gold : AppColors.textMuted,
+        ),
+        label: Text(
+          '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}',
+          key: const Key('game-countdown'),
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
+      ),
     );
   }
 }

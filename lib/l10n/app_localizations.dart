@@ -1813,6 +1813,204 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{value, select, report_rate_limit{Đã đạt giới hạn báo cáo hôm nay.} report_unavailable{Không có ngữ cảnh hợp lệ để báo cáo người chơi này.} invalid_report{Vui lòng kiểm tra nội dung báo cáo.} other{Không thể hoàn tất. Hãy thử lại.}}'**
   String reportError(String value);
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách chơi'**
+  String get helpTitle;
+
+  /// No description provided for @introTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một bí mật. Ai đang giả vờ?'**
+  String get introTitle;
+
+  /// No description provided for @introStart.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khám phá cách chơi'**
+  String get introStart;
+
+  /// No description provided for @skipIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ qua'**
+  String get skipIntro;
+
+  /// No description provided for @nextStep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp theo'**
+  String get nextStep;
+
+  /// No description provided for @previousStep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get previousStep;
+
+  /// No description provided for @finishIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sẵn sàng chơi'**
+  String get finishIntro;
+
+  /// No description provided for @presentationSettings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trải nghiệm trên thiết bị'**
+  String get presentationSettings;
+
+  /// No description provided for @languageSetting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ'**
+  String get languageSetting;
+
+  /// No description provided for @soundSetting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiệu ứng âm thanh'**
+  String get soundSetting;
+
+  /// No description provided for @soundPlaceholder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bộ âm thanh được duyệt. Ứng dụng hiện giữ im lặng.'**
+  String get soundPlaceholder;
+
+  /// No description provided for @hapticSetting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phản hồi rung nhẹ'**
+  String get hapticSetting;
+
+  /// No description provided for @motionSetting.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giảm chuyển động'**
+  String get motionSetting;
+
+  /// No description provided for @motionHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng thời tôn trọng cài đặt trợ năng của thiết bị.'**
+  String get motionHint;
+
+  /// No description provided for @preferenceSaveError.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa lưu được tùy chọn trên thiết bị. Hãy thử lại.'**
+  String get preferenceSaveError;
+
+  /// No description provided for @privacyAndPurchases.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền riêng tư và giao dịch'**
+  String get privacyAndPurchases;
+
+  /// No description provided for @privacyPurchaseHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở hồ sơ để dùng tùy chọn quyền riêng tư quảng cáo, Remove Ads và khôi phục giao dịch hiện có.'**
+  String get privacyPurchaseHint;
+
+  /// No description provided for @socialPrivacyShortcut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quyền riêng tư xã hội'**
+  String get socialPrivacyShortcut;
+
+  /// No description provided for @appVersionLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên bản'**
+  String get appVersionLabel;
+
+  /// No description provided for @revealAccessible.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm để xem vai trò riêng'**
+  String get revealAccessible;
+
+  /// No description provided for @rolePrivateHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ xem khi màn hình không bị người khác nhìn thấy.'**
+  String get rolePrivateHint;
+
+  /// No description provided for @phaseClueHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến lượt bạn, nhập gợi ý liên quan đến từ bí mật nhưng đừng nói thẳng từ đó.'**
+  String get phaseClueHelp;
+
+  /// No description provided for @phaseDiscussionHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'So sánh các gợi ý và trao đổi cùng nhóm trước khi bỏ phiếu.'**
+  String get phaseDiscussionHelp;
+
+  /// No description provided for @phaseVotingHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn người bạn nghi ngờ rồi xác nhận. Bạn không thể tự bỏ phiếu cho mình.'**
+  String get phaseVotingHelp;
+
+  /// No description provided for @phaseGuessHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ người được chỉ định mới chọn một trong bốn đáp án. Xác nhận trước khi hết giờ.'**
+  String get phaseGuessHelp;
+
+  /// No description provided for @phaseResultHelp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả và phần thưởng bên dưới đã được máy chủ xác nhận. Chủ phòng có thể cho cả nhóm chơi tiếp.'**
+  String get phaseResultHelp;
+
+  /// No description provided for @remainingTimeLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian còn lại'**
+  String get remainingTimeLabel;
+
+  /// No description provided for @lobbyReadyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chủ phòng bắt đầu khi đủ người và các thành viên đã sẵn sàng. Thay đổi thiết lập sẽ cần sẵn sàng lại.'**
+  String get lobbyReadyHint;
+
+  /// No description provided for @selectedChoice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chọn'**
+  String get selectedChoice;
+
+  /// No description provided for @chooseAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn'**
+  String get chooseAction;
+
+  /// No description provided for @loadingPresentation.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải dữ liệu…'**
+  String get loadingPresentation;
+
+  /// No description provided for @helpStepTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'{step, select, 0{Mời bạn bè vào phòng} 1{Giữ kín vai trò} 2{Gợi ý và thảo luận} 3{Bỏ phiếu và đoán cuối} 4{Kết quả và chơi tiếp} other{Kết quả và chơi tiếp}}'**
+  String helpStepTitle(String step);
+
+  /// No description provided for @helpStepBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'{step, select, 0{Tạo phòng riêng và chia sẻ mã, hoặc nhập mã của bạn bè để tham gia. Chủ phòng chọn thiết lập. Thành viên sẵn sàng trước khi bắt đầu.} 1{Người thường biết từ bí mật. Kẻ giả mạo không biết từ và phải hòa vào nhóm. Chỉ xem vai trò của mình; không để lộ màn hình.} 2{Lần lượt gửi gợi ý ngắn mà không nói thẳng từ bí mật. Sau vòng gợi ý, cả nhóm thảo luận để tìm người đáng nghi. Đồng hồ dùng thời hạn từ máy chủ.} 3{Không tự bỏ phiếu cho mình. Nếu hòa ở vòng đầu, nhóm bỏ phiếu lại giữa những người hòa. Nếu vòng hai vẫn hòa, máy chủ chọn ngẫu nhiên trong nhóm hòa. Nếu loại người thường, phe giả mạo thắng. Nếu loại kẻ giả mạo, người đó có cơ hội chọn từ đúng trong bốn đáp án: đúng thì phe giả mạo thắng; sai hoặc hết giờ thì phe thường thắng.} 4{Xem vai trò được công bố, kết quả và coins/XP đã xác nhận. Chủ phòng chọn Chơi lại để đưa nhóm về phòng chờ. Bạn cũng có thể rời phòng sau khi xác nhận.} other{Xem vai trò được công bố, kết quả và coins/XP đã xác nhận. Chủ phòng chọn Chơi lại để đưa nhóm về phòng chờ. Bạn cũng có thể rời phòng sau khi xác nhận.}}'**
+  String helpStepBody(String step);
 }
 
 class _AppLocalizationsDelegate

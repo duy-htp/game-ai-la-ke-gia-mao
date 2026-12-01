@@ -1,3 +1,7 @@
+import '../../../core/presentation/presentation_feedback.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/presentation/party_components.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -41,9 +45,14 @@ class GameResultScreen extends ConsumerWidget {
       key: screenKey,
       appBar: AppBar(title: Text(context.l10n.gameResultTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: PartyTokens.pagePadding(context),
         children: [
+          PhaseHint(text: context.l10n.phaseResultHelp),
           const _ResultAdGate(),
+          _ResultEmblem(
+            event: '${session.profile.id}:${game.gameId}',
+            won: ownRole != null && won,
+          ),
           Text(
             result.winnerTeam == WinnerTeam.normal
                 ? context.l10n.normalTeamWins
@@ -164,10 +173,50 @@ class _ResultAdGateState extends ConsumerState<_ResultAdGate> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted)
-        ref.read(monetizationControllerProvider.notifier).onResultVisible();
+        ref
+            .read(presentationFeedbackProvider)
+            .silenceDuring(
+              () => ref
+                  .read(monetizationControllerProvider.notifier)
+                  .onResultVisible(),
+            );
     });
   }
 
   @override
   Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+class _ResultEmblem extends ConsumerStatefulWidget {
+  const _ResultEmblem({required this.event, required this.won});
+  final String event;
+  final bool won;
+  @override
+  ConsumerState<_ResultEmblem> createState() => _ResultEmblemState();
+}
+
+class _ResultEmblemState extends ConsumerState<_ResultEmblem> {
+  late final bool animate;
+  @override
+  void initState() {
+    super.initState();
+    animate = ref
+        .read(presentationFeedbackProvider)
+        .takeCelebration(widget.event);
+  }
+
+  @override
+  Widget build(BuildContext context) => PartyEntrance(
+    animate: animate,
+    child: Padding(
+      padding: const EdgeInsets.all(20),
+      child: ExcludeSemantics(
+        child: Icon(
+          widget.won ? Icons.emoji_events_rounded : Icons.flag_outlined,
+          color: AppColors.gold,
+          size: 72,
+        ),
+      ),
+    ),
+  );
 }

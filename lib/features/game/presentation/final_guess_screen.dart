@@ -1,3 +1,5 @@
+import '../../../core/presentation/party_components.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -18,6 +20,7 @@ class FinalGuessScreen extends ConsumerStatefulWidget {
 
 class _FinalGuessScreenState extends ConsumerState<FinalGuessScreen>
     with WidgetsBindingObserver {
+  String? selected;
   @override
   void initState() {
     super.initState();
@@ -42,6 +45,9 @@ class _FinalGuessScreenState extends ConsumerState<FinalGuessScreen>
   }
 
   Future<void> _confirm(FinalGuessChoice choice) async {
+    final snapshot = ref.read(appSessionControllerProvider);
+    if (snapshot is! AppSessionReady) return;
+    setState(() => selected = choice.choiceId);
     final language = Localizations.localeOf(context).languageCode;
     final text = choice.localized(language);
     final ok = await showDialog<bool>(
@@ -61,6 +67,14 @@ class _FinalGuessScreenState extends ConsumerState<FinalGuessScreen>
         ],
       ),
     );
+    if (!mounted) return;
+    setState(() => selected = null);
+    final current = ref.read(appSessionControllerProvider);
+    if (current is! AppSessionReady ||
+        current.profile.id != snapshot.profile.id ||
+        current.game?.gameId != snapshot.game?.gameId ||
+        current.game?.status != snapshot.game?.status)
+      return;
     if (ok == true && mounted) {
       await ref
           .read(gamePhaseControllerProvider.notifier)
@@ -80,8 +94,9 @@ class _FinalGuessScreenState extends ConsumerState<FinalGuessScreen>
       key: FinalGuessScreen.screenKey,
       appBar: AppBar(title: Text(context.l10n.finalGuessTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: PartyTokens.pagePadding(context),
         children: [
+          PhaseHint(text: context.l10n.phaseGuessHelp),
           if (game.phaseEndsAt != null)
             GameCountdown(
               endsAt: game.phaseEndsAt!,
@@ -100,6 +115,12 @@ class _FinalGuessScreenState extends ConsumerState<FinalGuessScreen>
             for (final choice in guess.choices)
               Card(
                 child: ListTile(
+                  selected: selected == choice.choiceId,
+                  leading: Icon(
+                    selected == choice.choiceId
+                        ? Icons.radio_button_checked
+                        : Icons.radio_button_unchecked,
+                  ),
                   title: Text(choice.localized(language)),
                   onTap: action is GamePhaseSubmitting
                       ? null

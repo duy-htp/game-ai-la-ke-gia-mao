@@ -1,9 +1,10 @@
+import '../../../core/presentation/party_components.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/errors/error_message_mapper.dart';
 import '../../../core/localization/localization_extension.dart';
-import '../../profile/presentation/avatar_badge.dart';
 import '../application/app_session_controller.dart';
 import '../application/app_session_state.dart';
 
@@ -27,14 +28,14 @@ class StartupScreen extends ConsumerWidget {
       key: screenKey,
       body: SafeArea(
         child: Center(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.all(32),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const AvatarBadge(emoji: '🕵️', size: 88),
+                  const PartyBrand(),
                   const SizedBox(height: 28),
                   if (error == null) ...[
                     const CircularProgressIndicator(),

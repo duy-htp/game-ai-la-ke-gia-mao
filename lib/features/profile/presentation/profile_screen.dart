@@ -1,3 +1,5 @@
+import '../../../core/presentation/presentation_feedback.dart';
+import '../../../core/presentation/party_components.dart';
 import '../../social/presentation/social_screen.dart';
 
 import 'package:go_router/go_router.dart';
@@ -51,7 +53,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       key: ProfileScreen.screenKey,
       appBar: AppBar(
         title: Text(context.l10n.profileTitle),
-        actions: const [SocialEntry(compact: true)],
+        actions: [
+          const SocialEntry(compact: true),
+          IconButton(
+            tooltip: context.l10n.settings,
+            onPressed: () => context.go(RoutePaths.settings),
+            icon: const Icon(Icons.settings_outlined),
+          ),
+        ],
       ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -63,7 +72,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           await ref.read(gameHistoryControllerProvider.notifier).refresh();
         },
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: PartyTokens.pagePadding(context),
           children: [
             Center(
               child: AvatarBadge(
@@ -97,10 +106,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               context.l10n.xpProgress(p.xpIntoLevel, 500),
               textAlign: TextAlign.center,
             ),
-            Text(
-              context.l10n.coinBalance(p.coins),
-              textAlign: TextAlign.center,
-            ),
+            Center(child: CoinIndicator(coins: p.coins)),
             Text(context.l10n.totalXp(p.xp), textAlign: TextAlign.center),
             Text(
               context.l10n.remainingXp(p.xpRemaining),
@@ -131,7 +137,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 onPressed: () async {
                   final ads = ref.read(adsServiceProvider);
                   if (ads is AdsPrivacyControls) {
-                    await (ads as AdsPrivacyControls).showPrivacyOptions();
+                    await ref
+                        .read(presentationFeedbackProvider)
+                        .silenceDuring(
+                          () =>
+                              (ads as AdsPrivacyControls).showPrivacyOptions(),
+                        );
                     if (mounted) ref.invalidate(adsPrivacyRequiredProvider);
                   }
                 },
@@ -380,8 +391,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _watchRewarded(BuildContext context) async {
     final outcome = await ref
-        .read(monetizationControllerProvider.notifier)
-        .watchRewarded();
+        .read(presentationFeedbackProvider)
+        .silenceDuring(
+          () =>
+              ref.read(monetizationControllerProvider.notifier).watchRewarded(),
+        );
     if (!context.mounted) return;
     final message = switch (outcome) {
       RewardedAdOutcome.completed => context.l10n.rewardVerificationPending,
@@ -395,8 +409,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _purchase(BuildContext context) async {
     final outcome = await ref
-        .read(monetizationControllerProvider.notifier)
-        .purchaseRemoveAds();
+        .read(presentationFeedbackProvider)
+        .silenceDuring(
+          () => ref
+              .read(monetizationControllerProvider.notifier)
+              .purchaseRemoveAds(),
+        );
     if (!context.mounted) return;
     final message = switch (outcome) {
       PurchaseOutcome.submitted => context.l10n.purchaseVerificationPending,
@@ -410,8 +428,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _restore(BuildContext context) async {
     final outcome = await ref
-        .read(monetizationControllerProvider.notifier)
-        .restorePurchases();
+        .read(presentationFeedbackProvider)
+        .silenceDuring(
+          () => ref
+              .read(monetizationControllerProvider.notifier)
+              .restorePurchases(),
+        );
     if (!context.mounted) return;
     final message = switch (outcome) {
       RestoreOutcome.submitted => context.l10n.restoreVerificationPending,

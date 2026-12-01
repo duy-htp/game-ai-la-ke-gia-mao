@@ -1,3 +1,5 @@
+import '../../../core/presentation/party_components.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -55,7 +57,7 @@ class _VoteResultScreenState extends ConsumerState<VoteResultScreen>
       key: VoteResultScreen.screenKey,
       appBar: AppBar(title: Text(context.l10n.voteResultTitle)),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: PartyTokens.pagePadding(context),
         children: [
           if (voting.nextRoundRequired && game.phaseEndsAt != null) ...[
             Text(

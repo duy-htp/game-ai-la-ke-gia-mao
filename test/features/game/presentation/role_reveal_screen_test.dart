@@ -33,6 +33,32 @@ Future<void> pumpRole(
 
 void main() {
   testWidgets(
+    'accessible reveal keeps secret out of semantics until explicit action',
+    (tester) async {
+      final semantics = tester.ensureSemantics();
+      addTearDown(semantics.dispose);
+      await pumpRole(
+        tester,
+        const PlayerGameSecret(
+          role: PlayerRole.normal,
+          wordVi: 'Bí mật thử',
+          wordEn: 'Test secret',
+        ),
+      );
+      expect(find.text('Bí mật thử'), findsNothing);
+      expect(find.bySemanticsLabel('Bí mật thử'), findsNothing);
+      await tester.tap(find.text('Chạm để xem vai trò riêng'));
+      await tester.pump();
+      expect(find.text('Bí mật thử'), findsOneWidget);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      await tester.pump();
+      expect(find.text('Bí mật thử'), findsNothing);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+    },
+  );
+
+  testWidgets(
     'short hold does not reveal and one second hold reveals normal keyword',
     (tester) async {
       await pumpRole(

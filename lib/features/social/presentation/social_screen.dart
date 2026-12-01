@@ -1,3 +1,4 @@
+import '../../../core/presentation/party_components.dart';
 import '../../live_ops/presentation/report_dialog.dart';
 
 import 'dart:async';
@@ -211,7 +212,7 @@ class _SocialScreenState extends ConsumerState<SocialScreen> {
         onRefresh: _controller.refresh,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.all(20),
+          padding: PartyTokens.pagePadding(context),
           children: [
             if (code != null && !inviteMode) ...[
               SelectableText(

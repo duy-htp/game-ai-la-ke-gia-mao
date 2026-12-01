@@ -206,3 +206,74 @@ fieldset {
   padding: 0;
   min-width: 0;
 }
+
+:root {
+  color-scheme: dark;
+  --party-focus: #ffc857;
+}
+:focus-visible {
+  outline: 3px solid var(--party-focus);
+  outline-offset: 3px;
+}
+button,
+input,
+select {
+  min-height: 44px;
+}
+button,
+a,
+label,
+th,
+td {
+  overflow-wrap: anywhere;
+}
+#admin-content {
+  min-width: 0;
+}
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 100;
+  background: #10132f;
+  padding: 12px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+.table-wrap {
+  overscroll-behavior-x: contain;
+}
+th {
+  text-align: start;
+  position: sticky;
+  top: 0;
+  background: #191d3d;
+}
+.router-link-active {
+  border-inline-start: 3px solid #ffc857;
+  font-weight: 800;
+}
+[aria-busy="true"] {
+  cursor: progress;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 480px) {
+  .overlay {
+    padding: 0.5rem;
+  }
+  .editor {
+    max-height: 95dvh;
+  }
+  .toolbar {
+    align-items: stretch;
+  }
+}

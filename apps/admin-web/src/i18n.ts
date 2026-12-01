@@ -1,5 +1,14 @@
 import { ref } from "vue";
-export const locale = ref<"vi" | "en">("vi");
+function savedLanguage(): "vi" | "en" {
+  try {
+    return localStorage.getItem("admin.presentation.language") === "en"
+      ? "en"
+      : "vi";
+  } catch {
+    return "vi";
+  }
+}
+export const locale = ref<"vi" | "en">(savedLanguage());
 const text: Record<string, [string, string]> = {
   admin_account_required: [
     "Cần tài khoản Auth riêng đã được operator xác minh.",
@@ -58,6 +67,9 @@ const text: Record<string, [string, string]> = {
     "Không tìm thấy người chơi phù hợp.",
     "Player is unavailable.",
   ],
+  skipContent: ["Đến nội dung chính", "Skip to main content"],
+  navigation: ["Điều hướng quản trị", "Administration navigation"],
+  language: ["Ngôn ngữ", "Language"],
   dashboard: ["Tổng quan", "Dashboard"],
   players: ["Người chơi", "Players"],
   words: ["Từ khóa", "Words"],

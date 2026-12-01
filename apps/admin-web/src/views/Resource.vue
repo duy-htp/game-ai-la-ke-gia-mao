@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { vModalFocus } from "../modalFocus";
 import { ref, computed, watch, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { rpc, errorCode, type Row } from "../api";
@@ -371,11 +372,13 @@ function reload() {
     <p v-if="error" role="alert">{{ t(error) }}</p>
     <p v-if="notice" role="status">{{ notice }}</p>
     <p v-if="!busy && !error && !rows.length">{{ t("empty") }}</p>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" :aria-label="t(resource)">
       <table>
         <thead>
           <tr>
-            <th v-for="key in columns" :key="key">{{ fieldLabel(key) }}</th>
+            <th v-for="key in columns" :key="key" scope="col">
+              {{ fieldLabel(key) }}
+            </th>
             <th>{{ t("action") }}</th>
           </tr>
         </thead>
@@ -459,6 +462,7 @@ function reload() {
     </section>
     <div
       v-if="editor || importing || adjusting"
+      v-modal-focus
       class="overlay"
       role="dialog"
       aria-modal="true"

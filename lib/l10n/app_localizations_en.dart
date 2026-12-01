@@ -1053,4 +1053,133 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get helpTitle => 'How to play';
+
+  @override
+  String get introTitle => 'One secret. Who is pretending?';
+
+  @override
+  String get introStart => 'Learn the game';
+
+  @override
+  String get skipIntro => 'Skip';
+
+  @override
+  String get nextStep => 'Next';
+
+  @override
+  String get previousStep => 'Previous';
+
+  @override
+  String get finishIntro => 'Ready to play';
+
+  @override
+  String get presentationSettings => 'On this device';
+
+  @override
+  String get languageSetting => 'Language';
+
+  @override
+  String get soundSetting => 'Sound effects';
+
+  @override
+  String get soundPlaceholder =>
+      'Approved sound assets are not available yet. The app currently stays silent.';
+
+  @override
+  String get hapticSetting => 'Light haptic feedback';
+
+  @override
+  String get motionSetting => 'Reduce motion';
+
+  @override
+  String get motionHint => 'Also respects your device accessibility settings.';
+
+  @override
+  String get preferenceSaveError =>
+      'Could not save device preferences. Please retry.';
+
+  @override
+  String get privacyAndPurchases => 'Privacy and purchases';
+
+  @override
+  String get privacyPurchaseHint =>
+      'Open Profile for existing ad privacy options, Remove Ads and restore purchases.';
+
+  @override
+  String get socialPrivacyShortcut => 'Social privacy';
+
+  @override
+  String get appVersionLabel => 'Version';
+
+  @override
+  String get revealAccessible => 'Tap to reveal your private role';
+
+  @override
+  String get rolePrivateHint =>
+      'Reveal only when others cannot see your screen.';
+
+  @override
+  String get phaseClueHelp =>
+      'On your turn, give a related clue without saying the secret word.';
+
+  @override
+  String get phaseDiscussionHelp =>
+      'Compare the clues and discuss with your group before voting.';
+
+  @override
+  String get phaseVotingHelp =>
+      'Choose the player you suspect, then confirm. You cannot vote for yourself.';
+
+  @override
+  String get phaseGuessHelp =>
+      'Only the designated player can choose one of four answers. Confirm before time runs out.';
+
+  @override
+  String get phaseResultHelp =>
+      'The server has confirmed these results and rewards. The host can start another game for the group.';
+
+  @override
+  String get remainingTimeLabel => 'Time remaining';
+
+  @override
+  String get lobbyReadyHint =>
+      'The host starts when there are enough players and members are ready. Settings changes require members to ready up again.';
+
+  @override
+  String get selectedChoice => 'Selected';
+
+  @override
+  String get chooseAction => 'Choose';
+
+  @override
+  String get loadingPresentation => 'Loading…';
+
+  @override
+  String helpStepTitle(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      '0': 'Bring friends into a room',
+      '1': 'Keep your role private',
+      '2': 'Clues and discussion',
+      '3': 'Voting and the final guess',
+      '4': 'Results and replay',
+      'other': 'Results and replay',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String helpStepBody(String step) {
+    String _temp0 = intl.Intl.selectLogic(step, {
+      '0': 'Create a private room and share its code, or join using a friend’s code. The host chooses settings. Members ready up before starting.',
+      '1': 'Normal players know the secret word. The impostor does not and must blend in. View only your own role and keep your screen private.',
+      '2': 'Take turns giving short clues without saying the secret word. Then discuss who seems suspicious. The timer follows the server deadline.',
+      '3': 'You cannot vote for yourself. A first-round tie leads to another vote between the tied players. A second-round tie is resolved randomly by the server among the tied players. Eliminating a normal player gives the impostor team victory. An eliminated impostor gets a final guess from four choices: correct wins for the impostor team; wrong or timed out wins for the normal team.',
+      '4': 'Review revealed roles, results and confirmed coins/XP. The host chooses Play again to return the group to the lobby. You can also leave after confirming.',
+      'other': 'Review revealed roles, results and confirmed coins/XP. The host chooses Play again to return the group to the lobby. You can also leave after confirming.',
+    });
+    return '$_temp0';
+  }
 }

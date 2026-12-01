@@ -27,7 +27,7 @@ class AvatarBadge extends StatelessWidget {
                 width: 3,
                 color: frame == 'frame_gold'
                     ? AppColors.gold
-                    : Colors.deepPurpleAccent,
+                    : AppColors.purple,
               ),
         gradient: const LinearGradient(
           colors: [AppColors.indigo, AppColors.purple],

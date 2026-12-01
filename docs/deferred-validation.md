@@ -146,7 +146,7 @@ Acceptance M15 còn hoãn:
 
 Chi tiết: [M15 progression/economy](m15-progression-economy.md).
 
-## M18–M19
+## M19
 
 Scope chưa duyệt/chưa triển khai. Mỗi mốc phải bổ sung tests viết mới, migrations,
 provider dependencies, limitations và validation chưa chạy vào tài liệu này.
@@ -251,3 +251,39 @@ Checklist khi mở validation:
 
 Chưa chạy Flutter analyze/test, DB/concurrency/Deno, admin build/test/typecheck hoặc
 emulator/device/E2E. Không apply migrations, tạo admin thật, deploy, commit hay push.
+
+
+## M18 — UI/UX tests viết, CHƯA CHẠY
+
+[Kiến trúc, assets và giới hạn](m18-ui-ux-product-polish.md).
+Không migration mới, không apply bất kỳ migration cũ nào.
+
+- `test/core/presentation/presentation_test.dart`: device settings persistence/order/
+  failure/retry/onboarding flag, sound/haptic disabled, dedup/provider/lifecycle,
+  result one-shot, reduced motion/disposal, VI/EN help320px large text, countdown.
+- `test/features/game/presentation/role_reveal_screen_test.dart`: bổ sung accessible
+  reveal/hidden secret semantics/background hide, giữ tests cũ.
+- `apps/admin-web/tests/presentation.spec.ts`: modal keyboard focus/permission states.
+
+Checklist M20 (chưa thực hiện):
+- [ ] Flutter analyze/full tests và admin test/build/typecheck; DB/concurrency/Deno
+  regression M12–M17 giữ nguyên, không bỏ vì M18 presentation-only.
+- [ ] VI/EN walkthrough tất cả screens, onboarding skip/complete/replay và restart.
+- [ ] Device Settings persistence/failure/retry; locale switch không reset session.
+- [ ] Reduced motion OS/local, text scale200%+,320px/tablet/safe areas/keyboard,
+  VoiceOver/TalkBack/focus order/touch targets/contrast; admin keyboard/modal/table.
+- [ ] Secret boundaries mỗi phase/account/game, lifecycle/app switcher snapshots,
+  Android back/iOS navigation và explicit leave/recovery khi mất mạng.
+- [ ] Countdown drift/server updates/reconnect; stale confirmation không submit
+  sang phase/round/game/account khác; repeated realtime không replay cue/rewards.
+- [ ] Physical-device haptics unsupported/disabled; provider UI không bị audio/rung
+  ngắt. Sound hiện Noop; sau duyệt assets mới kiểm mixing/lifecycle/disposal thực.
+- [ ] Result replay/refresh/restart không tạo reward mới/animation giả, purchase
+  expected-price/idempotency giữ nguyên; ads/consent/Remove Ads regression.
+- [ ] Admin revoked/MFA/session-expired/denied states không mất guard khi đổi locale.
+- [ ] Profiling low-end device/FPS/memory/rebuild/timers; chưa có measured claims.
+- [ ] Duyệt branding/store icon/art/sound license, motion/haptic defaults, first-play
+  UX; M19 nối APP_VERSION chính xác với build metadata.
+
+Chỉ dependency/localization/format/whitespace được chạy; tất cả acceptance hoãn.
+Không bắt đầu M19, deploy, commit/push hoặc thay provider config trong M18.

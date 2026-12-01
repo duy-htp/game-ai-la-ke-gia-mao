@@ -12,7 +12,7 @@
   "stagingEnvironment": "STAGING BUILD",
   "identityMarkLabel": "Mysterious mask symbol",
   "authInitializing": "Restoring your player…",
-  "retry": "TRY AGAIN",
+  "retry": "RETRY",
   "chooseYourName": "CHOOSE YOUR NAME",
   "displayName": "Display name",
   "usernameHint": "Example: Alex",
@@ -20,15 +20,27 @@
   "startPlaying": "START PLAYING",
   "avatarOption": "Character {number}",
   "@avatarOption": {
-    "placeholders": {"number": {"type": "int"}}
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
   },
   "playerLevel": "Lv. {level}",
   "@playerLevel": {
-    "placeholders": {"level": {"type": "int"}}
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
   },
   "coinBalance": "Balance: {coins} coins",
   "@coinBalance": {
-    "placeholders": {"coins": {"type": "int"}}
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
   },
   "errorNetworkUnavailable": "No network connection. Please try again.",
   "errorSessionExpired": "Your session expired. Please start again.",
@@ -67,9 +79,24 @@
   "correctVotes": "Correct votes",
   "winRateLabel": "Win rate",
   "winRate": "Win rate: {percent}%",
-  "@winRate": {"placeholders": {"percent": {"type": "int"}}},
+  "@winRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "xpProgress": "{current} / {required} XP",
-  "@xpProgress": {"placeholders": {"current": {"type": "int"}, "required": {"type": "int"}}},
+  "@xpProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "required": {
+        "type": "int"
+      }
+    }
+  },
   "recentGames": "RECENT GAMES",
   "noGameHistory": "No completed games yet.",
   "historyWin": "WIN",
@@ -77,12 +104,22 @@
   "loadMore": "LOAD MORE",
   "levelUp": "LEVEL UP!",
   "roomCodeValue": "Room code {code}",
-  "@roomCodeValue": {"placeholders": {"code": {"type": "String"}}},
+  "@roomCodeValue": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "capacity": "{current}/{maximum}",
   "@capacity": {
     "placeholders": {
-      "current": {"type": "int"},
-      "maximum": {"type": "int"}
+      "current": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
     }
   },
   "errorInvalidRoomCode": "The room code must contain exactly 6 valid characters.",
@@ -111,7 +148,13 @@
   "saveSettings": "SAVE SETTINGS",
   "minimumPlayersRequired": "At least 3 players required",
   "waitingReadyPlayers": "Waiting for {count} ready player(s)",
-  "@waitingReadyPlayers": {"placeholders": {"count": {"type": "int"}}},
+  "@waitingReadyPlayers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "invalidLobbySettings": "Lobby settings are invalid",
   "startGame": "START",
   "startAvailableMilestoneFive": "START · MILESTONE 5",
@@ -132,13 +175,18 @@
   "impostorHint": "Watch the clues and discover the keyword.",
   "remembered": "GOT IT",
   "secretHidden": "Your role is hidden",
-  "retry": "RETRY",
   "errorGameOperation": "The game could not be started or loaded.",
   "errorSecretUnavailable": "Your secret role could not be loaded. Please retry.",
   "clueRound": "CLUE ROUND",
   "yourClueTurn": "IT'S YOUR TURN",
   "waitingForClue": "Waiting for {username} to give a clue...",
-  "@waitingForClue": {"placeholders": {"username": {"type": "String"}}},
+  "@waitingForClue": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "clueHint": "Enter a clue (up to 80 characters)",
   "submitClue": "SUBMIT CLUE",
   "submittedClues": "Clues",
@@ -156,10 +204,25 @@
   "votingTitle": "VOTING",
   "revoteTitle": "REVOTE · ROUND 2",
   "votesSubmitted": "{submitted}/{total} votes submitted",
-  "@votesSubmitted": {"placeholders": {"submitted": {"type": "int"}, "total": {"type": "int"}}},
+  "@votesSubmitted": {
+    "placeholders": {
+      "submitted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "confirmVoteTitle": "Confirm vote",
   "confirmVoteFor": "Vote for {username}?",
-  "@confirmVoteFor": {"placeholders": {"username": {"type": "String"}}},
+  "@confirmVoteFor": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "confirmVote": "CONFIRM",
   "voteSubmitted": "Vote submitted",
   "waitingForVotes": "Waiting for the other players...",
@@ -167,7 +230,13 @@
   "voteTie": "TIE VOTE",
   "randomTieBreak": "Tie vote — the system selected a player at random.",
   "eliminatedPlayer": "Eliminated: {username}",
-  "@eliminatedPlayer": {"placeholders": {"username": {"type": "String"}}},
+  "@eliminatedPlayer": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "errorInvalidVoteTarget": "That player cannot receive your vote.",
   "errorSelfVote": "You cannot vote for yourself.",
   "errorVoteAlreadySubmitted": "Your vote for this round is final.",
@@ -175,25 +244,67 @@
   "finalGuessTitle": "FINAL GUESS",
   "chooseKeyword": "Choose the secret keyword",
   "waitingForFinalGuess": "{username} is guessing the keyword...",
-  "@waitingForFinalGuess": {"placeholders": {"username": {"type": "String"}}},
+  "@waitingForFinalGuess": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
   "finalGuessConfirmTitle": "Final answer",
   "finalGuessConfirm": "Are you sure you choose {choice}?",
-  "@finalGuessConfirm": {"placeholders": {"choice": {"type": "String"}}},
+  "@finalGuessConfirm": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
   "gameResultTitle": "GAME RESULT",
   "normalTeamWins": "NORMAL TEAM WINS!",
   "impostorTeamWins": "IMPOSTOR TEAM WINS!",
   "resultKeyword": "Keyword: {keyword}",
-  "@resultKeyword": {"placeholders": {"keyword": {"type": "String"}}},
+  "@resultKeyword": {
+    "placeholders": {
+      "keyword": {
+        "type": "String"
+      }
+    }
+  },
   "resultReasonNormalEliminated": "A normal player was eliminated.",
   "resultReasonGuessCorrect": "The Impostor guessed the keyword correctly.",
   "resultReasonGuessWrong": "The Impostor's final guess was incorrect.",
   "resultReasonGuessTimeout": "The Impostor ran out of time.",
   "xpGained": "+{xp} XP",
-  "@xpGained": {"placeholders": {"xp": {"type": "int"}}},
+  "@xpGained": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
   "coinsGained": "+{coins} coins",
-  "@coinsGained": {"placeholders": {"coins": {"type": "int"}}},
+  "@coinsGained": {
+    "placeholders": {
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "newTotals": "Level {level} · {xp} XP · {coins} coins",
-  "@newTotals": {"placeholders": {"level": {"type": "int"}, "xp": {"type": "int"}, "coins": {"type": "int"}}},
+  "@newTotals": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "xp": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "int"
+      }
+    }
+  },
   "playAgain": "PLAY AGAIN",
   "connectionLost": "CONNECTION LOST — TAP RETRY IF IT DOESN'T RECOVER",
   "waitingForHost": "Waiting for the host...",
@@ -203,7 +314,16 @@
   "errorFinalGuessExpired": "Final Guess time has expired.",
   "watchAdCoins": "WATCH AD +50 COINS",
   "rewardedRemaining": "{remaining}/{maximum} opportunities left today",
-  "@rewardedRemaining": {"placeholders": {"remaining": {"type": "int"}, "maximum": {"type": "int"}}},
+  "@rewardedRemaining": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
   "removeAds": "REMOVE ADS",
   "alreadyOwned": "OWNED",
   "storeUnavailable": "Store currently unavailable",
@@ -421,6 +541,53 @@
   "@reportError": {
     "placeholders": {
       "value": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTitle": "How to play",
+  "introTitle": "One secret. Who is pretending?",
+  "introStart": "Learn the game",
+  "skipIntro": "Skip",
+  "nextStep": "Next",
+  "previousStep": "Previous",
+  "finishIntro": "Ready to play",
+  "presentationSettings": "On this device",
+  "languageSetting": "Language",
+  "soundSetting": "Sound effects",
+  "soundPlaceholder": "Approved sound assets are not available yet. The app currently stays silent.",
+  "hapticSetting": "Light haptic feedback",
+  "motionSetting": "Reduce motion",
+  "motionHint": "Also respects your device accessibility settings.",
+  "preferenceSaveError": "Could not save device preferences. Please retry.",
+  "privacyAndPurchases": "Privacy and purchases",
+  "privacyPurchaseHint": "Open Profile for existing ad privacy options, Remove Ads and restore purchases.",
+  "socialPrivacyShortcut": "Social privacy",
+  "appVersionLabel": "Version",
+  "revealAccessible": "Tap to reveal your private role",
+  "rolePrivateHint": "Reveal only when others cannot see your screen.",
+  "phaseClueHelp": "On your turn, give a related clue without saying the secret word.",
+  "phaseDiscussionHelp": "Compare the clues and discuss with your group before voting.",
+  "phaseVotingHelp": "Choose the player you suspect, then confirm. You cannot vote for yourself.",
+  "phaseGuessHelp": "Only the designated player can choose one of four answers. Confirm before time runs out.",
+  "phaseResultHelp": "The server has confirmed these results and rewards. The host can start another game for the group.",
+  "remainingTimeLabel": "Time remaining",
+  "lobbyReadyHint": "The host starts when there are enough players and members are ready. Settings changes require members to ready up again.",
+  "selectedChoice": "Selected",
+  "chooseAction": "Choose",
+  "loadingPresentation": "Loading…",
+  "helpStepTitle": "{step, select, 0{Bring friends into a room} 1{Keep your role private} 2{Clues and discussion} 3{Voting and the final guess} 4{Results and replay} other{Results and replay}}",
+  "@helpStepTitle": {
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "helpStepBody": "{step, select, 0{Create a private room and share its code, or join using a friend’s code. The host chooses settings. Members ready up before starting.} 1{Normal players know the secret word. The impostor does not and must blend in. View only your own role and keep your screen private.} 2{Take turns giving short clues without saying the secret word. Then discuss who seems suspicious. The timer follows the server deadline.} 3{You cannot vote for yourself. A first-round tie leads to another vote between the tied players. A second-round tie is resolved randomly by the server among the tied players. Eliminating a normal player gives the impostor team victory. An eliminated impostor gets a final guess from four choices: correct wins for the impostor team; wrong or timed out wins for the normal team.} 4{Review revealed roles, results and confirmed coins/XP. The host chooses Play again to return the group to the lobby. You can also leave after confirming.} other{Review revealed roles, results and confirmed coins/XP. The host chooses Play again to return the group to the lobby. You can also leave after confirming.}}",
+  "@helpStepBody": {
+    "placeholders": {
+      "step": {
         "type": "String"
       }
     }

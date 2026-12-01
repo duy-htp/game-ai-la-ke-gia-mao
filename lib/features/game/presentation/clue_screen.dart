@@ -1,3 +1,5 @@
+import '../../../core/presentation/party_components.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -63,8 +65,9 @@ class _ClueScreenState extends ConsumerState<ClueScreen>
       appBar: AppBar(title: Text(context.l10n.clueRound)),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: PartyTokens.pagePadding(context),
           children: [
+            PhaseHint(text: context.l10n.phaseClueHelp),
             if (turn != null)
               GameCountdown(
                 endsAt: turn.endsAt,
