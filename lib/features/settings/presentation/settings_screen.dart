@@ -1,3 +1,5 @@
+import '../../release/release_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -69,6 +71,19 @@ class SettingsScreen extends ConsumerWidget {
                 onRetry: () => controller.update(),
               ),
             const Divider(),
+            ListTile(
+              leading: const Icon(Icons.support_agent),
+              title: Text(
+                Localizations.localeOf(context).languageCode == 'vi'
+                    ? 'Hỗ trợ & xóa tài khoản'
+                    : 'Support & account deletion',
+              ),
+              onTap: () => showDialog<void>(
+                context: context,
+                builder: (_) =>
+                    const Dialog.fullscreen(child: ReleaseSupportScreen()),
+              ),
+            ),
             ListTile(
               leading: const Icon(Icons.shield_outlined),
               title: Text(l.socialPrivacyShortcut),

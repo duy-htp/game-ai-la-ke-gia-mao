@@ -1,3 +1,5 @@
+import '../../../core/logging/local_diagnostics.dart';
+
 import 'dart:async';
 import 'dart:io';
 
@@ -22,6 +24,10 @@ class SupabaseGameRepository implements GameRepository {
       final value = await _client.rpc<Object?>('get_current_game');
       return value == null ? null : _game(value);
     } catch (_) {
+      LocalDiagnostics.shared.record(
+        DiagnosticEvent.synchronization,
+        DiagnosticCategory.unavailable,
+      );
       throw const GameOperationAppError();
     }
   }
@@ -130,6 +136,10 @@ class SupabaseGameRepository implements GameRepository {
         _ => const GameOperationAppError(),
       };
     } catch (_) {
+      LocalDiagnostics.shared.record(
+        DiagnosticEvent.synchronization,
+        DiagnosticCategory.unavailable,
+      );
       throw const GameOperationAppError();
     }
   }

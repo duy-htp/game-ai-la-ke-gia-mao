@@ -1,3 +1,4 @@
+import { recordAdminFailure } from "./diagnostics";
 import { createClient } from "@supabase/supabase-js";
 export const configured =
   !!import.meta.env.VITE_SUPABASE_URL &&
@@ -51,6 +52,8 @@ const codes = new Set([
 ]);
 // No user-entered RPC names; this is the complete admin API surface.
 export type Method =
+  | "get_release_configuration"
+  | "admin_update_release_configuration"
   | "admin_session"
   | "admin_dashboard"
   | "admin_list"
@@ -61,7 +64,8 @@ export type Method =
 export async function rpc(method: Method, params: Row = {}): Promise<any> {
   if (!client) throw new ApiError("configuration_error");
   const { data, error } = await client.rpc(method, params);
-  if (error)
+  if (error) {
+    recordAdminFailure();
     throw new ApiError(
       codes.has(error.message)
         ? error.message
@@ -69,6 +73,7 @@ export async function rpc(method: Method, params: Row = {}): Promise<any> {
           ? "session_expired"
           : "operation_failed",
     );
+  }
   return data;
 }
 export const errorCode = (e: unknown) =>

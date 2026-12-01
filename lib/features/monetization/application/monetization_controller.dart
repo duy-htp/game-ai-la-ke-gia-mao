@@ -1,3 +1,5 @@
+import '../../../core/logging/local_diagnostics.dart';
+
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -162,6 +164,7 @@ class MonetizationController extends Notifier<MonetizationViewState> {
           .read(adsServiceProvider)
           .showRewarded(challenge);
       if (outcome == RewardedAdOutcome.completed) {
+        var observed = false;
         final delay = ref.read(rewardedPollDelayProvider);
         for (var attempt = 0; attempt < 6; attempt++) {
           if (attempt > 0) await Future<void>.delayed(delay);
@@ -178,12 +181,23 @@ class MonetizationController extends Notifier<MonetizationViewState> {
               (latest.rewardedUsedToday > usedBefore ||
                   latest.dayResetsAt != resetBefore ||
                   !latest.canWatchRewardedAd)) {
+            observed = true;
             break;
           }
+        }
+        if (!observed && ref.mounted) {
+          LocalDiagnostics.shared.record(
+            DiagnosticEvent.rewardDelay,
+            DiagnosticCategory.pending,
+          );
         }
       }
       return outcome;
     } catch (_) {
+      LocalDiagnostics.shared.record(
+        DiagnosticEvent.rewardDelay,
+        DiagnosticCategory.unavailable,
+      );
       return RewardedAdOutcome.failed;
     } finally {
       _rewardInFlight = false;

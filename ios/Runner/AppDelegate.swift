@@ -13,6 +13,12 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "RoomInvitation") else { return }
+    let metadata = FlutterMethodChannel(name: "ai_la_ke_gia_mao/build_metadata", binaryMessenger: registrar.messenger())
+    metadata.setMethodCallHandler { call, result in
+      guard call.method == "get" else { result(FlutterMethodNotImplemented); return }
+      result(["version": Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
+              "build": Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""])
+    }
     let channel = FlutterMethodChannel(name: "ai_la_ke_gia_mao/room_invitation", binaryMessenger: registrar.messenger())
     channel.setMethodCallHandler { call, result in
       guard call.method == "share" else { result(FlutterMethodNotImplemented); return }

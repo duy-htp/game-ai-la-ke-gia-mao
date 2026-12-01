@@ -5,7 +5,7 @@ import {
   verifyCallback,
 } from './verification.ts';
 export interface Outcome {
-  status: 'granted' | 'daily_limit_reached';
+  status: 'granted' | 'daily_limit_reached' | 'account_deleted';
   duplicate: boolean;
   credited_now: number;
 }
@@ -27,7 +27,6 @@ export function handler(
       const result = await process(reward);
       log({
         provider: 'admob',
-        event: reward.transactionId.slice(0, 12),
         key_id: reward.keyId,
         outcome: result.status,
         duplicate: result.duplicate,

@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../errors/app_error.dart';
@@ -77,6 +80,9 @@ class AppConfig {
       supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 
   ({String url, String anonKey}) requireSupabaseConfiguration() {
+    if (kReleaseMode && environment == AppEnvironment.development) {
+      throw const InvalidConfigurationAppError();
+    }
     if (!hasSupabaseConfiguration) {
       throw const MissingConfigurationAppError();
     }
@@ -86,6 +92,27 @@ class AppConfig {
         !uri.hasAuthority ||
         (uri.scheme != 'https' && uri.scheme != 'http')) {
       throw const InvalidConfigurationAppError();
+    }
+    if (isProduction &&
+        (uri.scheme != 'https' ||
+            uri.host == 'localhost' ||
+            uri.host == '127.0.0.1' ||
+            supabaseAnonKey.startsWith('sb_secret_'))) {
+      throw const InvalidConfigurationAppError();
+    }
+    if (isProduction && !supabaseAnonKey.startsWith('sb_publishable_')) {
+      try {
+        final parts = supabaseAnonKey.split('.');
+        if (parts.length != 3 ||
+            (jsonDecode(
+                  utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))),
+                ) as Map)['role'] !=
+                'anon') {
+          throw const InvalidConfigurationAppError();
+        }
+      } catch (_) {
+        throw const InvalidConfigurationAppError();
+      }
     }
     return (url: supabaseUrl, anonKey: supabaseAnonKey);
   }

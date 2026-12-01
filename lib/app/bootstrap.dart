@@ -1,3 +1,4 @@
+import '../features/release/release_service.dart';
 import '../features/social/data/supabase_social_repository.dart';
 import '../features/social/domain/social_repository.dart';
 import '../features/economy/data/supabase_economy_repository.dart';
@@ -32,6 +33,7 @@ Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   final config = AppConfig.fromEnvironment();
   final logger = ConsoleAppLogger(environment: config.environment);
+  SupabaseClient? releaseClient;
   AuthRepository? authRepository;
   ProfileRepository? profileRepository;
   EconomyRepository? economyRepository;
@@ -49,6 +51,7 @@ Future<void> bootstrap() async {
       publishableKey: supabaseConfig.anonKey,
     );
     final client = Supabase.instance.client;
+    releaseClient = client;
     authRepository = SupabaseAuthRepository(
       SupabaseAuthRemoteDataSource(client),
       config.hasGoogleAuthConfiguration
@@ -92,6 +95,7 @@ Future<void> bootstrap() async {
   runApp(
     ProviderScope(
       overrides: [
+        releaseClientProvider.overrideWithValue(releaseClient),
         appConfigProvider.overrideWithValue(config),
         appLoggerProvider.overrideWithValue(logger),
         if (authRepository != null)

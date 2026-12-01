@@ -287,3 +287,45 @@ Checklist M20 (chưa thực hiện):
 
 Chỉ dependency/localization/format/whitespace được chạy; tất cả acceptance hoãn.
 Không bắt đầu M19, deploy, commit/push hoặc thay provider config trong M18.
+
+## M19 — Release foundation: tests written, NOT RUN
+
+- `tool/release/prepare_test.py`: development, missing-field and placeholder rejection (NOT RUN).
+
+- `supabase/tests/database/account_lifecycle_test.sql`: guest/nonanonymous confirmation,
+  cross-account denial, duplicate request, old-JWT RPC/direct RLS rejection, active membership,
+  profile scrub, SSV +0, Auth removal partial boundary, retained RC refund ownership, Owner/MFA.
+- `supabase/functions/account-deletion/handler_test.ts`: missing auth, verified UID vs body,
+  missing request, partial failure with sanitized response.
+- `test/features/release/release_test.dart`: numeric build boundaries, unknown config, UTC
+  maintenance window, bounded typed local diagnostic snapshot.
+- `test/features/release/support_screen_test.dart`: unauthenticated support VI/EN, narrow layout
+  and 200% text, actual metadata provider override.
+- `apps/admin-web/tests/release.spec.ts`: M17 permissions remain applicable to release config.
+
+M20 must additionally cover:
+- [ ] Complete migration chain, upgrade preservation, Auth FK detachment, function OID/default
+  grants and wrappers, direct/RPC/realtime revocation; all existing suites unchanged.
+- [ ] Recent-session expiry/replay/UID switch, revoked Auth session, lost guest session, Google
+  identity, cancel/submit/status/timeout/retry, lease expiry and concurrent Edge/worker deletion.
+- [ ] Cross-account social mutations vs deletion, multiple simultaneous deletions, provider and
+  match rewards vs deletion; lifecycle barrier lock order/latency/deadlocks/throughput.
+- [ ] Every active phase and abandoned all-offline game, existing timer progression, final guess,
+  exact-once rewards, leave/host cleanup, clue scrub and balance extinguishment/ledger parity.
+- [ ] Auth removed but DB finalize unavailable; worker resumption/fairness, backup re-deletion,
+  identity cannot be resurrected, public code never reused, RC source never reassigned.
+- [ ] Late/duplicate/conflicting SSV and RC refund/update callbacks after deletion, 9/10/11 daily
+  regression and UTC retries; no service-role leakage or secret/query/body logging.
+- [ ] Required/optional/unknown versions per platform, actual numeric native build metadata,
+  maintenance windows/revision/audit/MFA/conflict, no active-game interruption, support accessible
+  above gate, keyboard/back/focus/large-text and recovery after transient network errors.
+- [ ] Production config negative tests, test-ad/debug signing rejection, permissions/privacy
+  manifests/ATT decision, admin HTTPS/CSP/session/revoke, public URLs/verified support process.
+- [ ] Diagnose with token/word/PII canaries; ring bound, no automatic sharing, correct categories.
+- [ ] Final retention/legal/community enforcement, operator/contact/audience, purchase restoration
+  after deletion, assets/audio and store disclosure decisions.
+
+Full dependency order, expected outcomes/evidence/severity/status:
+[docs/m20-acceptance-plan.md](m20-acceptance-plan.md). All entries NOT RUN or BLOCKED.
+No analyze/full tests/DB/concurrency/Deno/admin build/typecheck/device/provider/release build ran
+in M19. No deployment, migration application, production data change, commit or push.

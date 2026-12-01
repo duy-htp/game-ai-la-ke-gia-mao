@@ -45,7 +45,7 @@ export function rewardProcessor(
     }
     const result = await response.json();
     if (
-      !['granted', 'daily_limit_reached'].includes(result.status) ||
+      !['granted', 'daily_limit_reached', 'account_deleted'].includes(result.status) ||
       typeof result.duplicate !== 'boolean' ||
       ![0, 50].includes(result.credited_now)
     ) throw new SsvError('invalid_database_result', 503);

@@ -1,3 +1,5 @@
+import '../../../core/logging/local_diagnostics.dart';
+
 import 'dart:io';
 import 'dart:async';
 
@@ -7,6 +9,10 @@ import '../../../core/errors/app_error.dart';
 
 abstract final class RoomRepositoryErrorMapper {
   static AppError map(Object error) {
+    LocalDiagnostics.shared.record(
+      DiagnosticEvent.rpc,
+      DiagnosticCategory.unavailable,
+    );
     if (error is AppError) return error;
     if (error is SocketException || error is TimeoutException)
       return const NetworkAppError();

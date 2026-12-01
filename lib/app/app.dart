@@ -1,3 +1,4 @@
+import '../features/release/release_gate.dart';
 import '../core/presentation/presentation_preferences.dart';
 import '../core/presentation/presentation_shell.dart';
 import '../features/social/application/social_controller.dart';
@@ -94,49 +95,54 @@ class _AppState extends ConsumerState<App> with WidgetsBindingObserver {
         final disconnected =
             hasRoom && connection != RoomConnectionState.connected;
         return PresentationShell(
-          child: Stack(
-            children: [
-              child ?? const SizedBox.shrink(),
-              if (disconnected || recovery.status == RecoveryStatus.failed)
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  child: Material(
-                    color: recovery.status == RecoveryStatus.failed
-                        ? Colors.red.shade800
-                        : Colors.orange.shade800,
-                    child: SafeArea(
-                      bottom: false,
-                      child: Padding(
-                        padding: const EdgeInsets.all(6),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                recovery.status == RecoveryStatus.failed
-                                    ? AppLocalizations.of(context)
-                                          .connectionLost
-                                    : AppLocalizations.of(context).reconnecting,
-                                textAlign: TextAlign.center,
+          child: ReleaseGate(
+            child: Stack(
+              children: [
+                child ?? const SizedBox.shrink(),
+                if (disconnected || recovery.status == RecoveryStatus.failed)
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    child: Material(
+                      color: recovery.status == RecoveryStatus.failed
+                          ? Colors.red.shade800
+                          : Colors.orange.shade800,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.all(6),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  recovery.status == RecoveryStatus.failed
+                                      ? AppLocalizations.of(context)
+                                            .connectionLost
+                                      : AppLocalizations.of(context)
+                                            .reconnecting,
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
-                            ),
-                            if (recovery.status == RecoveryStatus.failed)
-                              TextButton(
-                                key: const Key('recovery-retry'),
-                                onPressed: () => ref
-                                    .read(recoveryControllerProvider.notifier)
-                                    .recover(RecoveryReason.manual),
-                                child: Text(AppLocalizations.of(context).retry),
-                              ),
-                          ],
+                              if (recovery.status == RecoveryStatus.failed)
+                                TextButton(
+                                  key: const Key('recovery-retry'),
+                                  onPressed: () => ref
+                                      .read(recoveryControllerProvider.notifier)
+                                      .recover(RecoveryReason.manual),
+                                  child: Text(
+                                    AppLocalizations.of(context).retry,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         );
       },

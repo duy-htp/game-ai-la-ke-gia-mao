@@ -106,13 +106,22 @@ upgrade vẫn giữ nguyên. Không deploy/commit/push.
 
 | Mốc | Scope đề xuất / phần đã có | Phần thiếu cần chốt | Phụ thuộc / DB dự kiến | Acceptance đề xuất |
 |---|---|---|---|---|
-| M19 Release Foundation | Có config/signing guards và runbooks | Chốt privacy/legal, store metadata, observability, packaging | M12/M18; chưa dự kiến migration | Release artifact/config có kiểm soát, chưa deploy |
+| M19 Release Foundation | Lifecycle, release config, support, legal/store/runbooks source | Validation và quyết định phát hành còn chặn | M12/M18 + 2 migration M19 | Source checkpoint, chưa deploy |
 | M20 Full Integration, Acceptance & Release | Kế hoạch validation tập trung | Chạy lại toàn bộ tests và provider/device E2E, rehearsal rồi release được duyệt | Tất cả mốc trước | Chỉ đánh dấu PASS theo bằng chứng thực chạy |
 
-Cần chủ sản phẩm duyệt: scope cụ thể M19; luật host kick/rejoin/room expiry,
+Cần chủ sản phẩm duyệt trước phát hành: luật host kick/rejoin/room expiry,
 progression và tiêu coins, social/privacy, admin quyền, locale mới/category premium.
 Không triển khai Apple/Facebook hay thay đổi monetization theo roadmap đề xuất.
 
-Khuyến nghị tiếp theo M19: Release Foundation — privacy/legal/account lifecycle,
-store metadata, observability và packaging/runbooks. Không bắt đầu M19 tự động.
+M19 đã được yêu cầu và triển khai nguồn tại checkpoint bên dưới. M20 cần yêu cầu riêng.
 Validation M12–M18 vẫn hoãn; implementation không đồng nghĩa acceptance.
+
+## M19 — Release Foundation (source checkpoint)
+
+Đã bổ sung nguồn xóa tài khoản, release configuration/version/maintenance, support và
+chẩn đoán giới hạn, nền tảng packaging, legal/store drafts và runbooks.
+Hai migration mới 20261205010000/20261205020000, chưa áp dụng.
+[Chi tiết và giới hạn](m19-release-foundation.md), [kế hoạch M20](m20-acceptance-plan.md).
+Không coi checkpoint này là đã validate hoặc production-ready. Legal/retention, moderation,
+SDK disclosures/ATT, provider/signing, assets và toàn bộ acceptance còn chặn phát hành.
+M20 chỉ thực hiện khi có yêu cầu riêng; hiện NOT STARTED.

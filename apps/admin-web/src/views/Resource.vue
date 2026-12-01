@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ReleaseConfiguration from "./ReleaseConfiguration.vue";
 import { vModalFocus } from "../modalFocus";
 import { ref, computed, watch, onBeforeUnmount } from "vue";
 import { useRoute, useRouter } from "vue-router";
@@ -322,6 +323,7 @@ function reload() {
 }
 </script>
 <template>
+  <ReleaseConfiguration v-if="resource === 'configuration'" />
   <main>
     <h1>{{ t(resource) }}</h1>
     <form
