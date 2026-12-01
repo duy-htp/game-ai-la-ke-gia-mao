@@ -24,7 +24,7 @@ M16: **IMPLEMENTED — VALIDATION DEFERRED**; social migration/tests chưa thự
 
 ## Migration và deployment pending
 
-Theo thứ tự, chưa production deployment:
+Danh sách lịch sử theo thứ tự; remote deployed baseline hiện UNVERIFIED (M20.A):
 1. `20261001010000_admob_ssv_hardening.sql` — đã chạy local M12.
 2. `20261129010000_entitlement_sources.sql` — đã chạy local M12.
 3. `20261130010000_word_content_management.sql` — M13, chưa chạy kể cả local.
@@ -34,10 +34,18 @@ Theo thứ tự, chưa production deployment:
 
 7. `20261203010000_social_engagement.sql` — M16, chưa apply; public codes/achievements backfill, social RPC và private realtime.
 
-Pending Edge Functions: `admob-ssv`, `revenuecat-webhook`.
+8. `20261204010000_admin_foundation.sql` — M17.
+9. `20261204020000_admin_operations.sql` — M17.
+10. `20261204030000_admin_queries.sql` — M17.
+11. `20261205010000_account_lifecycle.sql` — M19.
+12. `20261205020000_release_configuration.sql` — M19.
+
+Expected pending12 được xác nhận tồn tại trong source, chưa xác minh server.
+Pending Edge Functions theo source: `admob-ssv`, `revenuecat-webhook`, `account-deletion`.
 Không sửa/deploy lại M11. M13 không cần Edge Function mới. Flutter M13 dùng
 `update_room_content_settings`; backend migration phải sẵn sàng trước client rollout.
-Old `update_room_settings` vẫn hoạt động và giữ difficulty hiện có.
+Tại checkpoint M13, old `update_room_settings` còn hoạt động. M14 chuyển RPC đó
+sang private/revoke và thay content RPC bằng7args; client cũ không còn được ghi settings.
 
 ## M12 integration còn hoãn
 
@@ -148,9 +156,8 @@ Chi tiết: [M15 progression/economy](m15-progression-economy.md).
 
 ## M19
 
-Scope chưa duyệt/chưa triển khai. Mỗi mốc phải bổ sung tests viết mới, migrations,
-provider dependencies, limitations và validation chưa chạy vào tài liệu này.
-Không tạo migration trống hoặc speculative schema.
+M19 đã triển khai source trong HEAD `a6e233f`; xem mục M19 chi tiết bên dưới.
+Tests vẫn CHƯA CHẠY; không coi source checkpoint là acceptance.
 
 ## M20 integration checklist
 
@@ -329,3 +336,12 @@ Full dependency order, expected outcomes/evidence/severity/status:
 [docs/m20-acceptance-plan.md](m20-acceptance-plan.md). All entries NOT RUN or BLOCKED.
 No analyze/full tests/DB/concurrency/Deno/admin build/typecheck/device/provider/release build ran
 in M19. No deployment, migration application, production data change, commit or push.
+
+## M20.A — kiểm kê hoàn tất, suites vẫn deferred
+
+[Baseline/readiness](m20-a-baseline-readiness.md): READY WITH REQUIRED ACTIONS.
+Doctor thành công, cached Deno/Supabase sẵn có, Docker local đang chạy.
+Chưa cho phép reset/apply/tests; phải xác minh disposable target vì race harness
+gắn cứng container hiện hữu. Remote migration baseline chưa xác minh.
+38 Flutter test files,18 DB SQL,9 race scripts,4 Edge test files,5 admin test files;
+đây là số file, không phải test PASS. M20.B chỉ bắt đầu sau approval riêng.

@@ -102,7 +102,7 @@ reduced motion, result decoration dedup và admin accessibility consistency.
 Không migration/business-rule changes. Tests viết chưa chạy; M14/M17 coordinated
 upgrade vẫn giữ nguyên. Không deploy/commit/push.
 
-## M19–M20 — đề xuất, chưa tự phê duyệt implementation
+## M19 source hoàn tất; M20 validation theo từng gate
 
 | Mốc | Scope đề xuất / phần đã có | Phần thiếu cần chốt | Phụ thuộc / DB dự kiến | Acceptance đề xuất |
 |---|---|---|---|---|
@@ -113,7 +113,7 @@ Cần chủ sản phẩm duyệt trước phát hành: luật host kick/rejoin/r
 progression và tiêu coins, social/privacy, admin quyền, locale mới/category premium.
 Không triển khai Apple/Facebook hay thay đổi monetization theo roadmap đề xuất.
 
-M19 đã được yêu cầu và triển khai nguồn tại checkpoint bên dưới. M20 cần yêu cầu riêng.
+M19 đã triển khai nguồn. M20.A đã được phê duyệt và kiểm kê; M20.B trở đi cần gate riêng.
 Validation M12–M18 vẫn hoãn; implementation không đồng nghĩa acceptance.
 
 ## M19 — Release Foundation (source checkpoint)
@@ -124,4 +124,10 @@ Hai migration mới 20261205010000/20261205020000, chưa áp dụng.
 [Chi tiết và giới hạn](m19-release-foundation.md), [kế hoạch M20](m20-acceptance-plan.md).
 Không coi checkpoint này là đã validate hoặc production-ready. Legal/retention, moderation,
 SDK disclosures/ATT, provider/signing, assets và toàn bộ acceptance còn chặn phát hành.
-M20 chỉ thực hiện khi có yêu cầu riêng; hiện NOT STARTED.
+M20.A: READY WITH REQUIRED ACTIONS; B–G NOT STARTED. Xem [baseline M20.A](m20-a-baseline-readiness.md).
+
+## Chuyển sang Validation & Release
+
+M1–M19 feature scope được đóng băng. M20.A chỉ kiểm kê, không chạy full suites.
+Baseline `develop` / `a6e233f M19` sạch trước khi sửa tài liệu; không mất implementation.
+Không tự chuyển B, apply migration hoặc deploy. Historical PASS không thay acceptance hiện tại.

@@ -1,6 +1,7 @@
 # M20 — Dependency-ordered acceptance plan
 
-**PLAN ONLY. NOT STARTED.** No row below is PASS. Historical M12 Android Google Auth
+**M20.A INVENTORIED — READY WITH REQUIRED ACTIONS. B–G NOT STARTED.**
+See [M20.A evidence and prerequisites](m20-a-baseline-readiness.md). No runtime acceptance row is PASS. Historical M12 Android Google Auth
 manual results and older analyze/146 tests remain historical evidence, not proof of the
 current combined tree. Every test in `docs/deferred-validation.md` remains required.
 Stop a dependent phase when its prerequisites fail; fix forward and record new evidence.
@@ -10,11 +11,11 @@ fixture IDs kept privately, command/result and date. Never attach credentials/pr
 
 | ID / phase | Origin | Prerequisites | Expected behavior | Method | Required evidence | Severity | Status |
 |---|---|---|---|---|---|---|---|
-| A1 Repository baseline | M12–19 | User authorizes M20 | Preserve complete tree, no lost work | Git status/diff and source inventory | Exact checkpoint + file inventory | P0 | NOT RUN |
-| A2 Dependencies | M12–19 | A1 | Flutter/native/admin/Edge versions compatible | Resolve locked deps, SDK review | Lock/version report | P0 | NOT RUN |
-| A3 Secrets | M12–19 | A1 | Only public placeholders tracked; private files ignored | Secret scan + tracked/ignored review | Redacted findings | P0 | NOT RUN |
-| A4 Environment boundaries | M12,19 | Real owner config | Staging/prod distinct; no test-ad/debug-sign fallback | Template/validator negative tests | Config matrix without values | P0 | BLOCKED — private configuration |
-| A5 Migration inventory | M12–19 | A1 + deployed history | Exact pending order, historical files immutable | Compare migration history/content | Approved migration manifest | P0 | NOT RUN |
+| A1 Repository baseline | M12–19 | User authorizes M20 | Preserve complete tree, no lost work | Git status/diff and source inventory | Exact checkpoint + file inventory | P0 | COMPLETE — clean develop a6e233f; documentation-only delta |
+| A2 Dependencies | M12–19 | A1 | Flutter/native/admin/Edge versions compatible | Resolve locked deps, SDK review | Lock/version report | P0 | INVENTORIED — doctor OK; build/resolve validation deferred |
+| A3 Secrets | M12–19 | A1 | Only public placeholders tracked; private files ignored | Secret scan + tracked/ignored review | Redacted findings | P0 | REVIEWED — bounded scan0 hits; private configs ignored0600 |
+| A4 Environment boundaries | M12,19 | Real owner config | Staging/prod distinct; no test-ad/debug-sign fallback | Template/validator negative tests | Config matrix without values | P0 | REQUIRED ACTIONS — staging missing; local target isolation unverified |
+| A5 Migration inventory | M12–19 | A1 + deployed history | Exact pending order, historical files immutable | Compare migration history/content | Approved migration manifest | P0 | INVENTORIED —21 files/12 historically pending; remote UNVERIFIED |
 | B1 Fresh chain | M12–19 | A1–5; disposable DB | Every migration builds coherent schema | Fresh local database chain | Full SQL logs, versions | P0 | NOT RUN |
 | B2 Upgrade preservation | M12–19 | B1 + sanitized deployed baseline | Preserve UID, balances, receipts, history, audit | Upgrade rehearsal, before/after counts | Reconciled data report | P0 | NOT RUN |
 | B3 Authorization | M1–19 | B1 | RLS/FORCE RLS, grants, SECURITY DEFINER boundaries | DB suites and adversarial callers | Role/RPC coverage and assertions | P0 | NOT RUN |
