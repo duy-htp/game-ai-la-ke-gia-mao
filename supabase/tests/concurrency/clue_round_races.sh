@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-db="supabase_db_game-ai-la-ke-gia-mao"
+python3 "$(dirname "$0")/../disposable_target.py" "$0" >/dev/null
+race_tmp="$(mktemp -d /tmp/m20b-clue.XXXXXX)"
+db="$(python3 "$(dirname "$0")/../disposable_target.py" "$0")"
 game="62000000-0000-4000-8000-000000000010"
 room="62000000-0000-4000-8000-000000000011"
 p1="62000000-0000-4000-8000-000000000001"
@@ -24,31 +26,31 @@ select '$game','$room',1,'role_reveal',w.category_id,w.id,clock_timestamp()-inte
 insert into public.game_players(game_id,player_id,role,turn_order,role_acknowledged_at) values('$game','$p1','normal',1,clock_timestamp()),('$game','$p2','normal',2,clock_timestamp()),('$game','$p3','impostor',3,null);"
 
 set +e
-run_as "$p3" "select public.acknowledge_role();" >/tmp/clue_ack_1 2>&1 & a=$!
-run_as "$p1" "select public.advance_game_if_due();" >/tmp/clue_ack_2 2>&1 & b=$!
+run_as "$p3" "select public.acknowledge_role();" >"$race_tmp"/clue_ack_1 2>&1 & a=$!
+run_as "$p1" "select public.advance_game_if_due();" >"$race_tmp"/clue_ack_2 2>&1 & b=$!
 wait "$a"; wait "$b"
 set -e
 read -r status active turns <<<"$(docker exec "$db" psql -U postgres -d postgres -Atq -F ' ' -c "select g.status,count(*) filter(where gt.status='active'),count(gt.id) from public.games g left join public.game_turns gt on gt.game_id=g.id where g.id='$game' group by g.status")"
 [[ "$status $active $turns" == "clue 1 1" ]] || { echo "ack/deadline race failed: $status $active $turns"; exit 1; }
 
 docker exec "$db" psql -U postgres -d postgres -q -c "update public.game_turns set started_at=clock_timestamp()-interval '2 seconds',ends_at=clock_timestamp()-interval '1 second' where game_id='$game' and status='active';" >/dev/null
-run_as "$p1" "select public.advance_game_if_due();" >/tmp/clue_advance_1 2>&1 & a=$!
-run_as "$p2" "select public.advance_game_if_due();" >/tmp/clue_advance_2 2>&1 & b=$!
+run_as "$p1" "select public.advance_game_if_due();" >"$race_tmp"/clue_advance_1 2>&1 & a=$!
+run_as "$p2" "select public.advance_game_if_due();" >"$race_tmp"/clue_advance_2 2>&1 & b=$!
 wait "$a"; wait "$b"
 read -r timed active idx <<<"$(docker exec "$db" psql -U postgres -d postgres -Atq -F ' ' -c "select count(*) filter(where status='timed_out'),count(*) filter(where status='active'),max(turn_index) from public.game_turns where game_id='$game'")"
 [[ "$timed $active $idx" == "1 1 2" ]] || { echo "double advance: $timed $active $idx"; exit 1; }
 
 docker exec "$db" psql -U postgres -d postgres -q -c "update public.game_turns set started_at=clock_timestamp()-interval '2 seconds',ends_at=clock_timestamp()-interval '1 second' where game_id='$game' and status='active';" >/dev/null
 set +e
-run_as "$p2" "select public.submit_clue('Đúng giờ');" >/tmp/clue_submit_race 2>&1 & a=$!
-run_as "$p1" "select public.advance_game_if_due();" >/tmp/clue_timeout_race 2>&1 & b=$!
+run_as "$p2" "select public.submit_clue('Đúng giờ');" >"$race_tmp"/clue_submit_race 2>&1 & a=$!
+run_as "$p1" "select public.advance_game_if_due();" >"$race_tmp"/clue_timeout_race 2>&1 & b=$!
 wait "$a"; wait "$b"
 set -e
 read -r completed active idx <<<"$(docker exec "$db" psql -U postgres -d postgres -Atq -F ' ' -c "select count(*) filter(where turn_index=2 and status in ('submitted','timed_out')),count(*) filter(where status='active'),max(turn_index) from public.game_turns where game_id='$game'")"
 [[ "$completed $active $idx" == "1 1 3" ]] || { echo "submit/timeout race failed: $completed $active $idx"; exit 1; }
 
-run_as "$p3" "select public.submit_clue('Bí ẩn');" >/tmp/clue_final_1 2>&1 & a=$!
-run_as "$p3" "select public.submit_clue('Bí ẩn');" >/tmp/clue_final_2 2>&1 & b=$!
+run_as "$p3" "select public.submit_clue('Bí ẩn');" >"$race_tmp"/clue_final_1 2>&1 & a=$!
+run_as "$p3" "select public.submit_clue('Bí ẩn');" >"$race_tmp"/clue_final_2 2>&1 & b=$!
 set +e; wait "$a"; wait "$b"; set -e
 read -r phase clues active <<<"$(docker exec "$db" psql -U postgres -d postgres -Atq -F ' ' -c "select g.status,count(distinct c.id),count(*) filter(where gt.status='active') from public.games g join public.game_turns gt on gt.game_id=g.id left join public.clues c on c.game_id=g.id where g.id='$game' group by g.status")"
 [[ "$phase $clues $active" == "discussion 1 0" ]] || { echo "final duplicate failed: $phase $clues $active"; exit 1; }

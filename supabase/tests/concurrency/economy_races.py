@@ -6,7 +6,12 @@ from concurrent.futures import ThreadPoolExecutor
 import subprocess
 import uuid
 
-CONTAINER = "supabase_db_game-ai-la-ke-gia-mao"
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from disposable_target import verified_target
+
+CONTAINER = verified_target()
 
 def sql(statement):
     return subprocess.run(

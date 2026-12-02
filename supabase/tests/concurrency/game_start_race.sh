@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-db="supabase_db_game-ai-la-ke-gia-mao"
+db="$(python3 "$(dirname "$0")/../disposable_target.py" "$0")"
 host="40000000-0000-4000-8000-000000000001"
 b="40000000-0000-4000-8000-000000000002"
 c="40000000-0000-4000-8000-000000000003"

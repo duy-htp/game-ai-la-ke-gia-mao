@@ -345,3 +345,12 @@ Chưa cho phép reset/apply/tests; phải xác minh disposable target vì race h
 gắn cứng container hiện hữu. Remote migration baseline chưa xác minh.
 38 Flutter test files,18 DB SQL,9 race scripts,4 Edge test files,5 admin test files;
 đây là số file, không phải test PASS. M20.B chỉ bắt đầu sau approval riêng.
+
+## M20.B checkpoint 2026-12-03 — BLOCKED
+
+[Backend evidence](m20-b-backend-validation.md): isolated project m20b-q0hp07rs;
+18/21 migration chạy, file19 admin_queries lỗi cú pháp,20–21 chưa chạy.
+Chờ duyệt sửa migration có deployment status chưa xác minh; chưa sửa migration.
+Prefix18:16 DB suites/521 assertions và9 race suites PASS; không phải full schema M19.
+Edge25 tests/check/lint PASS sau sửa lint mock. Remote migration history timeout.
+Upgrade/data preservation/full backend regression chưa hoàn tất; M20.C NOT STARTED.

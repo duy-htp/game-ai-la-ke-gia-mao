@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-db="supabase_db_game-ai-la-ke-gia-mao"
+db="$(python3 "$(dirname "$0")/../disposable_target.py" "$0")"
 player="$(uuidgen | tr '[:upper:]' '[:lower:]')"
 event_prefix="${player//-/}"
 ssv_race_dir=$(mktemp -d /tmp/money_race.XXXXXX)

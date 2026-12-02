@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-database_container="supabase_db_game-ai-la-ke-gia-mao"
+database_container="$(python3 "$(dirname "$0")/../disposable_target.py" "$0")"
 host_id="20000000-0000-4000-8000-000000000001"
 member_id="20000000-0000-4000-8000-000000000002"
 joiner_one_id="20000000-0000-4000-8000-000000000003"

@@ -1,6 +1,6 @@
 # M20 — Dependency-ordered acceptance plan
 
-**M20.A INVENTORIED — READY WITH REQUIRED ACTIONS. B–G NOT STARTED.**
+**M20.A INVENTORIED — READY WITH REQUIRED ACTIONS. B STARTED / BLOCKED; C–G NOT STARTED.**
 See [M20.A evidence and prerequisites](m20-a-baseline-readiness.md). No runtime acceptance row is PASS. Historical M12 Android Google Auth
 manual results and older analyze/146 tests remain historical evidence, not proof of the
 current combined tree. Every test in `docs/deferred-validation.md` remains required.
@@ -16,8 +16,8 @@ fixture IDs kept privately, command/result and date. Never attach credentials/pr
 | A3 Secrets | M12–19 | A1 | Only public placeholders tracked; private files ignored | Secret scan + tracked/ignored review | Redacted findings | P0 | REVIEWED — bounded scan0 hits; private configs ignored0600 |
 | A4 Environment boundaries | M12,19 | Real owner config | Staging/prod distinct; no test-ad/debug-sign fallback | Template/validator negative tests | Config matrix without values | P0 | REQUIRED ACTIONS — staging missing; local target isolation unverified |
 | A5 Migration inventory | M12–19 | A1 + deployed history | Exact pending order, historical files immutable | Compare migration history/content | Approved migration manifest | P0 | INVENTORIED —21 files/12 historically pending; remote UNVERIFIED |
-| B1 Fresh chain | M12–19 | A1–5; disposable DB | Every migration builds coherent schema | Fresh local database chain | Full SQL logs, versions | P0 | NOT RUN |
-| B2 Upgrade preservation | M12–19 | B1 + sanitized deployed baseline | Preserve UID, balances, receipts, history, audit | Upgrade rehearsal, before/after counts | Reconciled data report | P0 | NOT RUN |
+| B1 Fresh chain | M12–19 | A1–5; disposable DB | Every migration builds coherent schema | Fresh local database chain | Full SQL logs, versions | P0 | BLOCKED —18 pass; migration19 syntax failure |
+| B2 Upgrade preservation | M12–19 | B1 + sanitized deployed baseline | Preserve UID, balances, receipts, history, audit | Upgrade rehearsal, before/after counts | Reconciled data report | P0 | BLOCKED —remote baseline UNVERIFIED; fresh chain fails |
 | B3 Authorization | M1–19 | B1 | RLS/FORCE RLS, grants, SECURITY DEFINER boundaries | DB suites and adversarial callers | Role/RPC coverage and assertions | P0 | NOT RUN |
 | B4 Lifecycle wrappers | M19 | B3 | All preexisting signatures/defaults callable; private bypass denied | Catalog + RPC/dependency tests | Function/grant diff, stable/volatile behavior | P0 | NOT RUN |
 | B5 Game/content | M13–14 | B2–4 | Pools, 4 choices, settings revision, phase rules/rewards intact | Database and concurrency suites | Pool/phase/race assertions | P0 | NOT RUN |
@@ -26,7 +26,7 @@ fixture IDs kept privately, command/result and date. Never attach credentials/pr
 | B8 Deletion protocol | M19 | B4 | Guest/nonanonymous verified session, expiry, cross-UID denial, duplicates | account_lifecycle_test.sql + expanded race fixtures | Auth/profile/status/ledger assertions | P0 | NOT RUN |
 | B9 Deletion game/cleanup | M19 | B5,B8 | Immediate revocation, existing timers, no cooperation dependency, no extra rewards | Every-phase deletion/reconcile races | Final membership/clue/coin cleanup, receipts | P0 | NOT RUN |
 | B10 Provider after deletion | M12,19 | B6,B8 | SSV +0 durable; RC ownership/refunds preserved; no profile recreation | DB callbacks, duplicate/conflicting event tests | Tombstone/provider receipts | P0 | NOT RUN |
-| B11 Edge | M12,19 | A2,B8 | Exact crypto/query semantics, key rotation, webhook auth, deletion lease/retries | All Deno tests + malicious requests | Crypto, handler, RPC contract output | P0 | NOT RUN |
+| B11 Edge | M12,19 | A2,B8 | Exact crypto/query semantics, key rotation, webhook auth, deletion lease/retries | All Deno tests + malicious requests | Crypto, handler, RPC contract output | P0 | PARTIAL —25 mocked tests/check/lint PASS; DB M19 integration blocked |
 | B12 Failure/restore | M12–19 | B2,B8–11 | Partial SQL/Auth failure recoverable; no erased identity resurrection | Kill/retry/backup restore rehearsal | Recovery timeline and reconciled evidence | P0 | NOT RUN |
 | C1 Flutter | M12–19 | B1–11 | Analyzer clean and all tests pass without weakening | flutter analyze; flutter test | Current-tree full output/count | P0 | NOT RUN |
 | C2 Admin | M17–19 | A2,B7 | Typecheck/tests/build; MFA/access/error screens | npm test; npm run build | Build/test output, dependency audit | P0 | NOT RUN |
@@ -68,3 +68,12 @@ ownership, Edge verified UID/partial failures, numeric versions/windows/local di
 VI/EN support at large text and admin permission continuity. Broader concurrency/provider/device
 coverage is explicitly listed above and must be expanded/executed during M20; source tests alone
 are not acceptance evidence. Do not omit older suites because the new feature appears isolated.
+
+## M20.B checkpoint 2026-12-03 — BLOCKED
+
+[Backend evidence](m20-b-backend-validation.md): isolated project m20b-q0hp07rs;
+18/21 migration chạy, file19 admin_queries lỗi cú pháp,20–21 chưa chạy.
+Chờ duyệt sửa migration có deployment status chưa xác minh; chưa sửa migration.
+Prefix18:16 DB suites/521 assertions và9 race suites PASS; không phải full schema M19.
+Edge25 tests/check/lint PASS sau sửa lint mock. Remote migration history timeout.
+Upgrade/data preservation/full backend regression chưa hoàn tất; M20.C NOT STARTED.

@@ -131,3 +131,12 @@ M20.A: READY WITH REQUIRED ACTIONS; B–G NOT STARTED. Xem [baseline M20.A](m20-
 M1–M19 feature scope được đóng băng. M20.A chỉ kiểm kê, không chạy full suites.
 Baseline `develop` / `a6e233f M19` sạch trước khi sửa tài liệu; không mất implementation.
 Không tự chuyển B, apply migration hoặc deploy. Historical PASS không thay acceptance hiện tại.
+
+## M20.B checkpoint 2026-12-03 — BLOCKED
+
+[Backend evidence](m20-b-backend-validation.md): isolated project m20b-q0hp07rs;
+18/21 migration chạy, file19 admin_queries lỗi cú pháp,20–21 chưa chạy.
+Chờ duyệt sửa migration có deployment status chưa xác minh; chưa sửa migration.
+Prefix18:16 DB suites/521 assertions và9 race suites PASS; không phải full schema M19.
+Edge25 tests/check/lint PASS sau sửa lint mock. Remote migration history timeout.
+Upgrade/data preservation/full backend regression chưa hoàn tất; M20.C NOT STARTED.
